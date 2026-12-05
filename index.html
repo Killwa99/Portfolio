@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Alex Morgan, home"><svg viewBox="-100 -100 200 200"><polygon fill="currentColor" points="0,-100 18,-34 71,-71 34,-18 100,0 34,18 71,71 18,34 0,100 -18,34 -71,71 -34,18 -100,0 -34,-18 -71,-71 -18,-34"/></svg><span>Alex Morgan</span></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="#video" data-r="video">Video</a>
+    <a href="#design" data-r="design">Design</a>
+    <a href="#about" data-r="about">About</a>
+    <a href="#talk" data-talk>Let’s talk ↗</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<section class="cta band" id="talk">
+  <div class="wrap">
+    <svg class="ring" id="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Inter Tight" font-weight="800" font-size="19" letter-spacing="3.2" fill="#0a0a0a"><textPath href="#cp">VIDEO EDITING ✺ GRAPHIC DESIGN ✺ MOTION ✺ </textPath></text><polygon fill="#2f5bff" points="100,62 108,88 134,80 116,100 134,120 108,112 100,138 92,112 66,120 84,100 66,80 92,88"/></svg>
+    <p class="lab" style="color:#0a0a0a99">Have a project in mind?</p>
+    <h2 class="d" data-split>Let’s make<br>some noise.</h2>
+    <div class="row">
+      <div><p class="lab" style="color:#0a0a0a99;margin-bottom:8px">Write to me</p><p class="mail" style="margin:0">hello@alexmorgan.studio</p></div>
+      <a class="btn" href="mailto:hello@alexmorgan.studio" data-c="Say hi">Start a project ↗</a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Alex Morgan</span>
+      <nav><a href="https://instagram.com" target="_blank" rel="noopener">Instagram ↗</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://vimeo.com" target="_blank" rel="noopener">Vimeo ↗</a></nav>
+      <button type="button" id="totop">Back to top ↑</button>
+    </div>
+    <p class="note">Name, projects, email and links are sample placeholders: swap in your own.</p>
+  </div>
+</section>
+
+<div class="wipe" id="wipe" aria-hidden="true"><svg viewBox="-100 -100 200 200"><polygon fill="#0a0a0a" points="0,-100 18,-34 71,-71 34,-18 100,0 34,18 71,71 18,34 0,100 -18,34 -71,71 -34,18 -100,0 -34,-18 -71,-71 -18,-34"/><circle r="16" style="fill:var(--acc)"/></svg></div>
+<div class="cur" id="cur"><span></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
