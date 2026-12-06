@@ -177,8 +177,8 @@ function jag(x1,y1,x2,y2,disp,depth){
 }
 function mkBolt(svg){
  const id='blt'+(++boltId);
- svg.innerHTML=`<defs><filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-<circle class="halo" r="86" fill="var(--acc)" filter="url(#${id})" opacity="0"/>
+ svg.innerHTML=`<defs><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--acc);stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--acc);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient></defs>
+<circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
 <g class="bz"><path class="bglow" d="${BOLT}" fill="var(--acc)" filter="url(#${id})" opacity=".45"/><path d="${BOLT}" fill="var(--ink)"/><path d="M2,-90 L34,-90 L8,-34" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/></g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
@@ -206,7 +206,7 @@ function mkBolt(svg){
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
   bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(mx*10+Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
   glow.setAttribute('opacity',gl.toFixed(3));
-  halo.setAttribute('opacity',(p*.3).toFixed(3));
+  halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
   else if(Math.random()<.006){spark(1,26);arcs.setAttribute('opacity','.7')}
   else if(n%8===0&&arcs.firstChild)arcs.innerHTML='';
@@ -302,34 +302,80 @@ let lastY=scrollY;
 /* main loop */
 const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100};
 let mqx=0, mqdir=-1, frame=0, lastT=0;
-/* paint brush: a layer behind the page, so it only paints the empty background, never text or panels.
-   the brush tip glides after the mouse and is drawn as one smooth curve every frame */
+/* fountain pen: a layer behind the page, so it only draws on the empty background, never on text or panels.
+   the nib is slanted, so the line is thick or thin depending on direction. as it writes it sketches little
+   shapes that, once drawn, drop and tumble away. everything rides with the page when you scroll */
 const paint=$('#paint'), pc=paint.getContext('2d'), fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
-let dpr=1, lastPaint=-1e9, dirty=false, canPaint=false, tip=null, lmid=null, bw=3, popOpen=false;
-function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round';dirty=false}
+let dpr=1, canPaint=false, tip=null, popOpen=false, penSY=scrollY, travel=0, lastPT=0;
+const ink=[], drops=[], NIB=-Math.PI/4;
+const nibW=(dx,dy,min,max)=>min+(max-min)*Math.abs(Math.sin(Math.atan2(dy,dx)-NIB));
+function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
-/* anything that is text, a panel, a card or a button stops the brush */
+/* anything that is text, a panel, a card or a button stops the pen */
 const NOPAINT='.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
-function stepPaint(now){
- if(!tip){if(mouse.x<-1e3)return;tip={x:mouse.x,y:mouse.y}}
- const px=tip.x, py=tip.y;
- tip.x+=(mouse.x-tip.x)*.42;tip.y+=(mouse.y-tip.y)*.42;
- const d=Math.hypot(tip.x-px,tip.y-py);
- if(!canPaint||popOpen){lmid=null;return}
- if(d<.4)return;
- const mid={x:(px+tip.x)/2,y:(py+tip.y)/2};
- if(!lmid){lmid=mid;return}
- bw+=(Math.max(2,Math.min(3.6,4-d*.04))-bw)*.2; /* a fine pen line, a touch thinner when fast */
- pc.globalCompositeOperation='source-over';pc.globalAlpha=1;pc.strokeStyle='#fff';
-  pc.lineWidth=bw;pc.beginPath();pc.moveTo(lmid.x,lmid.y);pc.quadraticCurveTo(px,py,mid.x,mid.y);pc.stroke();
- lmid=mid;lastPaint=now;dirty=true;
+/* shapes as point lists around 0,0, size 1 */
+const ring=(n,f)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2,r=f?f(i):1;return[Math.cos(a)*r,Math.sin(a)*r]});
+const SHAPES=[
+ ()=>ring(28),                                  /* circle */
+ ()=>ring(3),                                   /* triangle */
+ ()=>ring(4).map(([x,y])=>[x*.8,y]),             /* diamond */
+ ()=>ring(4).map(([x,y])=>[x*.75-y*.75,x*.75+y*.75]), /* square */
+ ()=>ring(10,i=>i%2?.45:1),                     /* star */
+ ()=>[...Array(25)].map((_,i)=>[i/12-1,Math.sin(i/24*Math.PI*4)*.45]), /* wave */
+ ()=>[...Array(33)].map((_,i)=>{const a=i/32*Math.PI*4,r=.15+i/32*.85;return[Math.cos(a)*r,Math.sin(a)*r]}), /* spiral */
+ ()=>[[0,-1],[0,1],[0,0],[-1,0],[1,0]]          /* plus */
+];
+function spawnDrop(x,y){
+ const pts=SHAPES[Math.floor(Math.random()*SHAPES.length)](), s=9+Math.random()*13;
+ let L=0;const cum=[0];for(let i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*s;cum.push(L)}
+ drops.push({x,y,s,pts,cum,L,rot:Math.random()*6.28,vr:(Math.random()-.5)*.08,vx:(Math.random()-.5)*1.2,vy:0,age:0});
+ if(drops.length>60)drops.shift();
 }
-/* the paint slowly dries away, then the layer is wiped clean */
-function fadePaint(now){
- if(!dirty)return;
- const age=now-lastPaint;
- if(age>2600){pc.clearRect(0,0,innerWidth,innerHeight);dirty=false;return}
- pc.globalCompositeOperation='destination-out';pc.globalAlpha=age>1600?.1:age>500?.04:.018;pc.fillRect(0,0,innerWidth,innerHeight);
+function stepPaint(now){
+ const dt=Math.min(3,(now-(lastPT||now))/16.7);lastPT=now;
+ const sd=scrollY-penSY;penSY=scrollY;
+ if(sd){for(const p of ink)p.y-=sd;for(const d of drops)d.y-=sd} /* scroll down and the drawing slides up */
+ if(mouse.x>-1e3){
+  if(!tip)tip={x:mouse.x,y:mouse.y};
+  const px=tip.x, py=tip.y;
+  tip.x+=(mouse.x-tip.x)*.45;tip.y+=(mouse.y-tip.y)*.45;
+  const d=Math.hypot(tip.x-px,tip.y-py);
+  if(canPaint&&!popOpen&&d>.3){
+   const last=ink[ink.length-1];
+   ink.push({x:tip.x,y:tip.y,t:now,lift:!last||now-last.t>80});
+   travel+=d;
+   if(travel>70){travel=0;spawnDrop(tip.x+(Math.random()-.5)*24,tip.y+(Math.random()-.5)*24)}
+  }
+ }
+ while(ink.length&&now-ink[0].t>1100)ink.shift();
+ if(!ink.length&&!drops.length){if(pc._dirty){pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=false}return}
+ pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=true;
+ pc.strokeStyle='#fff';
+ /* the ink line: thick on the down-left / up-right strokes, hairline across */
+ for(let i=1;i<ink.length;i++){
+  const a=ink[i-1], b=ink[i];if(b.lift)continue;
+  const k=1-(now-b.t)/1100;
+  pc.globalAlpha=Math.min(1,k*1.6);pc.lineWidth=nibW(b.x-a.x,b.y-a.y,1.6,9)*(.6+.4*k);
+  pc.beginPath();pc.moveTo(a.x,a.y);pc.lineTo(b.x,b.y);pc.stroke();
+ }
+ /* the shapes: sketched in ~0.3s, a short pause, then they fall and spin */
+ for(let i=drops.length-1;i>=0;i--){
+  const o=drops[i];o.age+=dt*16.7;
+  const draw=Math.min(1,o.age/300);
+  if(o.age>450){o.vy+=.35*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt}
+  const fade=o.age>1800?Math.max(0,1-(o.age-1800)/700):1;
+  if(fade<=0||o.y>innerHeight+60||o.y<-200){drops.splice(i,1);continue}
+  pc.globalAlpha=fade;
+  const c=Math.cos(o.rot), s=Math.sin(o.rot), P=([x,y])=>[o.x+(x*c-y*s)*o.s,o.y+(x*s+y*c)*o.s], lim=o.L*draw;
+  for(let j=1;j<o.pts.length;j++){
+   if(o.cum[j-1]>=lim)break;
+   const A=P(o.pts[j-1]);let B=P(o.pts[j]);
+   if(o.cum[j]>lim){const f=(lim-o.cum[j-1])/(o.cum[j]-o.cum[j-1]);B=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]}
+   pc.lineWidth=nibW(B[0]-A[0],B[1]-A[1],1.2,4.5);
+   pc.beginPath();pc.moveTo(A[0],A[1]);pc.lineTo(B[0],B[1]);pc.stroke();
+  }
+ }
+ pc.globalAlpha=1;
 }
 if(fine){
  addEventListener('pointermove',e=>{const t=e.target;canPaint=!!(t&&t.closest)&&!t.closest(NOPAINT)});
@@ -347,7 +393,7 @@ function loop(now){
  const sk=Math.max(-12,Math.min(12,-vel*.35)).toFixed(2);
  mqs.forEach((m,i)=>{const w=m.w;const x=((mqx*(i%2?-1:1))%w+w)%w-w;m.el.style.transform=`translate3d(${x.toFixed(1)}px,0,0) skewX(${sk}deg)`});
  if(!lenis)vel*=.9;
- if(fine){fadePaint(now);stepPaint(now)}
+ if(fine)stepPaint(now);
  cpos.x+=(mouse.x-cpos.x)*.2;cpos.y+=(mouse.y-cpos.y)*.2;cur.style.transform=`translate3d(${cpos.x}px,${cpos.y}px,0)`;
  requestAnimationFrame(loop);
 }
@@ -545,6 +591,48 @@ addEventListener('keydown',e=>{
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft')$(`.pop-nav [data-step="${e.key==='ArrowRight'?1:-1}"]`).click();
  else if(e.key==='Tab'){const f=$$('button',pop);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
 });
+/* ---------- start a project: a short form that opens a ready-to-send email ---------- */
+const ask=$('#ask'), askF=$('#askF'), MAIL='vladev12@yahoo.com';
+let askBack=null;
+function openAsk(from){
+ askBack=from;popOpen=true;ask.hidden=false;document.documentElement.classList.add('popped');
+ if(lenis)lenis.stop();
+ $('#askC').textContent='';
+ askF.elements.n.focus({preventScroll:true});
+ if(G&&!RM){
+  G.fromTo($('.pop-bg',ask),{opacity:0},{opacity:1,duration:.5,ease:'power2.out'});
+  G.fromTo($('.pop-card',ask),{y:90,opacity:0,rotate:2},{y:0,opacity:1,rotate:0,duration:.9,ease:'expo.out'});
+  G.from($$('.pop-card>*',ask),{y:24,opacity:0,duration:.7,ease:'expo.out',stagger:.04,delay:.1});
+ }
+}
+function closeAsk(){
+ if(ask.hidden)return;
+ const end=()=>{ask.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(askBack)askBack.focus({preventScroll:true})};
+ if(G&&!RM){G.to($('.pop-card',ask),{y:60,opacity:0,duration:.35,ease:'power3.in'});G.to($('.pop-bg',ask),{opacity:0,duration:.4,ease:'power2.in',onComplete:()=>{G.set($('.pop-card',ask),{clearProps:'opacity,transform'});end()}})}else end();
+}
+ask.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')){closeAsk();return}
+ const cp=e.target.closest('[data-copy]');
+ if(cp){
+  const ok=()=>{$('#askC').textContent='Copied!'};
+  if(navigator.clipboard)navigator.clipboard.writeText(MAIL).then(ok,()=>{$('#askC').textContent='Select and copy it'});else $('#askC').textContent='Select and copy it';
+  return;
+ }
+ const v=e.target.closest('[data-via]');if(!v)return;
+ const f=askF.elements, name=f.n.value.trim(), kind=f.k.value, msg=f.m.value.trim();
+ const su=`${kind} project${name?' from '+name:''}`;
+ const body=`Hi Vlad,\n\n${msg||'I have a project in mind and would love to work with you.'}\n\nWhat I need: ${kind}\n\n${name||''}`.trim();
+ const q=encodeURIComponent, url={
+  gmail:`https://mail.google.com/mail/?view=cm&fs=1&to=${q(MAIL)}&su=${q(su)}&body=${q(body)}`,
+  outlook:`https://outlook.live.com/mail/0/deeplink/compose?to=${q(MAIL)}&subject=${q(su)}&body=${q(body)}`,
+  yahoo:`https://compose.mail.yahoo.com/?to=${q(MAIL)}&subject=${q(su)}&body=${q(body)}`,
+  app:`mailto:${MAIL}?subject=${q(su)}&body=${q(body)}`
+ }[v.dataset.via];
+ if(v.dataset.via==='app')location.href=url;else window.open(url,'_blank','noopener');
+});
+askF.addEventListener('submit',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(!ask.hidden&&e.key==='Escape')closeAsk()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a){e.preventDefault();openAsk(a)}});
 addEventListener('hashchange',nav);
 document.addEventListener('click',e=>{
  const pk=e.target.closest('.pc[data-pop]');if(pk){e.preventDefault();openPop(pk.dataset.pop,pk);return}

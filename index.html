@@ -30,7 +30,7 @@
     <h2 class="d" data-split>Let’s make<br>some <span class="scr">noise</span><b>.</b></h2>
     <div class="row">
       <div><p class="lab" style="color:#0a0a0a99;margin-bottom:8px">Write to me</p><p class="mail" style="margin:0">vladev12@yahoo.com</p></div>
-      <a class="btn" href="mailto:vladev12@yahoo.com" data-c="Say hi">Start a project ↗</a>
+      <a class="btn" href="mailto:vladev12@yahoo.com" data-c="Say hi" data-ask>Start a project ↗</a>
     </div>
     <div class="foot">
       <span>© 2026 Vladislav Starling</span>
@@ -57,6 +57,29 @@
       <p class="pop-note">Sample project. The real one is coming soon.</p>
     </div>
   </div>
+</div>
+<div class="pop ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askT" data-lenis-prevent hidden>
+  <div class="pop-bg" data-close></div>
+  <form class="pop-card" id="askF">
+    <button class="pop-x glass" type="button" data-close aria-label="Close">✕</button>
+    <p class="lab">Start a project</p>
+    <h2 class="d" id="askT">Tell me<br>the idea<b>.</b></h2>
+    <label class="fl"><span>Your name</span><input name="n" autocomplete="name" placeholder="Alex"></label>
+    <fieldset class="fl"><legend>What do you need?</legend><div class="pick">
+      <label><input type="radio" name="k" value="Video editing" checked><span>Video</span></label>
+      <label><input type="radio" name="k" value="Graphic design"><span>Design</span></label>
+      <label><input type="radio" name="k" value="Video and design"><span>Both</span></label>
+    </div></fieldset>
+    <label class="fl"><span>About the project</span><textarea name="m" rows="4" placeholder="What it is, when you need it, and any links."></textarea></label>
+    <p class="lab">Send it with:</p>
+    <div class="via">
+      <button type="button" class="glass" data-via="gmail">Gmail</button>
+      <button type="button" class="glass" data-via="outlook">Outlook</button>
+      <button type="button" class="glass" data-via="yahoo">Yahoo</button>
+      <button type="button" class="glass" data-via="app">Mail app</button>
+    </div>
+    <p class="ask-copy">Or write to <button type="button" data-copy>vladev12@yahoo.com</button> <span id="askC" aria-live="polite"></span></p>
+  </form>
 </div>
 <canvas class="paint" id="paint" aria-hidden="true"></canvas>
 <div class="cur" id="cur"><span></span></div>
