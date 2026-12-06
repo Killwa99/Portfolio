@@ -6,7 +6,7 @@ if(G&&ST)G.registerPlugin(ST);
 
 /* ---------- data (sample) ---------- */
 const VIDEO=[
- {t:'Night Shift',d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ff6a3d','#0a0a0a']},
+ {t:'Night Shift',d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a']},
  {t:'Northbound',d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec']},
  {t:'Pulse',d:'Music video · Edit, VFX cleanup',len:'3:58',k:2,c:['#ef1d36','#14142b','#2f5bff']},
  {t:'Made by Hand',d:'Brand film for a ceramics studio · Edit, grade',len:'1:30',k:3,c:['#e9d8c4','#a8552b','#2a1d16']},
@@ -53,22 +53,22 @@ home:()=>`
  <svg class="hstar" data-star="12" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <div class="hcard glass"><span class="live"></span><div><b>Open for projects</b><span>Video edits, design, 3D</span></div></div>
  <h1 class="d htitle" id="ht"><span class="ln"><span>Video that</span></span><span class="ln"><span>moves<span class="o1">.</span></span></span><span class="ln r"><span>Design that</span></span><span class="ln r"><span>stays<span class="o2">.</span></span></span></h1>
- <div class="hfoot"><span class="cue"><i></i>Scroll to explore</span><p class="lead">I’m Vladislav, Vlad for short, a multi-skilled creative. I cut stories that keep people watching, and design identities people remember. One person, the whole picture.</p></div>
+ <div class="hfoot"><span class="cue"><i></i>Scroll to explore</span><p class="lead">I’m Vlad, a multi-skilled designer and video editor with a passion for creativity. I create stories that keep viewers watching until the very end, and designs people remember. One person, the whole project.</p></div>
 </section>
 ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour grading','Social content'])}
 <section class="band wrap">
  <div class="sh"><h2 class="d" data-split>Pick a<br>side.</h2><p class="mute">Two crafts, one eye. Step into the edit suite or the print studio.</p></div>
  <div class="doors">
-  <a class="door v" href="#video" data-c="Watch"><div class="dtop"><span>${VIDEO.length} projects</span><span class="arrow">↗</span></div><svg class="shape" data-star="9" data-ink="#ef1d36" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Video<br>editing</h3><p>Docs, brand films, music videos and social series.</p></div></a>
+  <a class="door v" href="#video" data-c="Watch"><div class="dtop"><span>${VIDEO.length} projects</span><span class="arrow">↗</span></div><svg class="shape" data-star="9" data-ink="#8a0a1d" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Video<br>editing</h3><p>Docs, brand films, music videos and social series.</p></div></a>
   <a class="door g" href="#design" data-c="Look"><div class="dtop"><span>${DESIGN.length} projects</span><span class="arrow">↗</span></div><svg class="shape" data-blob data-ink="#1c35c9" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Graphic<br>design</h3><p>Identities, posters, packaging and editorial.</p></div></a>
  </div>
 </section>
 <section class="band" style="padding-top:0">
- <div class="wrap sh"><h2 class="d" data-split>Selected<br>work</h2><p class="mute">Keep scrolling, the reel slides sideways.</p></div>
+ <div class="wrap sh"><h2 class="d" data-split>Selected<br><span class="script">work</span></h2><p class="mute">Keep scrolling, the reel slides sideways.</p></div>
  <div class="hz" id="hz"><div class="hz-t">${[vCard(VIDEO[0]),dCard(DESIGN[0]),vCard(VIDEO[2]),dCard(DESIGN[2]),vCard(VIDEO[1]),dCard(DESIGN[1])].join('')}</div></div>
 </section>
 <section class="band wrap" style="padding-top:0">
- <div class="sh"><h2 class="d" data-split>What I<br>can offer</h2><p class="mute">Hire me for one piece, or for the whole launch: the film, the look and everything in between.</p></div>
+ <div class="obox"><div class="sh"><h2 class="d" data-split>What I<br>can <span class="script">offer</span></h2><p class="mute">Hire me for one piece, or for the whole launch: the film, the look and everything in between.</p></div>
  <div class="svc">${[
   ['Video editing','Story-first cuts for docs, ads, YouTube and events.','Edit'],
   ['Motion & titles','Animated type, lower thirds, logo stings.','Motion'],
@@ -76,18 +76,18 @@ ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour gradi
   ['Brand identity','Logos, type, colour and the rules that hold them.','Design'],
   ['Print & posters','Posters, packaging, zines and merch.','Print'],
   ['Social content','Vertical edits, thumbnails and templates that match.','Social']
- ].map(s=>`<div class="sv" data-rv><h3 class="d">${s[0]}</h3><p class="mute">${s[1]}</p><span class="k">${s[2]}</span></div>`).join('')}</div>
+ ].map(s=>`<div class="sv" data-rv><h3 class="d">${s[0]}</h3><p class="mute">${s[1]}</p><span class="k">${s[2]}</span></div>`).join('')}</div></div>
 </section>
 <section class="band wrap" style="padding-top:0">
- <div class="ab"><div><p class="lab" style="margin-bottom:16px">A little about me</p><h2 class="d" data-split>Big ideas.<br>Sharp cuts.</h2><p>I move between the timeline and the artboard every day. That means your video and your visuals come from the same head, so they look and feel like one brand.</p><div class="chips"><span>Video editing</span><span>Motion</span><span>Identity</span><span>Print</span></div><p style="margin-top:28px"><a class="btn o" href="#about">More about me ↗</a></p></div>
- <svg class="atom" data-atom viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+ <div class="ab"><div><p class="script ab-s">A little about me</p><h2 class="d" data-split>Big ideas.<br>Sharp <span class="script">cuts</span><b>.</b></h2><p>I move between the timeline and the artboard every day. That means your video and your visuals come from the same head, so they look and feel like one brand.</p><div class="chips"><span>Video editing</span><span>Motion</span><span>Identity</span><span>Print</span></div><p style="margin-top:28px"><a class="btn o" href="#about">More about me ↗</a></p></div>
+ <svg class="atom" data-globe viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
 </section>`,
 
 video:()=>`
 <section class="ph wrap">
- <svg class="blob" data-star="7" data-ink="#ff5a1f" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <svg class="blob" data-star="7" data-ink="#ef1d36" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Video editing</p>
- <h1 class="d" data-split>Cut to<br>the feel<b>.</b></h1>
+ <h1 class="d" data-split>Cut to<br>the <span class="script">feel</span><b>.</b></h1>
  <div class="sub"><span class="cue"><i></i>Scroll the reel</span><p>Pacing, rhythm and the right frame at the right moment. I edit, grade and finish films from 15 seconds to 15 minutes.</p></div>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,8vw,120px)">
@@ -102,7 +102,7 @@ design:()=>`
 <section class="ph wrap">
  <svg class="blob" data-blob data-ink="#2f5bff" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Graphic design</p>
- <h1 class="d" data-split>Graphic<br>by design<b>.</b></h1>
+ <h1 class="d" data-split>Graphic<br>by <span class="script">design</span><b>.</b></h1>
  <div class="sub"><span class="cue"><i></i>Scroll the wall</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
 </section>
 ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
@@ -110,9 +110,9 @@ ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
 
 about:()=>`
 <section class="ph wrap">
- <svg class="blob" data-atom viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <svg class="blob" data-globe viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">About</p>
- <h1 class="d" data-split>Hi, I’m<br>Vlad<b>.</b></h1>
+ <h1 class="d" data-split>Hi, I’m<br><span class="script">Vlad</span><b>.</b></h1>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)"><p class="say" id="say">I’m a multi-skilled creative who works in two languages: moving image and graphic design. I edit films that hold attention, then build the posters, logos and social pieces that carry the same idea. You get one voice from the first frame to the last print.</p></section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
@@ -125,7 +125,7 @@ about:()=>`
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
  <div class="sh"><h2 class="d" data-split>How it<br>goes</h2></div>
  <div class="steps">${[
-  ['Listen','We talk goals, audience and deadline. I send a short plan.','<circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="28" r="8" fill="#ff5a1f"/>'],
+  ['Listen','We talk goals, audience and deadline. I send a short plan.','<circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="28" r="8" fill="#ef1d36"/>'],
   ['Shape','Moodboards, rough cuts and first sketches to pick a direction.','<path d="M6 46 L28 8 L50 46Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="#2f5bff"/>'],
   ['Make','The full edit and design system, with two rounds of changes.','<rect x="6" y="6" width="44" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="16" height="16" fill="#ef1d36"/>'],
   ['Deliver','Final files in every size you need, plus the source files.','<path d="M28 4 L33 22 L52 28 L33 34 L28 52 L23 34 L4 28 L23 22Z" fill="#2f5bff"/>']
@@ -162,17 +162,24 @@ function mkStar(svg){
   dot.setAttribute('r',(14+3*Math.sin(t*3)).toFixed(1));
  };
 }
-function mkAtom(svg){
- svg.innerHTML=[0,1,2].map(()=>`<ellipse fill="none" stroke="var(--ink)" stroke-width="5"/>`).join('')+[0,1,2].map(j=>`<circle r="7" fill="${['#ff5a1f','#2f5bff','#ef1d36'][j]}"/>`).join('')+'<circle r="16" fill="var(--ink)"/>';
- const el=$$('ellipse',svg), e=$$('circle',svg);
+/* wireframe globe: turns on its own, tilts toward the mouse, spins faster with scroll */
+function mkGlobe(svg){
+ svg.innerHTML='<circle r="96" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".18"/><path fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".2"/><path fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle r="8" fill="#ef1d36"/><circle r="6" fill="#2f5bff"/>';
+ const [ring,back,front,s1,s2]=svg.children, R=84, lines=[];
+ for(let m=0;m<8;m++){const lo=m/8*Math.PI,L=[];for(let k=0;k<=32;k++){const la=k/32*Math.PI*2;L.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)])}lines.push(L)}
+ for(let p=1;p<6;p++){const la=-Math.PI/2+p/6*Math.PI,y=Math.sin(la),c=Math.cos(la),L=[];for(let k=0;k<=32;k++){const a=k/32*Math.PI*2;L.push([Math.cos(a)*c,y,Math.sin(a)*c])}lines.push(L)}
+ let spin=0, lt=0;
  return t=>{
-  for(let j=0;j<3;j++){
-   const ang=j*60+t*14+window.scrollY*.04, f=.3+.14*Math.sin(t*.9+j*2.1), rx=96, ry=96*f;
-   el[j].setAttribute('rx',rx);el[j].setAttribute('ry',ry.toFixed(1));el[j].setAttribute('transform',`rotate(${ang.toFixed(1)})`);
-   const th=t*(1.4+j*.35)+j*2, x=rx*Math.cos(th), y=ry*Math.sin(th), A=ang*Math.PI/180;
-   e[j].setAttribute('cx',(x*Math.cos(A)-y*Math.sin(A)).toFixed(1));e[j].setAttribute('cy',(x*Math.sin(A)+y*Math.cos(A)).toFixed(1));
-  }
-  e[3].setAttribute('r',(15+2.5*Math.sin(t*2.4)).toFixed(1));
+  const r=svg._r||{left:0,top:0,width:1,height:1}, mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2)), my=Math.max(-1,Math.min(1,(mouse.y-r.top-r.height/2)/innerHeight*2));
+  const dt=lt?Math.min(.1,t-lt):0;lt=t;spin+=dt*(.35+Math.min(Math.abs(vel)*.02,2));
+  const ay=spin+mx*.7, ax=-.4+my*.6+Math.sin(t*.4)*.08, k=R*(1+.035*Math.sin(t*1.6));
+  const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+  const pj=v=>{const x=v[0]*cy+v[2]*sy,z=-v[0]*sy+v[2]*cy;return[x*k,(v[1]*cx-z*sx)*k,v[1]*sx+z*cx]};
+  let df='',db='';
+  for(const L of lines){let a=pj(L[0]),side=null;for(let i=1;i<L.length;i++){const b=pj(L[i]),f=a[2]+b[2]>0;const pt=b[0].toFixed(1)+','+b[1].toFixed(1);if(f!==side){const mv='M'+a[0].toFixed(1)+','+a[1].toFixed(1);if(f)df+=mv;else db+=mv;side=f}if(f)df+='L'+pt;else db+='L'+pt;a=b}}
+  front.setAttribute('d',df);back.setAttribute('d',db);
+  [[s1,t*1.1,1.18,.32],[s2,-t*.8+2,1.08,-.5]].forEach(([el,th,rr,tl])=>{const x=Math.cos(th)*rr,z=Math.sin(th)*rr,y=x*tl;const p=pj([x,y,z]);el.setAttribute('cx',p[0].toFixed(1));el.setAttribute('cy',p[1].toFixed(1));el.setAttribute('opacity',p[2]>0?1:.35)});
+  ring.setAttribute('r',(k+12).toFixed(1));
  };
 }
 function mkBlob(svg){
@@ -192,7 +199,7 @@ const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 function buildShapes(){
  io.disconnect();
- shapes=$$('[data-star],[data-atom],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-atom')?mkAtom(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
+ shapes=$$('[data-star],[data-globe],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-globe')?mkGlobe(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
  mqs=$$('[data-mq]').map(el=>({el,w:1}));
  measure();
  shapes.forEach(o=>o.f(1));
@@ -218,7 +225,11 @@ const goTo=(y,imm)=>lenis?lenis.scrollTo(y,{immediate:!!imm,duration:1.6}):scrol
 let lastY=scrollY;
 
 /* main loop */
-const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100};
+const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100}, spot=$('#spot'), dots=$('#spot i'), orbs=$('.orbs');
+let spx=innerWidth/2, spy=innerHeight/2;
+document.addEventListener('pointerleave',()=>spot.classList.remove('on'));
+document.addEventListener('pointerenter',()=>spot.classList.add('on'));
+addEventListener('pointermove',()=>spot.classList.add('on'),{once:true});
 let mqx=0, mqdir=-1, frame=0, lastT=0;
 function loop(now){
  const t=now/1000, dt=Math.min(3,(now-(lastT||now))/16.7);lastT=now;
@@ -231,6 +242,7 @@ function loop(now){
  const sk=Math.max(-12,Math.min(12,-vel*.35)).toFixed(2);
  mqs.forEach((m,i)=>{const w=m.w;const x=((mqx*(i%2?-1:1))%w+w)%w-w;m.el.style.transform=`translate3d(${x.toFixed(1)}px,0,0) skewX(${sk}deg)`});
  if(!lenis)vel*=.9;
+ if(mouse.x>-1e3){spx+=(mouse.x-spx)*.09;spy+=(mouse.y-spy)*.09;const ox=spx-350,oy=spy-350;spot.style.transform=`translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0)`;dots.style.backgroundPosition=`${(-ox%26).toFixed(1)}px ${(-oy%26).toFixed(1)}px`;orbs.style.transform=`translate3d(${((spx/innerWidth-.5)*-50).toFixed(1)}px,${((spy/innerHeight-.5)*-50).toFixed(1)}px,0)`}
  cpos.x+=(mouse.x-cpos.x)*.2;cpos.y+=(mouse.y-cpos.y)*.2;cur.style.transform=`translate3d(${cpos.x}px,${cpos.y}px,0)`;
  requestAnimationFrame(loop);
 }
@@ -243,12 +255,11 @@ let ctx=null;
 function splitWords(el){
  if(!el||el.dataset.split==='done')return;
  el.dataset.split='done';
- const parts=[];
+ const parts=[];let sp=true;
  el.childNodes.forEach(n=>{
-  if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>parts.push({t:w}))}
-  else if(n.nodeName==='BR')parts.push({br:1});
-  else if(parts.length&&!parts[parts.length-1].br)parts[parts.length-1].after=n.cloneNode(true);
-  else parts.push({n:n.cloneNode(true)});
+  if(n.nodeType===3){const tx=n.textContent;tx.split(/\s+/).filter(Boolean).forEach(w=>parts.push({t:w}));if(tx.trim())sp=/\s$/.test(tx);else if(tx)sp=true}
+  else if(n.nodeName==='BR'){parts.push({br:1});sp=true}
+  else{if(parts.length&&!parts[parts.length-1].br&&!sp)parts[parts.length-1].after=n.cloneNode(true);else parts.push({n:n.cloneNode(true)});sp=false}
  });
  el.textContent='';
  parts.forEach((p,i)=>{
@@ -325,8 +336,10 @@ if(G&&ST&&!RM){
 }
 
 /* ---------- router with wipe ---------- */
-const wipe=$('#wipe');
-if(G)G.set(wipe,{y:0,yPercent:101});
+const cols=$$('#wipe>i'), wmid=$('#wipe .wmid'), wstar=$('#wipe svg'), wname=$('#wipe .wname'), app=$('#app');
+const NAMES={home:'Home',video:'Video',design:'Design',about:'About'};
+const resetWipe=()=>{G.set(cols,{scaleY:0});G.set(wmid,{scale:0,opacity:0,y:0})};
+if(G)resetWipe();
 let route=null, busy=false;
 function show(name){
  if(ctx){ctx.revert();ctx=null}
@@ -340,8 +353,8 @@ function show(name){
  buildShapes();animate();
  ST&&ST.refresh();
 }
-const ACC={home:'var(--orange)',video:'var(--orange)',design:'var(--blue)',about:'var(--red)'};
-const setAcc=n=>document.documentElement.style.setProperty('--acc',ACC[n]||ACC.home);
+const ACC={home:'var(--red)',video:'var(--red)',design:'var(--blue)',about:'var(--blue)'};
+const setAcc=n=>{const s=document.documentElement.style,a=ACC[n]||ACC.home;s.setProperty('--acc',a);s.setProperty('--acc2',a==='var(--red)'?'var(--blue)':'var(--red)')};
 function nav(){
  let n=location.hash.slice(1);
  if(n==='talk'){if(!route)show('home');goTo('#talk');return}
@@ -349,15 +362,20 @@ function nav(){
  if(n===route){goTo(0);return}
  if(!route||!G||RM){show(n);return}
  if(busy)return;busy=true;
- setAcc(n);
- const done=()=>{G.killTweensOf(wipe);G.set(wipe,{y:0,yPercent:-101});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
- const safe=setTimeout(()=>{if(route!==n)show(n);done()},3500);
+ setAcc(n);wname.textContent=NAMES[n];
+ const done=()=>{G.killTweensOf([...cols,wmid,wstar]);resetWipe();G.set(app,{clearProps:'transform,opacity'});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
+ const safe=setTimeout(()=>{if(route!==n)show(n);done()},4500);
  G.timeline({onComplete:done})
-  .set(wipe,{y:0,yPercent:101,borderRadius:'50% 50% 0 0 / 30% 30% 0 0'})
-  .to(wipe,{yPercent:0,borderRadius:'0% 0% 0 0 / 0% 0% 0 0',duration:.7,ease:'expo.inOut'})
-  .fromTo('#wipe svg',{rotate:-90,scale:.4},{rotate:0,scale:1,duration:.7,ease:'expo.out'},'<.2')
-  .add(()=>{try{show(n)}catch(err){console.error(err)}})
-  .to(wipe,{yPercent:-101,borderRadius:'0 0 50% 50% / 0 0 30% 30%',duration:.8,ease:'expo.inOut'},'+=.1');
+  .to(app,{y:-50,opacity:.25,duration:.55,ease:'power3.in'},0)
+  .set(cols,{transformOrigin:'50% 100%'},0)
+  .to(cols,{scaleY:1,duration:.65,ease:'expo.inOut',stagger:{each:.055,from:'center'}},0)
+  .fromTo(wmid,{scale:.4,opacity:0,y:30},{scale:1,opacity:1,y:0,duration:.7,ease:'expo.out'},.4)
+  .fromTo(wstar,{rotate:-180},{rotate:0,duration:1.1,ease:'expo.out'},.4)
+  .add(()=>{G.set(app,{clearProps:'transform,opacity'});try{show(n)}catch(err){console.error(err)}})
+  .set(cols,{transformOrigin:'50% 0%'})
+  .to(wmid,{scale:.7,y:-50,opacity:0,duration:.45,ease:'power3.in'},'+=.25')
+  .to(cols,{scaleY:0,duration:.75,ease:'expo.inOut',stagger:{each:.055,from:'edges'}},'-=.25')
+  .add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},'-=.55');
 }
 addEventListener('hashchange',nav);
 document.addEventListener('click',e=>{
