@@ -6,7 +6,7 @@
 <title>Vladislav Starling Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <div class="wrap">
     <svg class="ring" id="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Inter Tight" font-weight="800" font-size="19" letter-spacing="3.2" fill="#0a0a0a"><textPath href="#cp">VIDEO EDITING ✺ GRAPHIC DESIGN ✺ MOTION ✺ </textPath></text><polygon fill="#2f5bff" points="100,62 108,88 134,80 116,100 134,120 108,112 100,138 92,112 66,120 84,100 66,80 92,88"/></svg>
     <p class="lab" style="color:#0a0a0a99">Have a project in mind?</p>
-    <h2 class="d" data-split>Let’s make<br>some noise<b>.</b></h2>
+    <h2 class="d" data-split>Let’s make<br><span class="scr">some noise</span><b>.</b></h2>
     <div class="row">
       <div><p class="lab" style="color:#0a0a0a99;margin-bottom:8px">Write to me</p><p class="mail" style="margin:0">vladev12@yahoo.com</p></div>
       <a class="btn" href="mailto:vladev12@yahoo.com" data-c="Say hi">Start a project ↗</a>
@@ -42,6 +42,22 @@
 </section>
 
 <div class="wipe" id="wipe" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="wl1" fill="#f2f1ec"/><path class="wl2" fill="#0a0a0a"/></svg><div class="wtx"><div class="wmask"><p class="wname"></p></div></div></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" data-lenis-prevent hidden>
+  <div class="pop-bg" data-close></div>
+  <div class="pop-card">
+    <button class="pop-x glass" type="button" data-close aria-label="Close">✕</button>
+    <div class="pop-media" id="popM"></div>
+    <div class="pop-info">
+      <p class="lab" id="popK"></p>
+      <h2 class="d" id="popT"></h2>
+      <p class="mute" id="popD"></p>
+      <p class="pop-b" id="popB"></p>
+      <dl class="pop-f" id="popF"></dl>
+      <div class="pop-nav"><button class="glass" type="button" data-step="-1">← Previous</button><button class="glass" type="button" data-step="1">Next →</button></div>
+      <p class="pop-note">Sample project. The real one is coming soon.</p>
+    </div>
+  </div>
+</div>
 <canvas class="paint" id="paint" aria-hidden="true"></canvas>
 <div class="cur" id="cur"><span></span></div>
 

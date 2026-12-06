@@ -6,20 +6,20 @@ if(G&&ST)G.registerPlugin(ST);
 
 /* ---------- data (sample) ---------- */
 const VIDEO=[
- {t:'Night Shift',d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a']},
- {t:'Northbound',d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec']},
- {t:'Pulse',d:'Music video · Edit, VFX cleanup',len:'3:58',k:2,c:['#ef1d36','#14142b','#2f5bff']},
- {t:'Made by Hand',d:'Brand film for a ceramics studio · Edit, grade',len:'1:30',k:3,c:['#e9d8c4','#a8552b','#2a1d16']},
- {t:'Weekly Drop',d:'Social series, 24 vertical episodes · Edit, captions',len:'0:45',k:4,c:['#c6ff3d','#0a0a0a','#f2f1ec']},
- {t:'Open Studio',d:'Event recap · Multicam edit',len:'2:10',k:5,c:['#2b2b2b','#f2f1ec','#2f5bff']}
+ {t:'Night Shift',d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a'],x:"A night with the people who keep a city running. I cut 40 hours of footage into 12 quiet, tense minutes, then graded it cold and blue.",tools:"CapCut, Blurrr"},
+ {t:'Northbound',d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec'],x:"A road trip north, told in 160 seconds. A music-led edit with layered field sound and slow, wide shots.",tools:"CapCut"},
+ {t:'Pulse',d:'Music video · Edit, VFX cleanup',len:'3:58',k:2,c:['#ef1d36','#14142b','#2f5bff'],x:"Fast cuts locked to every beat, with light VFX cleanup on the performance shots and a punchy red look.",tools:"Blurrr, CapCut, Blender"},
+ {t:'Made by Hand',d:'Brand film for a ceramics studio · Edit, grade',len:'1:30',k:3,c:['#e9d8c4','#a8552b','#2a1d16'],x:"A slow, warm film about clay, hands and fire, made for a small ceramics studio to open their shop page.",tools:"CapCut, Photoshop"},
+ {t:'Weekly Drop',d:'Social series, 24 vertical episodes · Edit, captions',len:'0:45',k:4,c:['#c6ff3d','#0a0a0a','#f2f1ec'],x:"24 vertical episodes with one shared look, animated captions and a hook in the first second of each.",tools:"CapCut, Blurrr"},
+ {t:'Open Studio',d:'Event recap · Multicam edit',len:'2:10',k:5,c:['#2b2b2b','#f2f1ec','#2f5bff'],x:"Three cameras, one evening. A two-minute recap cut and delivered the same night.",tools:"CapCut"}
 ];
 const DESIGN=[
- {t:'Forma',d:'Brand identity · Packaging · Print',bg:'#d9d8d3',p:'#f6f5f1',ink:'#111',big:'forma',a:'Form & function',b:'Vol. 01',f:'A new perspective on everyday living.',r:'-3deg',low:1},
- {t:'Still Studio',d:'Typography · Poster series · Art direction',bg:'#1e1e1d',p:'#e4e3de',ink:'#111',big:'STILL<br>LOUD.',a:'Still Studio',b:'Poster no. 02',f:'Experiments in typography · 2026/001',r:'2deg'},
- {t:'Signal Festival',d:'Event identity · Posters · Social',bg:'#2f5bff',p:'#0a0a0a',ink:'#2f5bff',big:'SIG<br>NAL',a:'Signal Fest',b:'08—10 Aug',f:'Three nights of sound and light.',r:'-2deg'},
- {t:'Kiln & Co',d:'Logo · Packaging · Signage',bg:'#cdb79e',p:'#2a1d16',ink:'#efe3d2',big:'kiln<br>&amp;co',a:'Ceramics',b:'Est. 2019',f:'Slow made, fired twice.',r:'3deg',low:1},
- {t:'Fieldnotes',d:'Editorial design · Magazine',bg:'#2f5d3a',p:'#f2f1ec',ink:'#2f5d3a',big:'Field<br>notes',a:'Issue 07',b:'Spring',f:'Walking, looking, writing it down.',r:'-1.5deg'},
- {t:'Halftone',d:'Type specimen · Print',bg:'#ffd23f',p:'#111',ink:'#ffd23f',big:'Aa<br>Gg',a:'Halftone Sans',b:'Specimen',f:'Seven weights, one loud voice.',r:'2.5deg'}
+ {t:'Forma',d:'Brand identity · Packaging · Print',bg:'#d9d8d3',p:'#f6f5f1',ink:'#111',big:'forma',a:'Form & function',b:'Vol. 01',f:'A new perspective on everyday living.',r:'-3deg',low:1,x:"A calm identity for a homeware brand: a soft wordmark, an earthy palette and simple, honest packaging.",tools:"Illustrator, InDesign"},
+ {t:'Still Studio',d:'Typography · Poster series · Art direction',bg:'#1e1e1d',p:'#e4e3de',ink:'#111',big:'STILL<br>LOUD.',a:'Still Studio',b:'Poster no. 02',f:'Experiments in typography · 2026/001',r:'2deg',x:"A poster series that tests how loud type can get with only black, white and grey.",tools:"Illustrator, Photoshop"},
+ {t:'Signal Festival',d:'Event identity · Posters · Social',bg:'#2f5bff',p:'#0a0a0a',ink:'#2f5bff',big:'SIG<br>NAL',a:'Signal Fest',b:'08—10 Aug',f:'Three nights of sound and light.',r:'-2deg',x:"Identity for a three-night music festival, from street posters to animated social posts.",tools:"Illustrator, Photoshop, Blender"},
+ {t:'Kiln & Co',d:'Logo · Packaging · Signage',bg:'#cdb79e',p:'#2a1d16',ink:'#efe3d2',big:'kiln<br>&amp;co',a:'Ceramics',b:'Est. 2019',f:'Slow made, fired twice.',r:'3deg',low:1,x:"Logo, labels and shop signs for a ceramics studio, built around the round shape of a kiln.",tools:"Illustrator, Photoshop"},
+ {t:'Fieldnotes',d:'Editorial design · Magazine',bg:'#2f5d3a',p:'#f2f1ec',ink:'#2f5d3a',big:'Field<br>notes',a:'Issue 07',b:'Spring',f:'Walking, looking, writing it down.',r:'-1.5deg',x:"Layout and type system for a quarterly nature magazine, with room for big photos and long reads.",tools:"InDesign, Photoshop"},
+ {t:'Halftone',d:'Type specimen · Print',bg:'#ffd23f',p:'#111',ink:'#ffd23f',big:'Aa<br>Gg',a:'Halftone Sans',b:'Specimen',f:'Seven weights, one loud voice.',r:'2.5deg',x:"A specimen booklet for a display typeface in seven weights, printed in yellow and black.",tools:"InDesign, Illustrator"}
 ];
 
 /* ---------- artwork ---------- */
@@ -40,8 +40,8 @@ function thumb(v){
 function poster(p){
  return `<div class="pst" style="background:${p.p};color:${p.ink};--r:${p.r}"><div class="sm"><span>${p.a}</span><span>${p.b}</span></div><div class="big"${p.low?' style="text-transform:none"':''}>${p.big}</div><div><hr><div class="ft">${p.f}</div></div></div>`;
 }
-const vCard=v=>`<a class="pc" href="#video" data-c="Play"><div class="frame"><div class="in" data-par>${thumb(v)}</div><span class="play"></span><span class="dur">${v.len}</span></div><div class="pmeta"><div><h3>${v.t}</h3><p>${v.d}</p></div><span class="tag vid">Video</span></div></a>`;
-const dCard=p=>`<a class="pc" href="#design" data-c="View"><div class="frame" style="background:${p.bg}"><div class="in" data-par>${poster(p)}</div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
+const vCard=v=>`<a class="pc" href="#video" data-c="Play" data-pop="v${VIDEO.indexOf(v)}"><div class="frame"><div class="in" data-par>${thumb(v)}</div><span class="play"></span><span class="dur">${v.len}</span></div><div class="pmeta"><div><h3>${v.t}</h3><p>${v.d}</p></div><span class="tag vid">Video</span></div></a>`;
+const dCard=p=>`<a class="pc" href="#design" data-c="View" data-pop="d${DESIGN.indexOf(p)}"><div class="frame" style="background:${p.bg}"><div class="in" data-par>${poster(p)}</div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
 const STAR='<svg viewBox="-100 -100 200 200"><polygon points="0,-100 18,-34 71,-71 34,-18 100,0 34,18 71,71 18,34 0,100 -18,34 -71,71 -34,18 -100,0 -34,-18 -71,-71 -18,-34"/></svg>';
 const mq=w=>`<div class="mq" aria-hidden="true"><div class="mq-t" data-mq>${[0,1].map(()=>w.map((x,k)=>`<span class="${k%2?'o':''}">${x}</span>${STAR}`).join('')).join('')}</div></div>`;
 
@@ -80,7 +80,7 @@ ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour gradi
 </section>
 <section class="band wrap" style="padding-top:0">
  <div class="ab"><div><p class="lab" style="margin-bottom:16px">A little about me</p><h2 class="d" data-split>Big ideas.<br>Sharp cuts<b>.</b></h2><p>I move between the timeline and the artboard every day. That means your video and your visuals come from the same head, so they look and feel like one brand.</p><div class="chips"><span>Video editing</span><span>Motion</span><span>Identity</span><span>Print</span></div><p style="margin-top:28px"><a class="btn o" href="#about">More about me ↗</a></p></div>
- <svg class="atom" data-tv viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+ <svg class="atom" data-bolt data-c="Zap" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
 </section>`,
 
 video:()=>`
@@ -110,7 +110,7 @@ ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
 
 about:()=>`
 <section class="ph wrap">
- <svg class="blob" data-tv viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <svg class="blob" data-bolt data-c="Zap" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">About</p>
  <h1 class="d" data-split>Hi, I’m<br>Vlad<b>.</b></h1>
 </section>
@@ -162,35 +162,100 @@ function mkStar(svg){
   dot.setAttribute('r',(14+3*Math.sin(t*3)).toFixed(1));
  };
 }
-/* old TV: white noise on the screen, wobbling antennas, leans toward the mouse, jolts with scroll */
-let tvId=0;
-function mkTV(svg){
- const id='tvn'+(++tvId), S='stroke="var(--ink)" stroke-linecap="round"';
- svg.innerHTML=`<defs><filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="0"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer></filter><clipPath id="${id}c"><rect x="-80" y="-40" width="124" height="100" rx="18"/></clipPath></defs>
-<g class="tv">
- <g class="ant"><line x1="-6" y1="-56" x2="-46" y2="-98" ${S} stroke-width="4"/><circle cx="-46" cy="-98" r="5" fill="var(--ink)"/></g>
- <g class="ant"><line x1="6" y1="-56" x2="40" y2="-102" ${S} stroke-width="4"/><circle cx="40" cy="-102" r="5" fill="var(--ink)"/></g>
- <rect x="-98" y="-58" width="196" height="136" rx="26" fill="#0a0a0a" stroke="var(--ink)" stroke-width="5"/>
- <g clip-path="url(#${id}c)"><rect x="-80" y="-40" width="124" height="100" filter="url(#${id})"/><rect class="roll" x="-80" y="-40" width="124" height="18" fill="#fff" opacity=".2"/></g>
- <rect x="-80" y="-40" width="124" height="100" rx="18" fill="none" stroke="var(--ink)" stroke-width="3"/>
- <circle cx="70" cy="-22" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/><line class="k1" x1="70" y1="-22" x2="70" y2="-30" ${S} stroke-width="3"/>
- <circle cx="70" cy="8" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/><line class="k2" x1="70" y1="8" x2="70" y2="0" ${S} stroke-width="3"/>
- ${[30,40,50].map(y=>`<line x1="60" y1="${y}" x2="80" y2="${y}" ${S} stroke-width="3" opacity=".6"/>`).join('')}
- <line x1="-62" y1="78" x2="-74" y2="100" ${S} stroke-width="5"/><line x1="62" y1="78" x2="74" y2="100" ${S} stroke-width="5"/>
-</g>`;
- const g=svg.querySelector('.tv'), turb=svg.querySelector('feTurbulence'), roll=svg.querySelector('.roll'), ants=svg.querySelectorAll('.ant'), k1=svg.querySelector('.k1'), k2=svg.querySelector('.k2');
- let n=0;
- return t=>{
-  const r=svg._r||{left:0,top:0,width:1,height:1}, mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
-  if(++n%2===0)turb.setAttribute('seed',n%97);
-  roll.setAttribute('y',(-58+(t*40)%130).toFixed(1));
-  const kick=Math.min(Math.abs(vel)*.25,8);
-  g.setAttribute('transform',`translate(0,${(Math.sin(t*2)*2-kick*.4).toFixed(1)}) rotate(${(mx*7+Math.sin(t*1.3)*1.5).toFixed(1)})`);
-  ants[0].setAttribute('transform',`rotate(${(Math.sin(t*2.6)*6+kick).toFixed(1)} -6 -56)`);
-  ants[1].setAttribute('transform',`rotate(${(Math.sin(t*2.2+1)*6-kick).toFixed(1)} 6 -56)`);
-  k1.setAttribute('transform',`rotate(${(t*40%360).toFixed(0)} 70 -22)`);
-  k2.setAttribute('transform',`rotate(${(mx*120).toFixed(0)} 70 8)`);
+/* lightning bolt: floats and leans toward the mouse, crackles with small sparks on hover, strikes from the sky on click */
+let boltId=0;
+const BOLT='M-10,-100 L48,-100 L14,-24 L54,-24 L-32,102 L-8,12 L-50,12 Z';
+const BOLT_PTS=[[-10,-100],[48,-100],[14,-24],[54,-24],[-32,102],[-8,12],[-50,12]];
+function jag(x1,y1,x2,y2,disp,depth){
+ let pts=[[x1,y1],[x2,y2]];
+ for(let i=0;i<depth;i++){
+  const n=[];
+  for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,o=(Math.random()-.5)*disp;n.push(a,[(a[0]+b[0])/2-dy/l*o,(a[1]+b[1])/2+dx/l*o])}
+  n.push(pts[pts.length-1]);pts=n;disp/=2;
+ }
+ return pts;
+}
+function mkBolt(svg){
+ const id='blt'+(++boltId);
+ svg.innerHTML=`<defs><filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<circle class="halo" r="86" fill="var(--acc)" filter="url(#${id})" opacity="0"/>
+<g class="bz"><path class="bglow" d="${BOLT}" fill="var(--acc)" filter="url(#${id})" opacity=".45"/><path d="${BOLT}" fill="var(--ink)"/><path d="M2,-90 L34,-90 L8,-34" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/></g>
+<g class="arcs" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>`;
+ const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
+ let hov=0, e=0, hit=0, n=0, lastT=0;
+ svg.addEventListener('pointerenter',()=>hov=1);
+ svg.addEventListener('pointerleave',()=>hov=0);
+ svg.addEventListener('click',()=>{hit=1;strike(svg)});
+ /* a few sparks jumping off the edges of the bolt */
+ const spark=(count,len)=>{
+  let h='';
+  for(let i=0;i<count;i++){
+   const k=Math.floor(Math.random()*BOLT_PTS.length), a=BOLT_PTS[k], b=BOLT_PTS[(k+1)%BOLT_PTS.length], u=Math.random();
+   const x=a[0]+(b[0]-a[0])*u, y=a[1]+(b[1]-a[1])*u, ang=Math.atan2(y,x)+(Math.random()-.5)*1.4, L=len*(.6+Math.random()*.7);
+   const pts=jag(x,y,x+Math.cos(ang)*L,y+Math.sin(ang)*L,L*.5,4);
+   h+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" stroke-width="${(1.2+Math.random()*2.2).toFixed(1)}"/>`;
+  }
+  arcs.innerHTML=h;
  };
+ return t=>{
+  const dt=Math.min(.05,t-(lastT||t));lastT=t;n++;
+  e+=(hov-e)*Math.min(1,dt*10);hit=Math.max(0,hit-dt*1.6);
+  const p=Math.max(e,hit), r=svg._r||{left:0,top:0,width:1,height:1};
+  const mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
+  const jx=p>.05?(Math.random()-.5)*6*p:0, jy=p>.05?(Math.random()-.5)*6*p:0;
+  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(mx*10+Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.08+hit*.18).toFixed(3)})`);
+  const flick=p>.05&&Math.random()<.35?.25:1;
+  glow.setAttribute('opacity',((.35+.15*Math.sin(t*3)+p*.5)*flick).toFixed(2));
+  halo.setAttribute('opacity',(p*.55*flick).toFixed(2));
+  if(p>.05){if(n%3===0){spark(hit>.1?7:3,hit>.1?70:40);arcs.setAttribute('opacity',Math.min(1,p*1.3).toFixed(2))}}
+  else if(Math.random()<.006){spark(1,26);arcs.setAttribute('opacity','.7')}
+  else if(n%8===0&&arcs.firstChild)arcs.innerHTML='';
+ };
+}
+/* the big strike: forked lightning from the top of the screen down to the icon, a white flash and a shake */
+let zap=null, zc=null;
+function strike(svg){
+ if(RM)return;
+ if(!zap){zap=document.createElement('canvas');zap.className='zap';zap.setAttribute('aria-hidden','true');document.body.appendChild(zap);zc=zap.getContext('2d')}
+ const d=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+ zap.width=W*d;zap.height=H*d;zc.setTransform(d,0,0,d,0,0);
+ const r=svg.getBoundingClientRect(), tx=r.left+r.width/2, ty=r.top+r.height*.3;
+ const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff';
+ const make=()=>{
+  const out=[];
+  for(let m=0;m<3;m++){
+   const sx=tx+(Math.random()-.5)*W*.7, main=jag(sx,-20,tx+(Math.random()-.5)*20,ty,Math.max(160,Math.abs(ty)*.35),7);
+   out.push({p:main,w:m?2.4:4});
+   for(let b=0;b<4;b++){
+    const i=Math.floor(main.length*(.15+Math.random()*.6)), s=main[i], a=Math.atan2(ty-s[1],tx-s[0])+(Math.random()<.5?-1:1)*(.5+Math.random()*.7), L=80+Math.random()*220;
+    out.push({p:jag(s[0],s[1],s[0]+Math.cos(a)*L,s[1]+Math.sin(a)*L,L*.45,5),w:1.2});
+   }
+  }
+  return out;
+ };
+ let bolts=make();const t0=performance.now();
+ const line=(pts)=>{zc.beginPath();zc.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)zc.lineTo(pts[i][0],pts[i][1]);zc.stroke()};
+ const draw=now=>{
+  const k=(now-t0)/900;
+  zc.clearRect(0,0,W,H);
+  if(k>=1){zap.style.opacity=0;return}
+  zap.style.opacity=1;
+  if(k>.28&&k<.31)bolts=make(); /* a second, quick restrike */
+  const on=!(k>.18&&k<.26)&&!(k>.5&&k<.56), a=Math.pow(1-k,1.6);
+  if(k<.3){zc.fillStyle=`rgba(255,255,255,${((.3-k)/.3*.55).toFixed(3)})`;zc.fillRect(0,0,W,H)}
+  if(on){
+   zc.lineCap='round';zc.lineJoin='round';
+   for(const b of bolts){
+    zc.globalAlpha=a*.5;zc.strokeStyle=acc;zc.lineWidth=b.w*5;zc.shadowColor=acc;zc.shadowBlur=30;line(b.p);
+    zc.shadowBlur=0;zc.globalAlpha=a;zc.strokeStyle='#fff';zc.lineWidth=b.w;line(b.p);
+   }
+   zc.globalAlpha=1;
+  }
+  requestAnimationFrame(draw);
+ };
+ requestAnimationFrame(draw);
+ const sec=svg.closest('section');
+ if(G&&sec)G.fromTo(sec,{x:0},{keyframes:{x:[-14,12,-9,7,-4,2,0]},duration:.5,ease:'none',clearProps:'transform'});
 }
 function mkBlob(svg){
  const ink=svg.dataset.ink||'var(--red)', N=9;
@@ -209,7 +274,7 @@ const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 function buildShapes(){
  io.disconnect();
- shapes=$$('[data-star],[data-tv],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-tv')?mkTV(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
+ shapes=$$('[data-star],[data-bolt],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-bolt')?mkBolt(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
  mqs=$$('[data-mq]').map(el=>({el,w:1}));
  measure();
  shapes.forEach(o=>o.f(1));
@@ -237,33 +302,40 @@ let lastY=scrollY;
 /* main loop */
 const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100};
 let mqx=0, mqdir=-1, frame=0, lastT=0;
-/* paint brush: the mouse paints on a layer that inverts what is under it, so white on black and black on white */
+/* paint brush: a layer behind the page, so it only paints the empty background, never text or panels.
+   the brush tip glides after the mouse and is drawn as one smooth curve every frame */
 const paint=$('#paint'), pc=paint.getContext('2d'), fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
-let dpr=1, lastPaint=-1e9, lastMove=0, bp=null, bw=14, dirty=false;
-function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
+let dpr=1, lastPaint=-1e9, dirty=false, canPaint=false, tip=null, lmid=null, bw=12, popOpen=false;
+function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round';dirty=false}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
-const bristles=[...Array(7)].map((_,i)=>({o:(i-3)/3,w:.12+Math.random()*.2,a:.3+Math.random()*.5}));
-function brush(x,y,now){
- if(!bp||now-lastMove>140){bp={x,y,mx:x,my:y};lastMove=now;return}
- lastMove=now;
- const dx=x-bp.x, dy=y-bp.y, d=Math.hypot(dx,dy);if(d<1.5)return;
- bw+=(Math.max(5,Math.min(30,34-d*.6))-bw)*.3; /* slow strokes are fat, fast ones thin out */
- const mx=(bp.x+x)/2, my=(bp.y+y)/2, nx=-dy/d, ny=dx/d;
- pc.globalCompositeOperation='source-over';pc.strokeStyle='#fff';
- pc.globalAlpha=1;pc.lineWidth=bw;pc.beginPath();pc.moveTo(bp.mx,bp.my);pc.quadraticCurveTo(bp.x,bp.y,mx,my);pc.stroke();
- for(const b of bristles){const o=b.o*bw*.66;pc.globalAlpha=b.a;pc.lineWidth=Math.max(1,bw*b.w);pc.beginPath();pc.moveTo(bp.mx+nx*o,bp.my+ny*o);pc.quadraticCurveTo(bp.x+nx*o,bp.y+ny*o,mx+nx*o,my+ny*o);pc.stroke()}
- bp={x,y,mx,my};lastPaint=now;dirty=true;
+/* anything that is text, a panel, a card or a button stops the brush */
+const NOPAINT='.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
+function stepPaint(now){
+ if(!tip){if(mouse.x<-1e3)return;tip={x:mouse.x,y:mouse.y}}
+ const px=tip.x, py=tip.y;
+ tip.x+=(mouse.x-tip.x)*.42;tip.y+=(mouse.y-tip.y)*.42;
+ const d=Math.hypot(tip.x-px,tip.y-py);
+ if(!canPaint||popOpen){lmid=null;return}
+ if(d<.4)return;
+ const mid={x:(px+tip.x)/2,y:(py+tip.y)/2};
+ if(!lmid){lmid=mid;return}
+ bw+=(Math.max(7,Math.min(26,28-d*.55))-bw)*.12; /* slow strokes are fat, fast ones thin out */
+ pc.globalCompositeOperation='source-over';pc.globalAlpha=1;pc.strokeStyle='#fff';
+ pc.shadowColor='rgba(255,255,255,.55)';pc.shadowBlur=10;
+ pc.lineWidth=bw;pc.beginPath();pc.moveTo(lmid.x,lmid.y);pc.quadraticCurveTo(px,py,mid.x,mid.y);pc.stroke();
+ pc.shadowBlur=0;
+ lmid=mid;lastPaint=now;dirty=true;
 }
 /* the paint slowly dries away, then the layer is wiped clean */
 function fadePaint(now){
  if(!dirty)return;
  const age=now-lastPaint;
- if(age>3200){pc.clearRect(0,0,innerWidth,innerHeight);dirty=false;return}
- if(age>500){pc.globalCompositeOperation='destination-out';pc.globalAlpha=age>2200?.12:.045;pc.fillRect(0,0,innerWidth,innerHeight)}
+ if(age>2600){pc.clearRect(0,0,innerWidth,innerHeight);dirty=false;return}
+ pc.globalCompositeOperation='destination-out';pc.globalAlpha=age>1600?.1:age>500?.04:.018;pc.fillRect(0,0,innerWidth,innerHeight);
 }
 if(fine){
- addEventListener('pointermove',e=>brush(e.clientX,e.clientY,performance.now()));
- document.addEventListener('pointerleave',()=>{bp=null});
+ addEventListener('pointermove',e=>{const t=e.target;canPaint=!!(t&&t.closest)&&!t.closest(NOPAINT)});
+ document.addEventListener('pointerleave',()=>{canPaint=false});
 }
 
 function loop(now){
@@ -277,7 +349,7 @@ function loop(now){
  const sk=Math.max(-12,Math.min(12,-vel*.35)).toFixed(2);
  mqs.forEach((m,i)=>{const w=m.w;const x=((mqx*(i%2?-1:1))%w+w)%w-w;m.el.style.transform=`translate3d(${x.toFixed(1)}px,0,0) skewX(${sk}deg)`});
  if(!lenis)vel*=.9;
- if(fine)fadePaint(now);
+ if(fine){fadePaint(now);stepPaint(now)}
  cpos.x+=(mouse.x-cpos.x)*.2;cpos.y+=(mouse.y-cpos.y)*.2;cur.style.transform=`translate3d(${cpos.x}px,${cpos.y}px,0)`;
  requestAnimationFrame(loop);
 }
@@ -422,8 +494,62 @@ function nav(){
  flow(WL[0],'b','bb',-22,1.56,.85);
  tl.add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},1.8);
 }
+/* ---------- project pop-up ---------- */
+const pop=$('#pop'), popCard=$('.pop-card',pop), popM=$('#popM'), popK=$('#popK'), popT=$('#popT'), popD=$('#popD'), popB=$('#popB'), popF=$('#popF');
+let popKey=null, popBack=null, pvRaf=0;
+function fillPop(key){
+ popKey=key;cancelAnimationFrame(pvRaf);
+ const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
+ popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
+ popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;
+ popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd>${p.tools}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`;
+ if(vid){
+  popM.innerHTML=`<div class="pv"><div class="pv-scr">${thumb(p)}</div><span class="pv-tag">Sample preview</span><div class="pv-bar glass"><button type="button" class="pv-pp" aria-label="Play"></button><div class="pv-tr"><i></i></div><span class="pv-tc">0:00 / ${p.len}</span></div></div>`;
+  const pp=$('.pv-pp',popM), bar=$('.pv-tr i',popM), tc=$('.pv-tc',popM), sv=$('.pv-scr svg',popM);
+  const [m,s]=p.len.split(':').map(Number), total=m*60+s;
+  let prog=0, playing=false, last=0;
+  const paintBar=()=>{const sec=Math.floor(prog*total);bar.style.transform=`scaleX(${prog})`;tc.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / ${p.len}`;sv.style.transform=`scale(${1+prog*.12})`};
+  const tick=now=>{if(!playing)return;prog=Math.min(1,prog+(now-last)/9000);last=now;paintBar();if(prog>=1){playing=false;pp.classList.remove('on');pp.setAttribute('aria-label','Play');return}pvRaf=requestAnimationFrame(tick)};
+  pp.addEventListener('click',()=>{playing=!playing;pp.classList.toggle('on',playing);pp.setAttribute('aria-label',playing?'Pause':'Play');if(playing){if(prog>=1)prog=0;last=performance.now();pvRaf=requestAnimationFrame(tick)}});
+  $('.pv-tr',popM).addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();prog=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));paintBar()});
+ }else{
+  popM.innerHTML=`<div class="pd" style="background:${p.bg}"><div class="pd-in">${poster(p)}</div><div class="pd-sw">${[p.bg,p.p,p.ink].map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>`;
+ }
+ if(G&&!RM){G.from(popM.firstChild,{scale:1.08,opacity:0,duration:.8,ease:'expo.out'});G.from($$('.pop-info>*',pop),{y:30,opacity:0,duration:.7,ease:'expo.out',stagger:.05})}
+}
+function openPop(key,from){
+ popBack=from;popOpen=true;
+ pop.hidden=false;document.documentElement.classList.add('popped');
+ if(lenis)lenis.stop();
+ fillPop(key);
+ $('.pop-x',pop).focus({preventScroll:true});
+ if(G&&!RM){
+  const r=from&&from.getBoundingClientRect(), x=r?r.left+r.width/2:innerWidth/2, y=r?r.top+r.height/2:innerHeight/2;
+  G.fromTo('.pop-bg',{opacity:0},{opacity:1,duration:.5,ease:'power2.out'});
+  G.fromTo(pop,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`,duration:.9,ease:'expo.inOut',clearProps:'clipPath'});
+  G.fromTo(popCard,{y:80,rotate:-2},{y:0,rotate:0,duration:1,ease:'expo.out'});
+ }
+}
+function closePop(){
+ if(pop.hidden)return;
+ cancelAnimationFrame(pvRaf);
+ const end=()=>{pop.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(popBack)popBack.focus({preventScroll:true})};
+ if(G&&!RM){G.to(popCard,{y:60,opacity:0,duration:.35,ease:'power3.in'});G.to('.pop-bg',{opacity:0,duration:.4,ease:'power2.in',onComplete:()=>{G.set(popCard,{clearProps:'opacity,transform'});end()}})}else end();
+}
+pop.addEventListener('click',e=>{
+ if(e.target.closest('[data-close]'))closePop();
+ const st=e.target.closest('[data-step]');
+ if(st){const list=popKey[0]==='v'?VIDEO:DESIGN;fillPop(popKey[0]+((+popKey.slice(1)+ +st.dataset.step+list.length)%list.length))}
+});
+addEventListener('keydown',e=>{
+ if(pop.hidden)return;
+ if(e.key==='Escape')closePop();
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft')$(`.pop-nav [data-step="${e.key==='ArrowRight'?1:-1}"]`).click();
+ else if(e.key==='Tab'){const f=$$('button',pop);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
+});
 addEventListener('hashchange',nav);
 document.addEventListener('click',e=>{
+ const pk=e.target.closest('.pc[data-pop]');if(pk){e.preventDefault();openPop(pk.dataset.pop,pk);return}
  const a=e.target.closest('a[href^="#"]');if(!a)return;
  const h=a.getAttribute('href');
  if(h==='#talk'){e.preventDefault();goTo('#talk');return}
