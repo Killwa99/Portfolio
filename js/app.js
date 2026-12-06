@@ -64,11 +64,11 @@ ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour gradi
  </div>
 </section>
 <section class="band" style="padding-top:0">
- <div class="wrap sh"><h2 class="d" data-split>Selected<br><span class="script">work</span></h2><p class="mute">Keep scrolling, the reel slides sideways.</p></div>
+ <div class="wrap sh"><h2 class="d" data-split>Selected<br>work</h2><p class="mute">Keep scrolling, the reel slides sideways.</p></div>
  <div class="hz" id="hz"><div class="hz-t">${[vCard(VIDEO[0]),dCard(DESIGN[0]),vCard(VIDEO[2]),dCard(DESIGN[2]),vCard(VIDEO[1]),dCard(DESIGN[1])].join('')}</div></div>
 </section>
 <section class="band wrap" style="padding-top:0">
- <div class="obox"><div class="sh"><h2 class="d" data-split>What I<br>can <span class="script">offer</span></h2><p class="mute">Hire me for one piece, or for the whole launch: the film, the look and everything in between.</p></div>
+ <div class="obox"><div class="sh"><h2 class="d" data-split>What I<br>can offer</h2><p class="mute">Hire me for one piece, or for the whole launch: the film, the look and everything in between.</p></div>
  <div class="svc">${[
   ['Video editing','Story-first cuts for docs, ads, YouTube and events.','Edit'],
   ['Motion & titles','Animated type, lower thirds, logo stings.','Motion'],
@@ -79,15 +79,15 @@ ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour gradi
  ].map(s=>`<div class="sv" data-rv><h3 class="d">${s[0]}</h3><p class="mute">${s[1]}</p><span class="k">${s[2]}</span></div>`).join('')}</div></div>
 </section>
 <section class="band wrap" style="padding-top:0">
- <div class="ab"><div><p class="script ab-s">A little about me</p><h2 class="d" data-split>Big ideas.<br>Sharp <span class="script">cuts</span><b>.</b></h2><p>I move between the timeline and the artboard every day. That means your video and your visuals come from the same head, so they look and feel like one brand.</p><div class="chips"><span>Video editing</span><span>Motion</span><span>Identity</span><span>Print</span></div><p style="margin-top:28px"><a class="btn o" href="#about">More about me ↗</a></p></div>
- <svg class="atom" data-globe viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+ <div class="ab"><div><p class="lab" style="margin-bottom:16px">A little about me</p><h2 class="d" data-split>Big ideas.<br>Sharp cuts<b>.</b></h2><p>I move between the timeline and the artboard every day. That means your video and your visuals come from the same head, so they look and feel like one brand.</p><div class="chips"><span>Video editing</span><span>Motion</span><span>Identity</span><span>Print</span></div><p style="margin-top:28px"><a class="btn o" href="#about">More about me ↗</a></p></div>
+ <svg class="atom" data-tv viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
 </section>`,
 
 video:()=>`
 <section class="ph wrap">
  <svg class="blob" data-star="7" data-ink="#ef1d36" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Video editing</p>
- <h1 class="d" data-split>Cut to<br>the <span class="script">feel</span><b>.</b></h1>
+ <h1 class="d" data-split>Cut to<br>the feel<b>.</b></h1>
  <div class="sub"><span class="cue"><i></i>Scroll the reel</span><p>Pacing, rhythm and the right frame at the right moment. I edit, grade and finish films from 15 seconds to 15 minutes.</p></div>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,8vw,120px)">
@@ -102,7 +102,7 @@ design:()=>`
 <section class="ph wrap">
  <svg class="blob" data-blob data-ink="#2f5bff" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Graphic design</p>
- <h1 class="d" data-split>Graphic<br>by <span class="script">design</span><b>.</b></h1>
+ <h1 class="d" data-split>Graphic<br>by design<b>.</b></h1>
  <div class="sub"><span class="cue"><i></i>Scroll the wall</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
 </section>
 ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
@@ -110,9 +110,9 @@ ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
 
 about:()=>`
 <section class="ph wrap">
- <svg class="blob" data-globe viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <svg class="blob" data-tv viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">About</p>
- <h1 class="d" data-split>Hi, I’m<br><span class="script">Vlad</span><b>.</b></h1>
+ <h1 class="d" data-split>Hi, I’m<br>Vlad<b>.</b></h1>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)"><p class="say" id="say">I’m a multi-skilled creative who works in two languages: moving image and graphic design. I edit films that hold attention, then build the posters, logos and social pieces that carry the same idea. You get one voice from the first frame to the last print.</p></section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
@@ -162,24 +162,34 @@ function mkStar(svg){
   dot.setAttribute('r',(14+3*Math.sin(t*3)).toFixed(1));
  };
 }
-/* wireframe globe: turns on its own, tilts toward the mouse, spins faster with scroll */
-function mkGlobe(svg){
- svg.innerHTML='<circle r="96" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".18"/><path fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".2"/><path fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle r="8" fill="#ef1d36"/><circle r="6" fill="#2f5bff"/>';
- const [ring,back,front,s1,s2]=svg.children, R=84, lines=[];
- for(let m=0;m<8;m++){const lo=m/8*Math.PI,L=[];for(let k=0;k<=32;k++){const la=k/32*Math.PI*2;L.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)])}lines.push(L)}
- for(let p=1;p<6;p++){const la=-Math.PI/2+p/6*Math.PI,y=Math.sin(la),c=Math.cos(la),L=[];for(let k=0;k<=32;k++){const a=k/32*Math.PI*2;L.push([Math.cos(a)*c,y,Math.sin(a)*c])}lines.push(L)}
- let spin=0, lt=0;
+/* old TV: white noise on the screen, wobbling antennas, leans toward the mouse, jolts with scroll */
+let tvId=0;
+function mkTV(svg){
+ const id='tvn'+(++tvId), S='stroke="var(--ink)" stroke-linecap="round"';
+ svg.innerHTML=`<defs><filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="0"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="2.4" intercept="-.7"/><feFuncG type="linear" slope="2.4" intercept="-.7"/><feFuncB type="linear" slope="2.4" intercept="-.7"/><feFuncA type="table" tableValues="1 1"/></feComponentTransfer></filter><clipPath id="${id}c"><rect x="-80" y="-40" width="124" height="100" rx="18"/></clipPath></defs>
+<g class="tv">
+ <g class="ant"><line x1="-6" y1="-56" x2="-46" y2="-98" ${S} stroke-width="4"/><circle cx="-46" cy="-98" r="5" fill="var(--ink)"/></g>
+ <g class="ant"><line x1="6" y1="-56" x2="40" y2="-102" ${S} stroke-width="4"/><circle cx="40" cy="-102" r="5" fill="var(--ink)"/></g>
+ <rect x="-98" y="-58" width="196" height="136" rx="26" fill="#0a0a0a" stroke="var(--ink)" stroke-width="5"/>
+ <g clip-path="url(#${id}c)"><rect x="-80" y="-40" width="124" height="100" filter="url(#${id})"/><rect class="roll" x="-80" y="-40" width="124" height="18" fill="#fff" opacity=".2"/></g>
+ <rect x="-80" y="-40" width="124" height="100" rx="18" fill="none" stroke="var(--ink)" stroke-width="3"/>
+ <circle cx="70" cy="-22" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/><line class="k1" x1="70" y1="-22" x2="70" y2="-30" ${S} stroke-width="3"/>
+ <circle cx="70" cy="8" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/><line class="k2" x1="70" y1="8" x2="70" y2="0" ${S} stroke-width="3"/>
+ ${[30,40,50].map(y=>`<line x1="60" y1="${y}" x2="80" y2="${y}" ${S} stroke-width="3" opacity=".6"/>`).join('')}
+ <line x1="-62" y1="78" x2="-74" y2="100" ${S} stroke-width="5"/><line x1="62" y1="78" x2="74" y2="100" ${S} stroke-width="5"/>
+</g>`;
+ const g=svg.querySelector('.tv'), turb=svg.querySelector('feTurbulence'), roll=svg.querySelector('.roll'), ants=svg.querySelectorAll('.ant'), k1=svg.querySelector('.k1'), k2=svg.querySelector('.k2');
+ let n=0;
  return t=>{
-  const r=svg._r||{left:0,top:0,width:1,height:1}, mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2)), my=Math.max(-1,Math.min(1,(mouse.y-r.top-r.height/2)/innerHeight*2));
-  const dt=lt?Math.min(.1,t-lt):0;lt=t;spin+=dt*(.35+Math.min(Math.abs(vel)*.02,2));
-  const ay=spin+mx*.7, ax=-.4+my*.6+Math.sin(t*.4)*.08, k=R*(1+.035*Math.sin(t*1.6));
-  const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
-  const pj=v=>{const x=v[0]*cy+v[2]*sy,z=-v[0]*sy+v[2]*cy;return[x*k,(v[1]*cx-z*sx)*k,v[1]*sx+z*cx]};
-  let df='',db='';
-  for(const L of lines){let a=pj(L[0]),side=null;for(let i=1;i<L.length;i++){const b=pj(L[i]),f=a[2]+b[2]>0;const pt=b[0].toFixed(1)+','+b[1].toFixed(1);if(f!==side){const mv='M'+a[0].toFixed(1)+','+a[1].toFixed(1);if(f)df+=mv;else db+=mv;side=f}if(f)df+='L'+pt;else db+='L'+pt;a=b}}
-  front.setAttribute('d',df);back.setAttribute('d',db);
-  [[s1,t*1.1,1.18,.32],[s2,-t*.8+2,1.08,-.5]].forEach(([el,th,rr,tl])=>{const x=Math.cos(th)*rr,z=Math.sin(th)*rr,y=x*tl;const p=pj([x,y,z]);el.setAttribute('cx',p[0].toFixed(1));el.setAttribute('cy',p[1].toFixed(1));el.setAttribute('opacity',p[2]>0?1:.35)});
-  ring.setAttribute('r',(k+12).toFixed(1));
+  const r=svg._r||{left:0,top:0,width:1,height:1}, mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
+  if(++n%2===0)turb.setAttribute('seed',n%97);
+  roll.setAttribute('y',(-58+(t*40)%130).toFixed(1));
+  const kick=Math.min(Math.abs(vel)*.25,8);
+  g.setAttribute('transform',`translate(0,${(Math.sin(t*2)*2-kick*.4).toFixed(1)}) rotate(${(mx*7+Math.sin(t*1.3)*1.5).toFixed(1)})`);
+  ants[0].setAttribute('transform',`rotate(${(Math.sin(t*2.6)*6+kick).toFixed(1)} -6 -56)`);
+  ants[1].setAttribute('transform',`rotate(${(Math.sin(t*2.2+1)*6-kick).toFixed(1)} 6 -56)`);
+  k1.setAttribute('transform',`rotate(${(t*40%360).toFixed(0)} 70 -22)`);
+  k2.setAttribute('transform',`rotate(${(mx*120).toFixed(0)} 70 8)`);
  };
 }
 function mkBlob(svg){
@@ -199,7 +209,7 @@ const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 function buildShapes(){
  io.disconnect();
- shapes=$$('[data-star],[data-globe],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-globe')?mkGlobe(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
+ shapes=$$('[data-star],[data-tv],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-tv')?mkTV(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
  mqs=$$('[data-mq]').map(el=>({el,w:1}));
  measure();
  shapes.forEach(o=>o.f(1));
@@ -225,12 +235,37 @@ const goTo=(y,imm)=>lenis?lenis.scrollTo(y,{immediate:!!imm,duration:1.6}):scrol
 let lastY=scrollY;
 
 /* main loop */
-const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100}, spot=$('#spot'), dots=$('#spot i'), orbs=$('.orbs');
-let spx=innerWidth/2, spy=innerHeight/2;
-document.addEventListener('pointerleave',()=>spot.classList.remove('on'));
-document.addEventListener('pointerenter',()=>spot.classList.add('on'));
-addEventListener('pointermove',()=>spot.classList.add('on'),{once:true});
+const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100};
 let mqx=0, mqdir=-1, frame=0, lastT=0;
+/* paint brush: the mouse paints on a layer that inverts what is under it, so white on black and black on white */
+const paint=$('#paint'), pc=paint.getContext('2d'), fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
+let dpr=1, lastPaint=-1e9, lastMove=0, bp=null, bw=14, dirty=false;
+function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
+if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
+const bristles=[...Array(7)].map((_,i)=>({o:(i-3)/3,w:.12+Math.random()*.2,a:.3+Math.random()*.5}));
+function brush(x,y,now){
+ if(!bp||now-lastMove>140){bp={x,y,mx:x,my:y};lastMove=now;return}
+ lastMove=now;
+ const dx=x-bp.x, dy=y-bp.y, d=Math.hypot(dx,dy);if(d<1.5)return;
+ bw+=(Math.max(5,Math.min(30,34-d*.6))-bw)*.3; /* slow strokes are fat, fast ones thin out */
+ const mx=(bp.x+x)/2, my=(bp.y+y)/2, nx=-dy/d, ny=dx/d;
+ pc.globalCompositeOperation='source-over';pc.strokeStyle='#fff';
+ pc.globalAlpha=1;pc.lineWidth=bw;pc.beginPath();pc.moveTo(bp.mx,bp.my);pc.quadraticCurveTo(bp.x,bp.y,mx,my);pc.stroke();
+ for(const b of bristles){const o=b.o*bw*.66;pc.globalAlpha=b.a;pc.lineWidth=Math.max(1,bw*b.w);pc.beginPath();pc.moveTo(bp.mx+nx*o,bp.my+ny*o);pc.quadraticCurveTo(bp.x+nx*o,bp.y+ny*o,mx+nx*o,my+ny*o);pc.stroke()}
+ bp={x,y,mx,my};lastPaint=now;dirty=true;
+}
+/* the paint slowly dries away, then the layer is wiped clean */
+function fadePaint(now){
+ if(!dirty)return;
+ const age=now-lastPaint;
+ if(age>3200){pc.clearRect(0,0,innerWidth,innerHeight);dirty=false;return}
+ if(age>500){pc.globalCompositeOperation='destination-out';pc.globalAlpha=age>2200?.12:.045;pc.fillRect(0,0,innerWidth,innerHeight)}
+}
+if(fine){
+ addEventListener('pointermove',e=>brush(e.clientX,e.clientY,performance.now()));
+ document.addEventListener('pointerleave',()=>{bp=null});
+}
+
 function loop(now){
  const t=now/1000, dt=Math.min(3,(now-(lastT||now))/16.7);lastT=now;
  if(++frame%10===0)measure();
@@ -242,7 +277,7 @@ function loop(now){
  const sk=Math.max(-12,Math.min(12,-vel*.35)).toFixed(2);
  mqs.forEach((m,i)=>{const w=m.w;const x=((mqx*(i%2?-1:1))%w+w)%w-w;m.el.style.transform=`translate3d(${x.toFixed(1)}px,0,0) skewX(${sk}deg)`});
  if(!lenis)vel*=.9;
- if(mouse.x>-1e3){spx+=(mouse.x-spx)*.09;spy+=(mouse.y-spy)*.09;const ox=spx-350,oy=spy-350;spot.style.transform=`translate3d(${ox.toFixed(1)}px,${oy.toFixed(1)}px,0)`;dots.style.backgroundPosition=`${(-ox%26).toFixed(1)}px ${(-oy%26).toFixed(1)}px`;orbs.style.transform=`translate3d(${((spx/innerWidth-.5)*-50).toFixed(1)}px,${((spy/innerHeight-.5)*-50).toFixed(1)}px,0)`}
+ if(fine)fadePaint(now);
  cpos.x+=(mouse.x-cpos.x)*.2;cpos.y+=(mouse.y-cpos.y)*.2;cur.style.transform=`translate3d(${cpos.x}px,${cpos.y}px,0)`;
  requestAnimationFrame(loop);
 }
@@ -336,9 +371,18 @@ if(G&&ST&&!RM){
 }
 
 /* ---------- router with wipe ---------- */
-const cols=$$('#wipe>i'), wmid=$('#wipe .wmid'), wstar=$('#wipe svg'), wname=$('#wipe .wname'), app=$('#app');
+const wl=[$('#wipe .wl1'),$('#wipe .wl2')], wname=$('#wipe .wname'), app=$('#app');
 const NAMES={home:'Home',video:'Video',design:'Design',about:'About'};
-const resetWipe=()=>{G.set(cols,{scaleY:0});G.set(wmid,{scale:0,opacity:0,y:0})};
+/* two liquid layers, white then black. a = top edge, b = bottom edge (0 to 100), ba / bb = how far the middle of each edge bulges */
+const WL=[{a:100,b:100,ba:0,bb:0},{a:100,b:100,ba:0,bb:0}];
+function drawWipe(){
+ const s=Math.sin(performance.now()/180)*.45;
+ WL.forEach((l,i)=>{
+  const f=v=>v.toFixed(2);
+  wl[i].setAttribute('d',`M0,${f(l.a)} C30,${f(l.a-l.ba*(1+s))} 70,${f(l.a-l.ba*(1-s))} 100,${f(l.a)} L100,${f(l.b)} C70,${f(l.b-l.bb*(1+s))} 30,${f(l.b-l.bb*(1-s))} 0,${f(l.b)} Z`);
+ });
+}
+const resetWipe=()=>{WL.forEach(l=>Object.assign(l,{a:100,b:100,ba:0,bb:0}));drawWipe();G.set(wname,{yPercent:115})};
 if(G)resetWipe();
 let route=null, busy=false;
 function show(name){
@@ -354,7 +398,7 @@ function show(name){
  ST&&ST.refresh();
 }
 const ACC={home:'var(--red)',video:'var(--red)',design:'var(--blue)',about:'var(--blue)'};
-const setAcc=n=>{const s=document.documentElement.style,a=ACC[n]||ACC.home;s.setProperty('--acc',a);s.setProperty('--acc2',a==='var(--red)'?'var(--blue)':'var(--red)')};
+const setAcc=n=>document.documentElement.style.setProperty('--acc',ACC[n]||ACC.home);
 function nav(){
  let n=location.hash.slice(1);
  if(n==='talk'){if(!route)show('home');goTo('#talk');return}
@@ -363,19 +407,20 @@ function nav(){
  if(!route||!G||RM){show(n);return}
  if(busy)return;busy=true;
  setAcc(n);wname.textContent=NAMES[n];
- const done=()=>{G.killTweensOf([...cols,wmid,wstar]);resetWipe();G.set(app,{clearProps:'transform,opacity'});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
+ const done=()=>{G.killTweensOf([...WL,wname]);resetWipe();G.set(app,{clearProps:'transform,opacity'});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
  const safe=setTimeout(()=>{if(route!==n)show(n);done()},4500);
- G.timeline({onComplete:done})
-  .to(app,{y:-50,opacity:.25,duration:.55,ease:'power3.in'},0)
-  .set(cols,{transformOrigin:'50% 100%'},0)
-  .to(cols,{scaleY:1,duration:.65,ease:'expo.inOut',stagger:{each:.055,from:'center'}},0)
-  .fromTo(wmid,{scale:.4,opacity:0,y:30},{scale:1,opacity:1,y:0,duration:.7,ease:'expo.out'},.4)
-  .fromTo(wstar,{rotate:-180},{rotate:0,duration:1.1,ease:'expo.out'},.4)
-  .add(()=>{G.set(app,{clearProps:'transform,opacity'});try{show(n)}catch(err){console.error(err)}})
-  .set(cols,{transformOrigin:'50% 0%'})
-  .to(wmid,{scale:.7,y:-50,opacity:0,duration:.45,ease:'power3.in'},'+=.25')
-  .to(cols,{scaleY:0,duration:.75,ease:'expo.inOut',stagger:{each:.055,from:'edges'}},'-=.25')
-  .add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},'-=.55');
+ const E='power3.inOut', tl=G.timeline({onUpdate:drawWipe,onComplete:done});
+ /* move one edge of a layer, while its middle swells and settles like liquid */
+ const flow=(l,edge,k,v,at,d)=>{tl.to(l,{[edge]:0,duration:d,ease:E},at);tl.to(l,{keyframes:{[k]:[0,v,0],easeEach:'sine.inOut'},duration:d,ease:'none'},at)};
+ tl.to(app,{y:-40,opacity:.3,duration:.6,ease:'power3.in'},0);
+ flow(WL[0],'a','ba',24,0,.8);
+ flow(WL[1],'a','ba',30,.14,.8);
+ tl.to(wname,{yPercent:0,duration:.65,ease:'expo.out'},.62)
+  .add(()=>{G.set(app,{clearProps:'transform,opacity'});try{show(n)}catch(err){console.error(err)}},.98)
+  .to(wname,{yPercent:-115,duration:.45,ease:'power3.in'},1.3);
+ flow(WL[1],'b','bb',-28,1.42,.85);
+ flow(WL[0],'b','bb',-22,1.56,.85);
+ tl.add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},1.8);
 }
 addEventListener('hashchange',nav);
 document.addEventListener('click',e=>{

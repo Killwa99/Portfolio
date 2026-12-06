@@ -208,7 +208,7 @@ img,svg{max-width:100%}
  .reel .scr{aspect-ratio:4/3}
  .cta .ring{display:none}
 }
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.nav{gap:2px 14px;font-size:14px}.logo span{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.nav{gap:2px 14px;font-size:14px}.logo>span:not(.hic){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .wo{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
@@ -218,14 +218,7 @@ img,svg{max-width:100%}
 :root{--gl:linear-gradient(135deg,#ffffff1f,#ffffff08);--gl-b:#ffffff26;--gl-f:blur(18px) saturate(170%)}
 .glass,.logo,.nav,.step,.tools span,.chips span,.dur,.play,.door .arrow,.ctrl,.hcard,.cur.big{background:var(--gl);-webkit-backdrop-filter:var(--gl-f);backdrop-filter:var(--gl-f);border:1px solid var(--gl-b);box-shadow:inset 0 1px 0 #ffffff2e,0 12px 32px -14px #000a}
 /* soft colour glow behind everything, so the glass has something to frost */
-.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.orbs i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.2;will-change:transform}
-.orbs i:nth-child(1){left:-18vmax;top:-20vmax;background:radial-gradient(closest-side,var(--red),transparent);animation:orb1 26s ease-in-out infinite alternate}
-.orbs i:nth-child(2){right:-22vmax;top:20vh;background:radial-gradient(closest-side,var(--blue),transparent);animation:orb2 32s ease-in-out infinite alternate}
-.orbs i:nth-child(3){left:20vw;bottom:-30vmax;background:radial-gradient(closest-side,var(--red),transparent);opacity:.14;animation:orb3 29s ease-in-out infinite alternate}
-@keyframes orb1{to{transform:translate(30vw,40vh) scale(1.2)}}
-@keyframes orb2{to{transform:translate(-36vw,-10vh) scale(.85)}}
-@keyframes orb3{to{transform:translate(26vw,-30vh) scale(1.15)}}
+
 /* header becomes two glass pills */
 .top{mix-blend-mode:normal;color:var(--ink);pointer-events:none;padding-block:14px}
 .top>*{pointer-events:auto}
@@ -261,33 +254,55 @@ img,svg{max-width:100%}
 .hic svg{width:18px;height:18px}
 .logo:hover .hic{transform:scale(1.1) rotate(-8deg)}
 
-/* ---------- script font ---------- */
-.script{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0}
-.d .script{font-size:1.3em;line-height:.7;color:var(--acc);padding-right:.06em}
-.wo:has(.script){padding:.18em .12em .32em;margin:-.18em -.12em -.32em}
-.cta-s{font-size:clamp(30px,3.4vw,50px);line-height:1;color:var(--red);margin:0 0 10px}
-.ab .ab-s{font-size:clamp(28px,2.8vw,40px);line-height:1;color:var(--acc);margin:0 0 14px}
 
-/* ---------- mouse glow on the background ---------- */
-.spot{position:fixed;left:0;top:0;width:700px;height:700px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#2f5bff2e,#ef1d361a 55%,transparent);opacity:0;transition:opacity .6s;will-change:transform}
-.spot.on{opacity:1}
-.spot i{position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(#ffffff3a 1.2px,transparent 1.8px);background-size:26px 26px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
-.orbs{will-change:transform}
-@media(hover:none),(pointer:coarse){.spot{display:none}}
 
 /* ---------- pulsing box around the services ---------- */
 .obox{position:relative;border-radius:40px;padding:clamp(22px,3.6vw,56px);isolation:isolate;animation:obox 3.4s ease-in-out infinite}
-.obox::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;background:linear-gradient(#0d0d10,#0d0d10) padding-box,linear-gradient(135deg,var(--red),var(--blue)) border-box;z-index:-1;pointer-events:none}
-.obox::after{content:"";position:absolute;inset:-10px;border-radius:50px;background:linear-gradient(135deg,var(--red),var(--blue));filter:blur(46px);opacity:.22;z-index:-2;animation:oglow 3.4s ease-in-out infinite;pointer-events:none}
+.obox::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid transparent;background:linear-gradient(#0d0d0d,#0d0d0d) padding-box,linear-gradient(135deg,#ffffff,#ffffff40 50%,#ffffff) border-box;z-index:-1;pointer-events:none}
+.obox::after{content:"";position:absolute;inset:-10px;border-radius:50px;background:#fff;filter:blur(40px);opacity:.08;z-index:-2;animation:oglow 3.4s ease-in-out infinite;pointer-events:none}
 .obox .svc{border-radius:0 0 22px 22px;overflow:hidden}
 .obox .sv{padding-inline:clamp(10px,1.4vw,20px)}
 @keyframes obox{50%{transform:scale(1.012)}}
-@keyframes oglow{50%{opacity:.5;transform:scale(1.04)}}
+@keyframes oglow{50%{opacity:.3;transform:scale(1.04)}}
 
 /* ---------- page change: five panels, the star and the page name ---------- */
-.wipe{position:fixed;inset:0;z-index:80;pointer-events:none;display:grid;grid-template-columns:repeat(5,1fr)}
-.wipe>i{display:block;background:var(--acc);transform:scaleY(0);margin-right:-1px}
-.wipe>i:nth-child(even){background:var(--acc2,var(--blue))}
-.wmid{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;transform:scale(0);opacity:0}
-.wmid svg{width:min(24vw,150px)}
-.wname{font-size:clamp(48px,7vw,110px);line-height:1.1;color:#f2f1ec;margin:0;text-shadow:0 6px 30px #0006}
+
+
+/* ---------- page change: liquid white then black, with the page name ---------- */
+.wipe{position:fixed;inset:0;z-index:80;pointer-events:none}
+.wipe svg{position:absolute;inset:0;width:100%;height:100%}
+.wtx{position:absolute;inset:0;display:grid;place-items:center}
+.wmask{overflow:hidden;padding:.04em .1em}
+.wname{margin:0;font:900 clamp(56px,13vw,210px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#f2f1ec}
+
+/* ---------- paint brush layer ---------- */
+.paint{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none;mix-blend-mode:difference}
+
+/* ---------- phones ---------- */
+@media(max-width:760px){
+ .top{padding:10px 12px;gap:8px}
+ .hstar{display:block;position:absolute;right:16px;top:118px;width:96px;margin:0}
+ .hrow{padding-right:0}
+ .hcard{margin-top:clamp(70px,24vw,110px)}
+ .htitle{margin-top:18px}
+ .hfoot{margin-top:28px;gap:18px}
+ .band{padding-block:56px}
+ .door{min-height:300px;border-radius:24px}
+ .door .shape{width:62%;right:-12%;bottom:-18%}
+ .obox{border-radius:28px;padding:22px 16px}
+ .obox .sv{padding-inline:4px}
+ .sv h3{font-size:30px}
+ .ph .blob{width:104px;top:92px}
+ .say{font-size:27px}
+ .tools span{font-size:18px;padding:11px 16px}
+ .cta h2{font-size:clamp(44px,14vw,80px)}
+ .mail{font-size:22px}
+ .foot{flex-direction:column;align-items:flex-start}
+ .wname{font-size:clamp(52px,17vw,90px)}
+}
+@media(max-width:520px){
+ .logo{padding:6px}
+ .hic{width:36px;height:36px}
+ .nav{padding:2px 14px;gap:2px 13px}
+ .hrow .lab:last-child{display:none}
+}
