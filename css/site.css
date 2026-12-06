@@ -368,3 +368,7 @@ html.popped{overflow:hidden}
  .pop-info h2{padding-right:0}
  .pd .pst{width:56%}
 }
+/* bolt sits above the page heading so it can always be hovered and clicked; the strike draws behind the page */
+.ph [data-bolt],.ab [data-bolt]{position:relative;z-index:3}
+.ph [data-bolt]{position:absolute}
+.zap{z-index:0}
