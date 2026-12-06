@@ -51,8 +51,9 @@ home:()=>`
 <section class="hero wrap">
  <div class="hrow"><p class="lab">Video editor &amp; graphic designer</p><p class="lab">Portfolio 2026</p></div>
  <svg class="hstar" data-star="12" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <div class="hcard glass"><span class="live"></span><div><b>Open for projects</b><span>Video edits, design, 3D</span></div></div>
  <h1 class="d htitle" id="ht"><span class="ln"><span>Video that</span></span><span class="ln"><span>moves<span class="o1">.</span></span></span><span class="ln r"><span>Design that</span></span><span class="ln r"><span>stays<span class="o2">.</span></span></span></h1>
- <div class="hfoot"><span class="cue"><i></i>Scroll to explore</span><p class="lead">I’m Alex, a multi-skilled creative. I cut stories that keep people watching, and design identities people remember. One person, the whole picture.</p></div>
+ <div class="hfoot"><span class="cue"><i></i>Scroll to explore</span><p class="lead">I’m Vladislav, Vlad for short, a multi-skilled creative. I cut stories that keep people watching, and design identities people remember. One person, the whole picture.</p></div>
 </section>
 ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour grading','Social content'])}
 <section class="band wrap">
@@ -111,7 +112,7 @@ about:()=>`
 <section class="ph wrap">
  <svg class="blob" data-atom viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">About</p>
- <h1 class="d" data-split>Hi, I’m<br>Alex<b>.</b></h1>
+ <h1 class="d" data-split>Hi, I’m<br>Vlad<b>.</b></h1>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)"><p class="say" id="say">I’m a multi-skilled creative who works in two languages: moving image and graphic design. I edit films that hold attention, then build the posters, logos and social pieces that carry the same idea. You get one voice from the first frame to the last print.</p></section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
@@ -128,11 +129,11 @@ about:()=>`
   ['Shape','Moodboards, rough cuts and first sketches to pick a direction.','<path d="M6 46 L28 8 L50 46Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="#2f5bff"/>'],
   ['Make','The full edit and design system, with two rounds of changes.','<rect x="6" y="6" width="44" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="16" height="16" fill="#ef1d36"/>'],
   ['Deliver','Final files in every size you need, plus the source files.','<path d="M28 4 L33 22 L52 28 L33 34 L28 52 L23 34 L4 28 L23 22Z" fill="#2f5bff"/>']
- ].map(s=>`<div class="step" data-rv><svg viewBox="0 0 56 56" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+ ].map(s=>`<div class="step glass"><svg viewBox="0 0 56 56" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
  <div class="sh"><h2 class="d" data-split>Tools</h2></div>
- <div class="tools">${['Premiere Pro','DaVinci Resolve','After Effects','Figma','Illustrator','Photoshop','InDesign','Audition'].map(t=>`<span>${t}</span>`).join('')}</div>
+ <div class="tools">${['Illustrator','Photoshop','InDesign','Blender','Blurrr','CapCut','PowerPoint'].map(t=>`<span>${t}</span>`).join('')}</div>
 </section>`
 };
 
@@ -273,6 +274,7 @@ function animate(){
    const lines=$$('.ln>span',ht);
    G.from(lines,{yPercent:115,duration:1.3,ease:'expo.out',stagger:.09,delay:.15});
    G.from('.hstar',{scale:0,rotate:-140,duration:1.6,ease:'expo.out',delay:.3});
+   G.from('.hcard',{y:40,opacity:0,duration:1.2,ease:'expo.out',delay:.9});
    const tl=G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
    lines.forEach((l,i)=>tl.to(l,{xPercent:(i<2?-1:1)*(18+i*4),ease:'none'},0));
    tl.to('.hstar',{scale:2.4,rotate:160,yPercent:90,opacity:.15,ease:'none'},0).to('.hfoot',{y:-60,opacity:0,ease:'none'},0);
@@ -333,7 +335,7 @@ function show(name){
  route=name;
  setAcc(name);
  $$('.nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===name));
- document.title=name==='home'?'Alex Morgan Portfolio':`${name[0].toUpperCase()+name.slice(1)} · Alex Morgan`;
+ document.title=name==='home'?'Vladislav Starling Portfolio':`${name[0].toUpperCase()+name.slice(1)} · Vladislav Starling`;
  goTo(0,true);
  buildShapes();animate();
  ST&&ST.refresh();

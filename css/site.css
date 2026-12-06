@@ -220,3 +220,44 @@ img,svg{max-width:100%}
 
 .wo{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
 .wo>.w{display:inline-block}
+
+/* ---------- glass ---------- */
+:root{--gl:linear-gradient(135deg,#ffffff1f,#ffffff08);--gl-b:#ffffff26;--gl-f:blur(18px) saturate(170%)}
+.glass,.logo,.nav,.step,.tools span,.chips span,.dur,.play,.door .arrow,.ctrl,.hcard,.cur.big{background:var(--gl);-webkit-backdrop-filter:var(--gl-f);backdrop-filter:var(--gl-f);border:1px solid var(--gl-b);box-shadow:inset 0 1px 0 #ffffff2e,0 12px 32px -14px #000a}
+/* soft colour glow behind everything, so the glass has something to frost */
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.2;will-change:transform}
+.orbs i:nth-child(1){left:-18vmax;top:-20vmax;background:radial-gradient(closest-side,var(--orange),transparent);animation:orb1 26s ease-in-out infinite alternate}
+.orbs i:nth-child(2){right:-22vmax;top:20vh;background:radial-gradient(closest-side,var(--blue),transparent);animation:orb2 32s ease-in-out infinite alternate}
+.orbs i:nth-child(3){left:20vw;bottom:-30vmax;background:radial-gradient(closest-side,var(--red),transparent);opacity:.14;animation:orb3 29s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(30vw,40vh) scale(1.2)}}
+@keyframes orb2{to{transform:translate(-36vw,-10vh) scale(.85)}}
+@keyframes orb3{to{transform:translate(26vw,-30vh) scale(1.15)}}
+/* header becomes two glass pills */
+.top{mix-blend-mode:normal;color:var(--ink);pointer-events:none;padding-block:14px}
+.top>*{pointer-events:auto}
+.logo{padding:10px 18px 10px 14px;border-radius:40px}
+.nav{padding:2px 20px;border-radius:40px}
+.nav a.on{color:var(--acc)}
+/* hero card */
+.hcard{position:absolute;right:calc(max(4.5vw,16px) + clamp(60px,10vw,150px));top:calc(clamp(96px,11vw,150px) + clamp(90px,15vw,230px));display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:20px;font-size:14px;z-index:2}
+.hcard b{display:block;font:700 15px/1.2 "Inter Tight",sans-serif}
+.hcard div span{color:var(--mute);font-size:13px}
+.live{width:10px;height:10px;border-radius:50%;background:#35e07a;box-shadow:0 0 0 0 #35e07a88;animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px #35e07a00}100%{box-shadow:0 0 0 0 #35e07a00}}
+/* glass pieces */
+.mq{background:#ffffff08;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.step{border-radius:24px;padding:22px 22px 26px;border-top:1px solid var(--gl-b)}
+.tools span{border-color:var(--gl-b)}
+.chips span{border-color:var(--gl-b)}
+.dur{background:#0a0a0a55}
+.play{background:#ffffff33}
+.play::after{border-left-color:#fff}
+.door .arrow{background:#ffffff38;color:inherit;border-color:#ffffff55}
+.reel .scr{aspect-ratio:16/8.6}
+.ctrl{position:absolute;left:14px;right:14px;bottom:14px;border-radius:18px;background:#0a0a0a59}
+.ofc::after{content:"";position:absolute;width:60%;aspect-ratio:1;right:-18%;top:-24%;border-radius:50%;background:radial-gradient(closest-side,#ffffff40,transparent);pointer-events:none}
+.ofc li{position:relative;z-index:1}
+.cur.big{color:var(--ink)}
+@media(max-width:760px){.hcard{position:relative;right:auto;top:auto;margin:20px 0 0;width:max-content}.ctrl{position:static;border-radius:0;border:0}}
+@media(max-width:520px){.logo{padding:10px 12px}}
