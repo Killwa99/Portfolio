@@ -180,9 +180,9 @@ function mkBolt(svg){
  svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--acc);stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--acc);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
-<g class="bz"><use class="bglow" href="#${id}p" fill="var(--acc)" filter="url(#${id})" opacity=".45"/>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
+<g class="bz"><use class="bglow" href="#${id}p" fill="var(--acc)" filter="url(#${id})" opacity=".45"/><g class="ol">${[...Array(D)].map(()=>`<use href="#${id}p" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
- const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')];
+ const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')], outl=[...svg.querySelectorAll('.ol>use')];
  let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3, spin0=-9, yaw=0;
  const p0=()=>Math.max(e,hit);
  svg.addEventListener('pointerenter',()=>hov=1);
@@ -204,8 +204,9 @@ function mkBolt(svg){
   e+=(hov-e)*Math.min(1,dt*4);hit=Math.max(0,hit-dt*1.2);gl+=((.3+.08*Math.sin(t*1.8)+p0()*.35)-gl)*Math.min(1,dt*3);
   const p=Math.max(e,hit), r=svg._r||{left:0,top:0,width:1,height:1};
   const mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
-  /* turn: follows the mouse and sways; a click adds a full 360 that eases in and out */
-  const s=Math.min(1,(t-spin0)/1.2), spin=s<1?Math.PI*2*(s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2):0;
+  /* turn: follows the mouse and sways; a click fires a fast 360 right away, with a sideways wobble that settles */
+  const k=t-spin0, s=Math.min(1,k/.55), spin=s<1?Math.PI*2*(1-Math.pow(1-s,3)):0;
+  const wob=k<1.6?Math.sin(k*26)*Math.exp(-k*3.2)*24:0;
   yaw+=((mx*.55+Math.sin(t*.8)*.3)-yaw)*Math.min(1,dt*3);
   const th=yaw+spin, c=Math.cos(th), sn=Math.sin(th), dir=c>=0?1:-1;
   /* the extruded layers: later in the list is always nearer, so the front face is drawn last */
@@ -214,12 +215,13 @@ function mkBolt(svg){
    const z=(i/(D-1)*2-1)*HD*dir, face=i===D-1, back=i===0;
    u.setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
    u.setAttribute('fill',face?'var(--ink)':back?'#cfcec9':`rgb(${lit},${lit},${lit-4})`);
-   u.setAttribute('stroke',face?'none':`rgb(${lit},${lit},${lit-4})`);
-   u.setAttribute('stroke-width',face?0:2);
+   u.setAttribute('stroke',face?'#000':`rgb(${lit},${lit},${lit-4})`);
+   u.setAttribute('stroke-width',face?3:2);
+   outl[i].setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
   });
   glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
-  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
+  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3+wob).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
   glow.setAttribute('opacity',gl.toFixed(3));
   halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
