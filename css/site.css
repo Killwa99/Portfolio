@@ -392,3 +392,10 @@ html.popped{overflow:hidden}
 .ask-copy button{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0}
 #askC{color:#35e07a;font-weight:600}
 @media(max-width:760px){.via{grid-template-columns:repeat(2,minmax(0,1fr))}.ask .pop-card{padding:22px 18px 26px}}
+
+/* real project media: video and YouTube thumbnails, the illustration, and the players in the pop-up */
+.frame video.th,.frame img.th,.reel .scr video,.reel .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame .dimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.pv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0;display:block}
+.pd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;display:block}
+.pop-f a{color:inherit;text-decoration:underline;text-underline-offset:3px}
