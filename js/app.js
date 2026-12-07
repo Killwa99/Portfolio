@@ -16,7 +16,7 @@ const VIDEO=[
  {t:'Open Studio',sm:1,d:'Event recap · Multicam edit',len:'2:10',k:5,c:['#2b2b2b','#f2f1ec','#2f5bff'],x:"Three cameras, one evening. A two-minute recap cut and delivered the same night.",tools:"CapCut"}
 ];
 const DESIGN=[
- {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',ar:3000/1941,bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"},
+ {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',pdf:'media/luffy-figurine.pdf',ar:1632/1056,bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"},
  {t:'Forma',sm:1,d:'Brand identity · Packaging · Print',bg:'#d9d8d3',p:'#f6f5f1',ink:'#111',big:'forma',a:'Form & function',b:'Vol. 01',f:'A new perspective on everyday living.',r:'-3deg',low:1,x:"A calm identity for a homeware brand: a soft wordmark, an earthy palette and simple, honest packaging.",tools:"Illustrator, InDesign"},
  {t:'Still Studio',sm:1,d:'Typography · Poster series · Art direction',bg:'#1e1e1d',p:'#e4e3de',ink:'#111',big:'STILL<br>LOUD.',a:'Still Studio',b:'Poster no. 02',f:'Experiments in typography · 2026/001',r:'2deg',x:"A poster series that tests how loud type can get with only black, white and grey.",tools:"Illustrator, Photoshop"},
  {t:'Signal Festival',sm:1,d:'Event identity · Posters · Social',bg:'#2f5bff',p:'#0a0a0a',ink:'#2f5bff',big:'SIG<br>NAL',a:'Signal Fest',b:'08—10 Aug',f:'Three nights of sound and light.',r:'-2deg',x:"Identity for a three-night music festival, from street posters to animated social posts.",tools:"Illustrator, Photoshop, Blender"},
@@ -594,7 +594,7 @@ function fillPop(key){
  const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
  popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
  popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-note',pop).hidden=!p.sm;
- popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd>${p.tools}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.img}" target="_blank" rel="noopener">Full size ↗</a></dd>`:'');
+ popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd>${p.tools}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
  if(vid&&p.src){
   popM.innerHTML=`<div class="pv"><video class="pv-v" src="${p.src}" controls autoplay playsinline></video></div>`;
  }else if(vid&&p.yt){
