@@ -204,9 +204,8 @@ function mkBolt(svg){
   e+=(hov-e)*Math.min(1,dt*4);hit=Math.max(0,hit-dt*1.2);gl+=((.3+.08*Math.sin(t*1.8)+p0()*.35)-gl)*Math.min(1,dt*3);
   const p=Math.max(e,hit), r=svg._r||{left:0,top:0,width:1,height:1};
   const mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
-  /* turn: follows the mouse and sways; a click fires a fast 360 right away, with a sideways wobble that settles */
-  const k=t-spin0, s=Math.min(1,k/.55), spin=s<1?Math.PI*2*(1-Math.pow(1-s,3)):0;
-  const wob=k<1.6?Math.sin(k*26)*Math.exp(-k*3.2)*24:0;
+  /* turn: follows the mouse and sways; a click fires a very fast 360 right away and stops clean */
+  const s=Math.min(1,(t-spin0)/.32), spin=s<1?Math.PI*2*(1-(1-s)*(1-s)):0;
   yaw+=((mx*.55+Math.sin(t*.8)*.3)-yaw)*Math.min(1,dt*3);
   const th=yaw+spin, c=Math.cos(th), sn=Math.sin(th), dir=c>=0?1:-1;
   /* the extruded layers: later in the list is always nearer, so the front face is drawn last */
@@ -221,7 +220,7 @@ function mkBolt(svg){
   });
   glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
-  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3+wob).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
+  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04).toFixed(3)})`);
   glow.setAttribute('opacity',gl.toFixed(3));
   halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
@@ -319,33 +318,37 @@ let lastY=scrollY;
 /* main loop */
 const bar=$('#bar'), cur=$('#cur'), cpos={x:-100,y:-100};
 let mqx=0, mqdir=-1, frame=0, lastT=0;
-/* fountain pen: a layer behind the page, so it only draws on the empty background, never on text or panels.
-   the nib is slanted, so the line is thick or thin depending on direction. as it writes it sketches little
-   shapes that, once drawn, drop and tumble away. everything rides with the page when you scroll */
+/* cursor shapes: a layer behind the page, so it only draws on the empty background, never on text or panels.
+   moving the mouse sketches small neon cyberpunk shapes that glitch, drop and fade. they ride with the page when you scroll */
 const paint=$('#paint'), pc=paint.getContext('2d'), fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
 let dpr=1, canPaint=false, tip=null, popOpen=false, penSY=scrollY, travel=0, lastPT=0;
-const drops=[], NIB=-Math.PI/4;
-const nibW=(dx,dy,min,max)=>min+(max-min)*Math.abs(Math.sin(Math.atan2(dy,dx)-NIB));
+const drops=[];
 function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
 /* anything that is text, a panel, a card or a button stops the pen */
 const NOPAINT='.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
-/* shapes as point lists around 0,0, size 1 */
-const ring=(n,f)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2,r=f?f(i):1;return[Math.cos(a)*r,Math.sin(a)*r]});
+/* shapes as lists of strokes around 0,0, size 1: hard-edged, techy, HUD-like */
+const ring=(n,r=1,rot=-Math.PI/2)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2+rot;return[Math.cos(a)*r,Math.sin(a)*r]});
+const box=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
 const SHAPES=[
- ()=>ring(28),                                  /* circle */
- ()=>ring(3),                                   /* triangle */
- ()=>ring(4).map(([x,y])=>[x*.8,y]),             /* diamond */
- ()=>ring(4).map(([x,y])=>[x*.75-y*.75,x*.75+y*.75]), /* square */
- ()=>ring(10,i=>i%2?.45:1),                     /* star */
- ()=>[...Array(25)].map((_,i)=>[i/12-1,Math.sin(i/24*Math.PI*4)*.45]), /* wave */
- ()=>[...Array(33)].map((_,i)=>{const a=i/32*Math.PI*4,r=.15+i/32*.85;return[Math.cos(a)*r,Math.sin(a)*r]}), /* spiral */
- ()=>[[0,-1],[0,1],[0,0],[-1,0],[1,0]]          /* plus */
+ ()=>[ring(6,1,0)],                                                         /* hexagon */
+ ()=>[ring(6,1,0),ring(6,.5,0)],                                            /* double hexagon */
+ ()=>[[[-.55,-1],[-1,-1],[-1,1],[-.55,1]],[[.55,-1],[1,-1],[1,1],[.55,1]]], /* brackets [ ] */
+ ()=>[[[-1,-.7],[-.35,0],[-1,.7]],[[-.15,-.7],[.5,0],[-.15,.7]]],           /* chevrons >> */
+ ()=>[ring(24,.7),[[0,-1.15],[0,-.4]],[[0,.4],[0,1.15]],[[-1.15,0],[-.4,0]],[[.4,0],[1.15,0]]], /* reticle */
+ ()=>[[[-1,.6],[-.2,.6],[.3,-.2],[1,-.2]],box(-1.12,.48,.24,.24),box(.88,-.32,.24,.24)],        /* circuit trace */
+ ()=>[[[-1,-.6],[.55,-.6],[1,-.15],[1,.6],[-1,.6],[-1,-.6]],[[-.75,-.3],[.2,-.3]]],            /* notched panel */
+ ()=>[ring(3,1),ring(3,.4)],                                                /* nested triangle */
+ ()=>[[[-.9,-.8],[-.9,.8]],[[-.45,-.4],[-.45,.8]],[[0,-1],[0,.8]],[[.45,-.2],[.45,.8]],[[.9,-.6],[.9,.8]]], /* signal bars */
+ ()=>[[[-1,-1],[-.5,-1]],[[-1,-1],[-1,-.5]],[[1,1],[.5,1]],[[1,1],[1,.5]],[[1,-1],[.5,-1]],[[1,-1],[1,-.5]],[[-1,1],[-.5,1]],[[-1,1],[-1,.5]],[[-.3,0],[.3,0]]], /* target corners */
 ];
+const NEON=['#00f0ff','#ff2bd6','#00f0ff','#ff2bd6','#f4ff3a'], GHOST={'#00f0ff':'#ff2bd6','#ff2bd6':'#00f0ff','#f4ff3a':'#00f0ff'};
 function spawnDrop(x,y){
- const pts=SHAPES[Math.floor(Math.random()*SHAPES.length)](), s=9+Math.random()*13;
- let L=0;const cum=[0];for(let i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*s;cum.push(L)}
- drops.push({x,y,s,pts,cum,L,rot:Math.random()*6.28,vr:(Math.random()-.5)*.08,vx:(Math.random()-.5)*1.2,vy:0,age:0});
+ const strokes=SHAPES[Math.floor(Math.random()*SHAPES.length)](), s=10+Math.random()*13, segs=[];
+ let L=0;
+ for(const st of strokes)for(let i=1;i<st.length;i++){const l=Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1])*s;segs.push([st[i-1],st[i],L,L+l]);L+=l}
+ const col=NEON[Math.floor(Math.random()*NEON.length)];
+ drops.push({x,y,s,segs,L,col,gh:GHOST[col],rot:Math.floor(Math.random()*8)*Math.PI/4,vr:(Math.random()-.5)*.03,vx:(Math.random()-.5)*1,vy:0,age:0});
  if(drops.length>60)drops.shift();
 }
 function stepPaint(now){
@@ -364,23 +367,33 @@ function stepPaint(now){
  }
  if(!drops.length){if(pc._dirty){pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=false}return}
  pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=true;
- pc.strokeStyle='#fff';
- /* the shapes: sketched in ~0.3s, a short pause, then they fall and spin */
+ pc.lineCap='square';pc.lineJoin='miter';pc.lineWidth=1.6;
+ /* the shapes: traced in ~0.3s like a scan, a short hold, then they drop; now and then they glitch sideways */
  for(let i=drops.length-1;i>=0;i--){
   const o=drops[i];o.age+=dt*16.7;
   const draw=Math.min(1,o.age/300);
   if(o.age>450){o.vy+=.35*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt}
-  const fade=o.age>1800?Math.max(0,1-(o.age-1800)/700):1;
+  let fade=o.age>1700?Math.max(0,1-(o.age-1700)/700):1;
   if(fade<=0||o.y>innerHeight+60||o.y<-200){drops.splice(i,1);continue}
-  pc.globalAlpha=fade;
-  const c=Math.cos(o.rot), s=Math.sin(o.rot), P=([x,y])=>[o.x+(x*c-y*s)*o.s,o.y+(x*s+y*c)*o.s], lim=o.L*draw;
-  for(let j=1;j<o.pts.length;j++){
-   if(o.cum[j-1]>=lim)break;
-   const A=P(o.pts[j-1]);let B=P(o.pts[j]);
-   if(o.cum[j]>lim){const f=(lim-o.cum[j-1])/(o.cum[j]-o.cum[j-1]);B=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]}
-   pc.lineWidth=nibW(B[0]-A[0],B[1]-A[1],1.2,4.5);
-   pc.beginPath();pc.moveTo(A[0],A[1]);pc.lineTo(B[0],B[1]);pc.stroke();
+  if(o.age>1700&&Math.random()<.25)fade*=.25; /* flicker out */
+  const gx=Math.random()<.05?(Math.random()-.5)*12:0; /* glitch jump */
+  const c=Math.cos(o.rot), s=Math.sin(o.rot), lim=o.L*draw, ox=o.x+gx;
+  const P=([x,y])=>[ox+(x*c-y*s)*o.s,o.y+(x*s+y*c)*o.s];
+  pc.beginPath();
+  for(const [a,b,c0,c1] of o.segs){
+   if(c0>=lim)break;
+   const A=P(a);let B=P(b);
+   if(c1>lim){const f=(lim-c0)/(c1-c0);B=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]}
+   pc.moveTo(A[0],A[1]);pc.lineTo(B[0],B[1]);
   }
+  /* split colour ghost a couple of pixels off, then the neon line on top */
+  pc.globalAlpha=fade*.45;pc.strokeStyle=o.gh;pc.shadowBlur=0;
+  pc.save();pc.translate(2.2,1);pc.stroke();pc.restore();
+  pc.globalAlpha=fade;pc.strokeStyle=o.col;pc.shadowColor=o.col;pc.shadowBlur=8;pc.stroke();
+  pc.shadowBlur=0;
+  /* the leading dot while it is still being traced */
+  if(draw<1){let e=null;for(const [a,b,c0,c1] of o.segs)if(c1>=lim){const A=P(a),B=P(b),f=Math.max(0,(lim-c0)/(c1-c0));e=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];break}
+   if(e){pc.fillStyle='#fff';pc.fillRect(e[0]-1.5,e[1]-1.5,3,3)}}
  }
  pc.globalAlpha=1;
 }
