@@ -176,17 +176,18 @@ function jag(x1,y1,x2,y2,disp,depth){
  return pts;
 }
 function mkBolt(svg){
- const id='blt'+(++boltId);
- svg.innerHTML=`<defs><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--acc);stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--acc);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient></defs>
+ const id='blt'+(++boltId), D=16, HD=15;
+ svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--acc);stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--acc);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
-<g class="bz"><path class="bglow" d="${BOLT}" fill="var(--acc)" filter="url(#${id})" opacity=".45"/><path d="${BOLT}" fill="var(--ink)"/><path d="M2,-90 L34,-90 L8,-34" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/></g>`;
+<g class="bz"><use class="bglow" href="#${id}p" fill="var(--acc)" filter="url(#${id})" opacity=".45"/>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
- let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3;
+ const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')];
+ let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3, spin0=-9, yaw=0;
  const p0=()=>Math.max(e,hit);
  svg.addEventListener('pointerenter',()=>hov=1);
  svg.addEventListener('pointerleave',()=>hov=0);
- svg.addEventListener('click',()=>{hit=1;strike(svg)});
+ svg.addEventListener('click',()=>{hit=1;spin0=performance.now()/1000;strike(svg)});
  /* a few sparks jumping off the edges of the bolt */
  const spark=(count,len)=>{
   let h='';
@@ -203,8 +204,22 @@ function mkBolt(svg){
   e+=(hov-e)*Math.min(1,dt*4);hit=Math.max(0,hit-dt*1.2);gl+=((.3+.08*Math.sin(t*1.8)+p0()*.35)-gl)*Math.min(1,dt*3);
   const p=Math.max(e,hit), r=svg._r||{left:0,top:0,width:1,height:1};
   const mx=Math.max(-1,Math.min(1,(mouse.x-r.left-r.width/2)/innerWidth*2));
+  /* turn: follows the mouse and sways; a click adds a full 360 that eases in and out */
+  const s=Math.min(1,(t-spin0)/1.2), spin=s<1?Math.PI*2*(s<.5?4*s*s*s:1-Math.pow(-2*s+2,3)/2):0;
+  yaw+=((mx*.55+Math.sin(t*.8)*.3)-yaw)*Math.min(1,dt*3);
+  const th=yaw+spin, c=Math.cos(th), sn=Math.sin(th), dir=c>=0?1:-1;
+  /* the extruded layers: later in the list is always nearer, so the front face is drawn last */
+  const lit=Math.round(120+90*Math.abs(sn));
+  layers.forEach((u,i)=>{
+   const z=(i/(D-1)*2-1)*HD*dir, face=i===D-1, back=i===0;
+   u.setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
+   u.setAttribute('fill',face?'var(--ink)':back?'#cfcec9':`rgb(${lit},${lit},${lit-4})`);
+   u.setAttribute('stroke',face?'none':`rgb(${lit},${lit},${lit-4})`);
+   u.setAttribute('stroke-width',face?0:2);
+  });
+  glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
-  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(mx*10+Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
+  bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04+hit*.06).toFixed(3)})`);
   glow.setAttribute('opacity',gl.toFixed(3));
   halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
@@ -307,7 +322,7 @@ let mqx=0, mqdir=-1, frame=0, lastT=0;
    shapes that, once drawn, drop and tumble away. everything rides with the page when you scroll */
 const paint=$('#paint'), pc=paint.getContext('2d'), fine=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
 let dpr=1, canPaint=false, tip=null, popOpen=false, penSY=scrollY, travel=0, lastPT=0;
-const ink=[], drops=[], NIB=-Math.PI/4;
+const drops=[], NIB=-Math.PI/4;
 const nibW=(dx,dy,min,max)=>min+(max-min)*Math.abs(Math.sin(Math.atan2(dy,dx)-NIB));
 function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
@@ -334,30 +349,20 @@ function spawnDrop(x,y){
 function stepPaint(now){
  const dt=Math.min(3,(now-(lastPT||now))/16.7);lastPT=now;
  const sd=scrollY-penSY;penSY=scrollY;
- if(sd){for(const p of ink)p.y-=sd;for(const d of drops)d.y-=sd} /* scroll down and the drawing slides up */
+ if(sd)for(const d of drops)d.y-=sd; /* scroll down and the drawing slides up */
  if(mouse.x>-1e3){
   if(!tip)tip={x:mouse.x,y:mouse.y};
   const px=tip.x, py=tip.y;
   tip.x+=(mouse.x-tip.x)*.45;tip.y+=(mouse.y-tip.y)*.45;
   const d=Math.hypot(tip.x-px,tip.y-py);
   if(canPaint&&!popOpen&&d>.3){
-   const last=ink[ink.length-1];
-   ink.push({x:tip.x,y:tip.y,t:now,lift:!last||now-last.t>80});
    travel+=d;
-   if(travel>70){travel=0;spawnDrop(tip.x+(Math.random()-.5)*24,tip.y+(Math.random()-.5)*24)}
+   if(travel>48){travel=0;spawnDrop(tip.x+(Math.random()-.5)*24,tip.y+(Math.random()-.5)*24)}
   }
  }
- while(ink.length&&now-ink[0].t>1100)ink.shift();
- if(!ink.length&&!drops.length){if(pc._dirty){pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=false}return}
+ if(!drops.length){if(pc._dirty){pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=false}return}
  pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=true;
  pc.strokeStyle='#fff';
- /* the ink line: thick on the down-left / up-right strokes, hairline across */
- for(let i=1;i<ink.length;i++){
-  const a=ink[i-1], b=ink[i];if(b.lift)continue;
-  const k=1-(now-b.t)/1100;
-  pc.globalAlpha=Math.min(1,k*1.6);pc.lineWidth=nibW(b.x-a.x,b.y-a.y,1.6,9)*(.6+.4*k);
-  pc.beginPath();pc.moveTo(a.x,a.y);pc.lineTo(b.x,b.y);pc.stroke();
- }
  /* the shapes: sketched in ~0.3s, a short pause, then they fall and spin */
  for(let i=drops.length-1;i>=0;i--){
   const o=drops[i];o.age+=dt*16.7;
@@ -539,6 +544,10 @@ function nav(){
  tl.add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},1.8);
 }
 /* ---------- project pop-up ---------- */
+/* the backdrop blur is tweened step by step, so it grows with the zoom instead of snapping in at the end */
+const setBg=(el,k)=>{const f="blur("+(16*k).toFixed(2)+"px)";el.style.backdropFilter=f;el.style.webkitBackdropFilter=f;el.style.opacity=k};
+const bgIn=(el,d)=>{const o={k:0};setBg(el,0);G.to(o,{k:1,duration:d,ease:'expo.out',onUpdate:()=>setBg(el,o.k)})};
+const bgOut=(el,d,v)=>{const o={k:1};G.to(o,{k:0,duration:d,ease:'power2.in',onUpdate:()=>setBg(el,o.k),...v})};
 const pop=$('#pop'), popCard=$('.pop-card',pop), popM=$('#popM'), popK=$('#popK'), popT=$('#popT'), popD=$('#popD'), popB=$('#popB'), popF=$('#popF');
 let popKey=null, popBack=null, pvRaf=0;
 function fillPop(key){
@@ -569,16 +578,16 @@ function openPop(key,from){
  $('.pop-x',pop).focus({preventScroll:true});
  if(G&&!RM){
   const r=from&&from.getBoundingClientRect(), x=r?r.left+r.width/2:innerWidth/2, y=r?r.top+r.height/2:innerHeight/2;
-  G.fromTo('.pop-bg',{opacity:0},{opacity:1,duration:.5,ease:'power2.out'});
-  G.fromTo(pop,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`,duration:.9,ease:'expo.inOut',clearProps:'clipPath'});
-  G.fromTo(popCard,{y:80,rotate:-2},{y:0,rotate:0,duration:1,ease:'expo.out'});
+  bgIn(pop.querySelector(".pop-bg"),.8);
+  const cr=popCard.getBoundingClientRect();
+  G.fromTo(popCard,{x:x-(cr.left+cr.width/2),y:y-(cr.top+cr.height/2),scale:.25,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:.8,ease:'expo.out',clearProps:'transform'});
  }
 }
 function closePop(){
  if(pop.hidden)return;
  cancelAnimationFrame(pvRaf);
  const end=()=>{pop.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(popBack)popBack.focus({preventScroll:true})};
- if(G&&!RM){G.to(popCard,{y:60,opacity:0,duration:.35,ease:'power3.in'});G.to('.pop-bg',{opacity:0,duration:.4,ease:'power2.in',onComplete:()=>{G.set(popCard,{clearProps:'opacity,transform'});end()}})}else end();
+ if(G&&!RM){G.to(popCard,{scale:.85,opacity:0,duration:.35,ease:'power3.in'});bgOut(pop.querySelector(".pop-bg"),.4,{onComplete:()=>{G.set(popCard,{clearProps:'opacity,transform'});end()}})}else end();
 }
 pop.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closePop();
@@ -600,15 +609,15 @@ function openAsk(from){
  $('#askC').textContent='';
  askF.elements.n.focus({preventScroll:true});
  if(G&&!RM){
-  G.fromTo($('.pop-bg',ask),{opacity:0},{opacity:1,duration:.5,ease:'power2.out'});
-  G.fromTo($('.pop-card',ask),{y:90,opacity:0,rotate:2},{y:0,opacity:1,rotate:0,duration:.9,ease:'expo.out'});
+  bgIn($('.pop-bg',ask),.8);
+  G.fromTo($('.pop-card',ask),{scale:.6,opacity:0},{scale:1,opacity:1,duration:.8,ease:'expo.out',clearProps:'transform'});
   G.from($$('.pop-card>*',ask),{y:24,opacity:0,duration:.7,ease:'expo.out',stagger:.04,delay:.1});
  }
 }
 function closeAsk(){
  if(ask.hidden)return;
  const end=()=>{ask.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(askBack)askBack.focus({preventScroll:true})};
- if(G&&!RM){G.to($('.pop-card',ask),{y:60,opacity:0,duration:.35,ease:'power3.in'});G.to($('.pop-bg',ask),{opacity:0,duration:.4,ease:'power2.in',onComplete:()=>{G.set($('.pop-card',ask),{clearProps:'opacity,transform'});end()}})}else end();
+ if(G&&!RM){G.to($('.pop-card',ask),{scale:.85,opacity:0,duration:.35,ease:'power3.in'});bgOut($('.pop-bg',ask),.4,{onComplete:()=>{G.set($('.pop-card',ask),{clearProps:'opacity,transform'});end()}})}else end();
 }
 ask.addEventListener('click',e=>{
  if(e.target.closest('[data-close]')){closeAsk();return}
