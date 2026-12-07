@@ -77,8 +77,10 @@ img,svg{max-width:100%}
 /* horizontal gallery */
 .hz{overflow:hidden}
 .hz-t{display:flex;gap:clamp(14px,1.8vw,26px);padding-inline:max(4.5vw,16px);width:max-content}
-.hz-t .pc{width:clamp(280px,34vw,520px);flex:none}
-@media(max-width:760px){.hz{overflow-x:auto;scroll-snap-type:x mandatory}.hz-t .pc{scroll-snap-align:center;width:78vw}}
+.hz-t{--ch:clamp(230px,min(40vh,30vw),440px);align-items:flex-start}
+.hz-t .pc{width:calc(var(--ch) * var(--ar,1.29));flex:none}
+.hz-t .frame{aspect-ratio:var(--ar,1.29)}
+@media(max-width:760px){.hz{overflow-x:auto;scroll-snap-type:x mandatory}.hz-t{--ch:min(56vw,300px)}.hz-t .pc{scroll-snap-align:center;width:min(calc(var(--ch) * var(--ar,1.29)),88vw)}}
 
 /* project card */
 .pc{display:block}

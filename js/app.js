@@ -6,7 +6,7 @@ if(G&&ST)G.registerPlugin(ST);
 
 /* ---------- data: real projects first, then samples (sm:1) ---------- */
 const VIDEO=[
- {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',at:5,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"CapCut, Blurrr"},
+ {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"CapCut, Blurrr"},
  {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"CapCut"},
  {t:'Night Shift',sm:1,d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a'],x:"A night with the people who keep a city running. I cut 40 hours of footage into 12 quiet, tense minutes, then graded it cold and blue.",tools:"CapCut, Blurrr"},
  {t:'Northbound',sm:1,d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec'],x:"A road trip north, told in 160 seconds. A music-led edit with layered field sound and slow, wide shots.",tools:"CapCut"},
@@ -16,7 +16,7 @@ const VIDEO=[
  {t:'Open Studio',sm:1,d:'Event recap · Multicam edit',len:'2:10',k:5,c:['#2b2b2b','#f2f1ec','#2f5bff'],x:"Three cameras, one evening. A two-minute recap cut and delivered the same night.",tools:"CapCut"}
 ];
 const DESIGN=[
- {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"},
+ {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',ar:3000/1941,bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"},
  {t:'Forma',sm:1,d:'Brand identity · Packaging · Print',bg:'#d9d8d3',p:'#f6f5f1',ink:'#111',big:'forma',a:'Form & function',b:'Vol. 01',f:'A new perspective on everyday living.',r:'-3deg',low:1,x:"A calm identity for a homeware brand: a soft wordmark, an earthy palette and simple, honest packaging.",tools:"Illustrator, InDesign"},
  {t:'Still Studio',sm:1,d:'Typography · Poster series · Art direction',bg:'#1e1e1d',p:'#e4e3de',ink:'#111',big:'STILL<br>LOUD.',a:'Still Studio',b:'Poster no. 02',f:'Experiments in typography · 2026/001',r:'2deg',x:"A poster series that tests how loud type can get with only black, white and grey.",tools:"Illustrator, Photoshop"},
  {t:'Signal Festival',sm:1,d:'Event identity · Posters · Social',bg:'#2f5bff',p:'#0a0a0a',ink:'#2f5bff',big:'SIG<br>NAL',a:'Signal Fest',b:'08—10 Aug',f:'Three nights of sound and light.',r:'-2deg',x:"Identity for a three-night music festival, from street posters to animated social posts.",tools:"Illustrator, Photoshop, Blender"},
@@ -45,8 +45,10 @@ function thumb(v){
 function poster(p){
  return `<div class="pst" style="background:${p.p};color:${p.ink};--r:${p.r}"><div class="sm"><span>${p.a}</span><span>${p.b}</span></div><div class="big"${p.low?' style="text-transform:none"':''}>${p.big}</div><div><hr><div class="ft">${p.f}</div></div></div>`;
 }
-const vCard=v=>`<a class="pc" href="#video" data-c="Play" data-pop="v${VIDEO.indexOf(v)}"><div class="frame"><div class="in" data-par>${thumb(v)}</div><span class="play"></span><span class="dur">${v.len}</span></div><div class="pmeta"><div><h3>${v.t}</h3><p>${v.d}</p></div><span class="tag vid">Video</span></div></a>`;
-const dCard=p=>`<a class="pc" href="#design" data-c="View" data-pop="d${DESIGN.indexOf(p)}"><div class="frame" style="background:${p.bg}"><div class="in" data-par>${p.img?`<img class="dimg" src="${p.img}" alt="${p.t}" loading="lazy">`:poster(p)}</div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
+/* each card's shape follows its picture: wide thumbnails make wide cards, tall videos make narrow ones (used in Selected work) */
+const arOf=x=>x.ar||(x.yt?16/9:x.src||x.img?1.5:x.c?400/310:4/3.1);
+const vCard=v=>`<a class="pc" href="#video" data-c="Play" data-pop="v${VIDEO.indexOf(v)}" style="--ar:${arOf(v).toFixed(4)}"><div class="frame"><div class="in" data-par>${thumb(v)}</div><span class="play"></span><span class="dur">${v.len}</span></div><div class="pmeta"><div><h3>${v.t}</h3><p>${v.d}</p></div><span class="tag vid">Video</span></div></a>`;
+const dCard=p=>`<a class="pc" href="#design" data-c="View" data-pop="d${DESIGN.indexOf(p)}" style="--ar:${arOf(p).toFixed(4)}"><div class="frame" style="background:${p.bg}"><div class="in" data-par>${p.img?`<img class="dimg" src="${p.img}" alt="${p.t}" loading="lazy">`:poster(p)}</div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
 const STAR='<svg viewBox="-100 -100 200 200"><polygon points="0,-100 18,-34 71,-71 34,-18 100,0 34,18 71,71 18,34 0,100 -18,34 -71,71 -34,18 -100,0 -34,-18 -71,-71 -18,-34"/></svg>';
 const mq=w=>`<div class="mq" aria-hidden="true"><div class="mq-t" data-mq>${[0,1].map(()=>w.map((x,k)=>`<span class="${k%2?'o':''}">${x}</span>${STAR}`).join('')).join('')}</div></div>`;
 
@@ -484,6 +486,10 @@ function animate(){
    const mm=G.matchMedia();
    mm.add('(min-width:761px)',()=>{
     const tr=$('.hz-t',hz), dist=()=>tr.scrollWidth-innerWidth;
+    /* measure the real media once it loads, in case a file's shape differs from the data */
+    const fit=(el,w,h)=>{if(w&&h){el.closest('.pc').style.setProperty('--ar',(w/h).toFixed(4));ST.refresh()}};
+    $$('video.th',tr).forEach(v=>v.readyState>=1?fit(v,v.videoWidth,v.videoHeight):v.addEventListener('loadedmetadata',()=>fit(v,v.videoWidth,v.videoHeight),{once:true}));
+    $$('img.th,img.dimg',tr).forEach(i=>i.complete?fit(i,i.naturalWidth,i.naturalHeight):i.addEventListener('load',()=>fit(i,i.naturalWidth,i.naturalHeight),{once:true}));
     G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hz,start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
     $$('.pc',tr).forEach((c,i)=>G.from(c,{rotate:i%2?5:-5,y:i%2?40:-40,ease:'none',scrollTrigger:{trigger:hz,start:'top bottom',end:'center center',scrub:true}}));
    });
