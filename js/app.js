@@ -182,18 +182,9 @@ function jag(x1,y1,x2,y2,disp,depth){
  }
  return pts;
 }
-/* small app logos for the tools lists, drawn on a 24px tile */
-const TL=(bg,fg,txt)=>`<rect x=".6" y=".6" width="22.8" height="22.8" rx="5" fill="${bg}" stroke="${fg}" stroke-opacity=".55" stroke-width="1.2"/><text x="12" y="16.6" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="11.5" fill="${fg}">${txt}</text>`;
-const ICON={
- Illustrator:TL('#330000','#ff9a00','Ai'),
- Photoshop:TL('#001e36','#31a8ff','Ps'),
- InDesign:TL('#49021f','#ff3366','Id'),
- PowerPoint:TL('#c43e1c','#fff','P'),
- Blender:'<rect width="24" height="24" rx="5.5" fill="#fff"/><path d="M14.6 6.2a5.6 5.6 0 1 1-4.4 9.9L5 12.4a1 1 0 0 1 1.1-1.7l2.6 1.8-.1-.6L4.1 8.6a1 1 0 0 1 1.2-1.6l5.2 3.7a5.6 5.6 0 0 1 4.1-4.5zm-3.3-1.4h3.2a1 1 0 0 1 0 2h-3.2a1 1 0 0 1 0-2z" fill="#e87d0d"/><circle cx="14.6" cy="11.8" r="3.3" fill="#fff"/><circle cx="14.6" cy="11.8" r="2" fill="#265787"/>',
- Blurrr:'<rect width="24" height="24" rx="5.5" fill="#c4f03a"/><path d="M12.4 5.4c2.2 0 3.7.9 4.4 2.1-1 .3-1.4 1.1-.9 1.9.4.7 1.4.8 2.3 1.2-.9.6-1.6 1.2-1.3 2.1.3.8 1.1 1.3 1 2.2-.1 1.4-2 3.6-5.5 3.6a6.6 6.6 0 0 1 0-13.1z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9.7" cy="11.6" r=".85" fill="#111"/><circle cx="12" cy="11.6" r=".85" fill="#111"/>',
- CapCut:'<rect width="24" height="24" rx="5.5" fill="#111"/><path d="M5.5 7.5h13M5.5 16.5h13M5.5 7.5 18.5 16.5M18.5 7.5 5.5 16.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-};
-const ico=t=>ICON[t]?`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>`:'';
+/* official app logos for the tools lists (media/logos) */
+const LOGO={Illustrator:'illustrator.svg',Photoshop:'photoshop.svg',InDesign:'indesign.svg',PowerPoint:'powerpoint.svg',Blender:'blender.svg',Blurrr:'blurrr.png',CapCut:'capcut.svg'};
+const ico=t=>LOGO[t]?`<img class="ti${t==='Blurrr'?' sq':''}" src="media/logos/${LOGO[t]}" alt="" width="24" height="24" loading="lazy">`:'';
 function mkBolt(svg){
  const id='blt'+(++boltId), D=16, HD=15;
  const blue=svg.classList.contains('atom');svg._gb=blue?1.9:1;

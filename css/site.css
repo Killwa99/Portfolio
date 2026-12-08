@@ -405,7 +405,9 @@ html.popped{overflow:hidden}
 .atom[data-bolt]{--boltc:#2f8cff;--arcc:#bfe0ff;filter:drop-shadow(0 0 22px #2f8cff66)}
 /* app logos in the tools lists */
 .tools span{display:inline-flex;align-items:center;gap:.45em}
-.ti{width:1.15em;height:1.15em;flex:none;display:block;border-radius:.26em}
+.ti{width:1.15em;height:1.15em;flex:none;display:block;object-fit:contain}
+.ti.sq{border-radius:.24em}
 .pop-f dd.tl{display:flex;flex-wrap:wrap;gap:6px 14px}
 .pop-f dd.tl span{display:inline-flex;align-items:center;gap:7px}
-.pop-f dd.tl .ti{width:18px;height:18px;border-radius:4px}
+.pop-f dd.tl .ti{width:18px;height:18px}
+.pop-f dd.tl .ti.sq{border-radius:4px}
