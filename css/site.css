@@ -401,3 +401,11 @@ html.popped{overflow:hidden}
 .pv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0;display:block}
 .pd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;display:block}
 .pop-f a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* home bolt: electric blue glow */
+.atom[data-bolt]{--boltc:#2f8cff;--arcc:#bfe0ff;filter:drop-shadow(0 0 22px #2f8cff66)}
+/* app logos in the tools lists */
+.tools span{display:inline-flex;align-items:center;gap:.45em}
+.ti{width:1.15em;height:1.15em;flex:none;display:block;border-radius:.26em}
+.pop-f dd.tl{display:flex;flex-wrap:wrap;gap:6px 14px}
+.pop-f dd.tl span{display:inline-flex;align-items:center;gap:7px}
+.pop-f dd.tl .ti{width:18px;height:18px;border-radius:4px}

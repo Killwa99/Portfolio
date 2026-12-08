@@ -6,8 +6,8 @@ if(G&&ST)G.registerPlugin(ST);
 
 /* ---------- data: real projects first, then samples (sm:1) ---------- */
 const VIDEO=[
- {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"CapCut, Blurrr"},
- {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"CapCut"},
+ {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"Blurrr"},
+ {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"Blurrr"},
  {t:'Night Shift',sm:1,d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a'],x:"A night with the people who keep a city running. I cut 40 hours of footage into 12 quiet, tense minutes, then graded it cold and blue.",tools:"CapCut, Blurrr"},
  {t:'Northbound',sm:1,d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec'],x:"A road trip north, told in 160 seconds. A music-led edit with layered field sound and slow, wide shots.",tools:"CapCut"},
  {t:'Pulse',sm:1,d:'Music video · Edit, VFX cleanup',len:'3:58',k:2,c:['#ef1d36','#14142b','#2f5bff'],x:"Fast cuts locked to every beat, with light VFX cleanup on the performance shots and a punchy red look.",tools:"Blurrr, CapCut, Blender"},
@@ -140,7 +140,7 @@ about:()=>`
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
  <div class="sh"><h2 class="d" data-split>Tools</h2></div>
- <div class="tools">${['Illustrator','Photoshop','InDesign','Blender','Blurrr','CapCut','PowerPoint'].map(t=>`<span>${t}</span>`).join('')}</div>
+ <div class="tools">${['Illustrator','Photoshop','InDesign','Blender','Blurrr','CapCut','PowerPoint'].map(t=>`<span>${ico(t)}${t}</span>`).join('')}</div>
 </section>`
 };
 
@@ -182,12 +182,25 @@ function jag(x1,y1,x2,y2,disp,depth){
  }
  return pts;
 }
+/* small app logos for the tools lists, drawn on a 24px tile */
+const TL=(bg,fg,txt)=>`<rect x=".6" y=".6" width="22.8" height="22.8" rx="5" fill="${bg}" stroke="${fg}" stroke-opacity=".55" stroke-width="1.2"/><text x="12" y="16.6" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="11.5" fill="${fg}">${txt}</text>`;
+const ICON={
+ Illustrator:TL('#330000','#ff9a00','Ai'),
+ Photoshop:TL('#001e36','#31a8ff','Ps'),
+ InDesign:TL('#49021f','#ff3366','Id'),
+ PowerPoint:TL('#c43e1c','#fff','P'),
+ Blender:'<rect width="24" height="24" rx="5.5" fill="#fff"/><path d="M14.6 6.2a5.6 5.6 0 1 1-4.4 9.9L5 12.4a1 1 0 0 1 1.1-1.7l2.6 1.8-.1-.6L4.1 8.6a1 1 0 0 1 1.2-1.6l5.2 3.7a5.6 5.6 0 0 1 4.1-4.5zm-3.3-1.4h3.2a1 1 0 0 1 0 2h-3.2a1 1 0 0 1 0-2z" fill="#e87d0d"/><circle cx="14.6" cy="11.8" r="3.3" fill="#fff"/><circle cx="14.6" cy="11.8" r="2" fill="#265787"/>',
+ Blurrr:'<rect width="24" height="24" rx="5.5" fill="#c4f03a"/><path d="M12.4 5.4c2.2 0 3.7.9 4.4 2.1-1 .3-1.4 1.1-.9 1.9.4.7 1.4.8 2.3 1.2-.9.6-1.6 1.2-1.3 2.1.3.8 1.1 1.3 1 2.2-.1 1.4-2 3.6-5.5 3.6a6.6 6.6 0 0 1 0-13.1z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9.7" cy="11.6" r=".85" fill="#111"/><circle cx="12" cy="11.6" r=".85" fill="#111"/>',
+ CapCut:'<rect width="24" height="24" rx="5.5" fill="#111"/><path d="M5.5 7.5h13M5.5 16.5h13M5.5 7.5 18.5 16.5M18.5 7.5 5.5 16.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const ico=t=>ICON[t]?`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>`:'';
 function mkBolt(svg){
  const id='blt'+(++boltId), D=16, HD=15;
- svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--acc);stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--acc);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></radialGradient></defs>
+ svg._gb=svg.classList.contains('atom')?1.9:1;
+ svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--boltc,var(--acc));stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--boltc,var(--acc));stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--boltc,var(--acc));stop-opacity:.1"/><stop offset="1" style="stop-color:var(--boltc,var(--acc));stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
-<g class="arcs" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
-<g class="bz"><use class="bglow" href="#${id}p" fill="var(--acc)" filter="url(#${id})" opacity=".45"/><g class="ol">${[...Array(D)].map(()=>`<use href="#${id}p" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
+<g class="arcs" fill="none" style="stroke:var(--arcc,#fff)" stroke-linecap="round" stroke-linejoin="round"></g>
+<g class="bz"><use class="bglow" href="#${id}p" fill="var(--boltc,var(--acc))" filter="url(#${id})" opacity=".45"/><g class="ol">${[...Array(D)].map(()=>`<use href="#${id}p" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
  const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')], outl=[...svg.querySelectorAll('.ol>use')];
  let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3, spin0=-9, yaw=0;
@@ -228,7 +241,7 @@ function mkBolt(svg){
   glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
   bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04).toFixed(3)})`);
-  glow.setAttribute('opacity',gl.toFixed(3));
+  glow.setAttribute('opacity',Math.min(1,gl*(svg._gb||1)).toFixed(3));
   halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
   else if(Math.random()<.006){spark(1,26);arcs.setAttribute('opacity','.7')}
@@ -594,7 +607,7 @@ function fillPop(key){
  const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
  popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
  popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-note',pop).hidden=!p.sm;
- popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd>${p.tools}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
+ popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>`<span>${ico(t)}${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
  if(vid&&p.src){
   popM.innerHTML=`<div class="pv"><video class="pv-v" src="${p.src}" controls autoplay playsinline></video></div>`;
  }else if(vid&&p.yt){
