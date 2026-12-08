@@ -140,7 +140,7 @@ about:()=>`
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
  <div class="sh"><h2 class="d" data-split>Tools</h2></div>
- <div class="tools">${['Illustrator','Photoshop','InDesign','Blender','Blurrr','CapCut','PowerPoint'].map(t=>`<span>${ico(t)}${t}</span>`).join('')}</div>
+ <div class="tools">${['Illustrator','Photoshop','InDesign','Blender','Blurrr','CapCut','PowerPoint'].map(t=>`<span role="button" tabindex="0" data-tool="${t}" data-c="Info" aria-haspopup="dialog">${ico(t)}${t}</span>`).join('')}</div>
 </section>`
 };
 
@@ -184,6 +184,16 @@ function jag(x1,y1,x2,y2,disp,depth){
 }
 /* official app logos for the tools lists (media/logos) */
 const LOGO={Illustrator:'illustrator.svg',Photoshop:'photoshop.svg',InDesign:'indesign.svg',PowerPoint:'powerpoint.svg',Blender:'blender.svg',Blurrr:'blurrr.png',CapCut:'capcut.svg'};
+/* what each tool is, for the pop-up you get by clicking a tool */
+const TOOL={
+ Illustrator:{k:'Vector design · Adobe',w:"Adobe’s vector drawing app. Artwork is built from paths instead of pixels, so it stays sharp at any size, from an app icon to a billboard.",u:"Logos, posters and illustrations like the Luffy figurine.",a:'https://www.adobe.com/products/illustrator.html'},
+ Photoshop:{k:'Image editing · Adobe',w:"Adobe’s pixel editor for photos and digital art: retouching, colour, masks, and layering many images into one picture.",u:"Photo clean-up, composites, textures and thumbnails.",a:'https://www.adobe.com/products/photoshop.html'},
+ InDesign:{k:'Page layout · Adobe',w:"Adobe’s layout app for anything with pages: magazines, books, brochures and print-ready posters, with precise control over type and grids.",u:"Zines, editorial spreads and print files.",a:'https://www.adobe.com/products/indesign.html'},
+ Blender:{k:'3D · Free and open source',w:"A free, open-source 3D suite that covers modelling, sculpting, animation, simulation and rendering in one program.",u:"3D objects and scenes for edits and designs.",a:'https://www.blender.org/'},
+ Blurrr:{k:'Video editing · Phone app',w:"A phone video editor made for music edits. It has velocity edits with time remapping, effects that hit on the beat, transitions, and ready-made shapes and graphic animations.",u:"My edits, including Neon Stage and Tower Cranes.",a:'https://apps.apple.com/app/id1591007143'},
+ CapCut:{k:'Video editing · Phone, desktop and web',w:"A free video editor from ByteDance with templates, auto captions, effects and quick exports for TikTok, Reels and Shorts.",u:"Quick social cuts and captions.",a:'https://www.capcut.com/'},
+ PowerPoint:{k:'Presentations · Microsoft',w:"Microsoft’s slide app for building decks with text, images, charts and simple animation.",u:"Pitch decks and presentations.",a:'https://www.microsoft.com/microsoft-365/powerpoint'}
+};
 const ico=t=>LOGO[t]?`<img class="ti${t==='Blurrr'?' sq':''}" src="media/logos/${LOGO[t]}" alt="" width="24" height="24" loading="lazy">`:'';
 function mkBolt(svg){
  const home=svg.classList.contains('atom'), id='blt'+(++boltId), D=home?10:16, HD=15;
@@ -339,7 +349,7 @@ const drops=[];
 function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
 /* anything that is text, a panel, a card or a button stops the pen */
-const NOPAINT='.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
+const NOPAINT='.tp .pop-card,.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
 /* shapes: simple cyberpunk HUD marks, as brush strokes around 0,0. each stroke is {p:points, w:brush weight} */
 const ring=(n,r=1,cx=0,cy=0)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
 const S=(p,w=1)=>({p,w});
@@ -708,6 +718,33 @@ ask.addEventListener('click',e=>{
 askF.addEventListener('submit',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(!ask.hidden&&e.key==='Escape')closeAsk()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a){e.preventDefault();openAsk(a)}});
+/* ---------- tool info pop-up ---------- */
+const tp=$('#tool');
+let tpBack=null;
+function openTool(name,from){
+ const d=TOOL[name];if(!d)return;
+ tpBack=from;popOpen=true;tp.hidden=false;document.documentElement.classList.add('popped');
+ if(lenis)lenis.stop();
+ $('.tp-logo',tp).src='media/logos/'+LOGO[name];$('.tp-logo',tp).classList.toggle('sq',name==='Blurrr');
+ $('#toolT').textContent=name;$('.tp-k',tp).textContent=d.k;$('.tp-w',tp).textContent=d.w;$('.tp-u span',tp).textContent=d.u;
+ const a=$('.tp-a',tp);a.href=d.a;a.textContent=(name==='Blurrr'?'App Store':'Official site')+' ↗';
+ $('.pop-x',tp).focus({preventScroll:true});
+ if(G&&!RM){
+  const r=from&&from.getBoundingClientRect(), card=$('.pop-card',tp), cr=card.getBoundingClientRect();
+  bgIn($('.pop-bg',tp),.8);
+  G.fromTo(card,{x:r?r.left+r.width/2-(cr.left+cr.width/2):0,y:r?r.top+r.height/2-(cr.top+cr.height/2):0,scale:.3,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:.75,ease:'expo.out',clearProps:'transform'});
+  G.from($('.pop-card>*:not(.pop-x)',tp),{y:22,opacity:0,duration:.6,ease:'expo.out',stagger:.04,delay:.12});
+ }
+}
+function closeTool(){
+ if(tp.hidden)return;
+ const card=$('.pop-card',tp), end=()=>{tp.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(tpBack)tpBack.focus({preventScroll:true})};
+ if(G&&!RM){G.to(card,{scale:.85,opacity:0,duration:.3,ease:'power3.in'});bgOut($('.pop-bg',tp),.35,{onComplete:()=>{G.set(card,{clearProps:'opacity,transform'});end()}})}else end();
+}
+tp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeTool()});
+addEventListener('keydown',e=>{if(!tp.hidden&&e.key==='Escape')closeTool()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t)openTool(t.dataset.tool,t)});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-tool]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTool(t.dataset.tool,t)}});
 addEventListener('hashchange',nav);
 document.addEventListener('click',e=>{
  const pk=e.target.closest('.pc[data-pop]');if(pk){e.preventDefault();openPop(pk.dataset.pop,pk);return}
