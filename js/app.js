@@ -6,7 +6,7 @@ if(G&&ST)G.registerPlugin(ST);
 
 /* ---------- data: real projects first, then samples (sm:1) ---------- */
 const VIDEO=[
- {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"Blurrr"},
+ {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',tt:'https://www.tiktok.com/@l99l_killua_l99l/video/7521517859420376376',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"Blurrr"},
  {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"Blurrr"},
  {t:'Night Shift',sm:1,d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a'],x:"A night with the people who keep a city running. I cut 40 hours of footage into 12 quiet, tense minutes, then graded it cold and blue.",tools:"CapCut, Blurrr"},
  {t:'Northbound',sm:1,d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec'],x:"A road trip north, told in 160 seconds. A music-led edit with layered field sound and slow, wide shots.",tools:"CapCut"},
@@ -186,13 +186,14 @@ function jag(x1,y1,x2,y2,disp,depth){
 const LOGO={Illustrator:'illustrator.svg',Photoshop:'photoshop.svg',InDesign:'indesign.svg',PowerPoint:'powerpoint.svg',Blender:'blender.svg',Blurrr:'blurrr.png',CapCut:'capcut.svg'};
 const ico=t=>LOGO[t]?`<img class="ti${t==='Blurrr'?' sq':''}" src="media/logos/${LOGO[t]}" alt="" width="24" height="24" loading="lazy">`:'';
 function mkBolt(svg){
- const id='blt'+(++boltId), D=16, HD=15;
- const blue=svg.classList.contains('atom');svg._gb=blue?1.9:1;
+ const home=svg.classList.contains('atom'), id='blt'+(++boltId), D=home?10:16, HD=15;
+ svg._gb=1;
  svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--boltc,var(--acc));stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--boltc,var(--acc));stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--boltc,var(--acc));stop-opacity:.1"/><stop offset="1" style="stop-color:var(--boltc,var(--acc));stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" style="stroke:var(--arcc,#fff)" stroke-linecap="round" stroke-linejoin="round"></g>
 <g class="bz"><use class="bglow" href="#${id}p" fill="var(--boltc,var(--acc))" filter="url(#${id})" opacity=".45"/><g class="ol">${[...Array(D)].map(()=>`<use href="#${id}p" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
+ if(home)glow.remove();
  const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')], outl=[...svg.querySelectorAll('.ol>use')];
  let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3, spin0=-9, yaw=0;
  const p0=()=>Math.max(e,hit);
@@ -224,17 +225,17 @@ function mkBolt(svg){
   layers.forEach((u,i)=>{
    const z=(i/(D-1)*2-1)*HD*dir, face=i===D-1, back=i===0;
    u.setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
-   const side=blue?`rgb(${Math.round(lit*.2)},${Math.round(lit*.5)},${Math.min(255,lit+30)})`:`rgb(${lit},${lit},${lit-4})`;
-   u.setAttribute('fill',face?(blue?'#3d95ff':'var(--ink)'):back?(blue?'#123a86':'#cfcec9'):side);
+   const side=`rgb(${lit},${lit},${lit-4})`;
+   u.setAttribute('fill',face?'var(--ink)':back?'#cfcec9':side);
    u.setAttribute('stroke',face?'#000':side);
    u.setAttribute('stroke-width',face?3:2);
    outl[i].setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
   });
-  glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
+  if(!home)glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
   bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04).toFixed(3)})`);
-  glow.setAttribute('opacity',Math.min(1,gl*(svg._gb||1)).toFixed(3));
-  halo.setAttribute('opacity',(.5+gl*.6+p*.35).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
+  if(!home)glow.setAttribute('opacity',gl.toFixed(3));
+  halo.setAttribute('opacity',Math.min(1,(.5+gl*.6+p*.35)*(home?1.35:1)).toFixed(3));halo.setAttribute('r',(165+p*25+Math.sin(t*1.8)*6).toFixed(1));
   if(p>.05){if(n%7===0){spark(hit>.1?4:2,hit>.1?55:34);arcs.setAttribute('opacity',(p*.75).toFixed(2))}}
   else if(Math.random()<.006){spark(1,26);arcs.setAttribute('opacity','.7')}
   else if(n%8===0&&arcs.firstChild)arcs.innerHTML='';
@@ -248,7 +249,7 @@ function strike(svg){
  const d=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
  zap.width=W*d;zap.height=H*d;zc.setTransform(d,0,0,d,0,0);
  const r=svg.getBoundingClientRect(), tx=r.left+r.width/2, ty=r.top+r.height*.3;
- const acc=getComputedStyle(svg).getPropertyValue('--boltc').trim()||getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff', core=svg.classList.contains('atom')?'#dcefff':'#fff';
+ const acc=getComputedStyle(svg).getPropertyValue('--boltc').trim()||getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff', core='#fff';
  const make=()=>{
   const out=[];
   for(let m=0;m<2;m++){
@@ -614,7 +615,7 @@ function fillPop(key){
  const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
  popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
  popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-note',pop).hidden=!p.sm;
- popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>`<span>${ico(t)}${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
+ popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>`<span>${ico(t)}${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.tt?`<dt>Watch</dt><dd><a href="${p.tt}" target="_blank" rel="noopener">On TikTok ↗</a></dd>`:'')+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
  if(vid&&p.src){
   popM.innerHTML=`<div class="pv"><video class="pv-v" src="${p.src}" controls autoplay playsinline></video></div>`;
  }else if(vid&&p.yt){
