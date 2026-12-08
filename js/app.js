@@ -196,7 +196,7 @@ const ICON={
 const ico=t=>ICON[t]?`<svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>`:'';
 function mkBolt(svg){
  const id='blt'+(++boltId), D=16, HD=15;
- svg._gb=svg.classList.contains('atom')?1.9:1;
+ const blue=svg.classList.contains('atom');svg._gb=blue?1.9:1;
  svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--boltc,var(--acc));stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--boltc,var(--acc));stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--boltc,var(--acc));stop-opacity:.1"/><stop offset="1" style="stop-color:var(--boltc,var(--acc));stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" style="stroke:var(--arcc,#fff)" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -233,8 +233,9 @@ function mkBolt(svg){
   layers.forEach((u,i)=>{
    const z=(i/(D-1)*2-1)*HD*dir, face=i===D-1, back=i===0;
    u.setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
-   u.setAttribute('fill',face?'var(--ink)':back?'#cfcec9':`rgb(${lit},${lit},${lit-4})`);
-   u.setAttribute('stroke',face?'#000':`rgb(${lit},${lit},${lit-4})`);
+   const side=blue?`rgb(${Math.round(lit*.2)},${Math.round(lit*.5)},${Math.min(255,lit+30)})`:`rgb(${lit},${lit},${lit-4})`;
+   u.setAttribute('fill',face?(blue?'#3d95ff':'var(--ink)'):back?(blue?'#123a86':'#cfcec9'):side);
+   u.setAttribute('stroke',face?'#000':side);
    u.setAttribute('stroke-width',face?3:2);
    outl[i].setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
   });
@@ -256,7 +257,7 @@ function strike(svg){
  const d=Math.min(devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
  zap.width=W*d;zap.height=H*d;zc.setTransform(d,0,0,d,0,0);
  const r=svg.getBoundingClientRect(), tx=r.left+r.width/2, ty=r.top+r.height*.3;
- const acc=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff';
+ const acc=getComputedStyle(svg).getPropertyValue('--boltc').trim()||getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff', core=svg.classList.contains('atom')?'#dcefff':'#fff';
  const make=()=>{
   const out=[];
   for(let m=0;m<2;m++){
@@ -283,7 +284,7 @@ function strike(svg){
    zc.lineCap='round';zc.lineJoin='round';
    for(const b of bolts){
     zc.globalAlpha=a*.35;zc.strokeStyle=acc;zc.lineWidth=b.w*4;zc.shadowColor=acc;zc.shadowBlur=22;line(b.p);
-    zc.shadowBlur=0;zc.globalAlpha=a;zc.strokeStyle='#fff';zc.lineWidth=b.w;line(b.p);
+    zc.shadowBlur=0;zc.globalAlpha=a;zc.strokeStyle=core;zc.lineWidth=b.w;line(b.p);
    }
    zc.globalAlpha=1;
   }
@@ -378,8 +379,14 @@ function spawnDrop(x,y){
   let sl=0;const ls=[0];for(let i=1;i<p.length;i++){sl+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);ls.push(sl)}
   for(let i=1;i<p.length;i++){const l=(ls[i]-ls[i-1])*s;segs.push({a:p[i-1],b:p[i],c0:L,c1:L+l,u0:ls[i-1]/(sl||1),u1:ls[i]/(sl||1),w:st.w});L+=l}
  }
- drops.push({x,y,s,segs,L,rot:(Math.random()-.5)*.5,vr:(Math.random()-.5)*.03,vx:(Math.random()-.5)*1,vy:0,age:0});
- if(drops.length>60)drops.shift();
+ /* each shape gets its own small canvas: new brush steps are added to it as it draws on, then each frame only places that picture */
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const g of segs)for(const q of[g.a,g.b]){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
+ const pad=10, w=(x1-x0)*s+pad*2, h=(y1-y0)*s+pad*2, cv=document.createElement('canvas');
+ cv.width=Math.ceil(w*dpr);cv.height=Math.ceil(h*dpr);
+ const cx=cv.getContext('2d');cx.setTransform(dpr,0,0,dpr,0,0);cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#fff';
+ drops.push({x,y,s,segs,L,dl:-1,cv,cx,w,h,ox:-x0*s+pad,oy:-y0*s+pad,rot:(Math.random()-.5)*.5,vr:(Math.random()-.5)*.03,vx:(Math.random()-.5)*1,vy:0,age:0});
+ if(drops.length>40)drops.shift();
 }
 /* brush weight along a stroke: thin where the brush lands and lifts, full in the middle */
 const brushW=(u,w)=>w*1.9*(.3+.7*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.5));
@@ -399,7 +406,6 @@ function stepPaint(now){
  }
  if(!drops.length){if(pc._dirty){pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=false}return}
  pc.clearRect(0,0,innerWidth,innerHeight);pc._dirty=true;
- pc.lineCap='round';pc.lineJoin='round';pc.strokeStyle='#fff';
  /* the shapes: brushed on in ~0.35s, a short hold, then they drop and fade */
  for(let i=drops.length-1;i>=0;i--){
   const o=drops[i];o.age+=dt*16.7;
@@ -407,24 +413,34 @@ function stepPaint(now){
   if(o.age>500){o.vy+=.35*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.rot+=o.vr*dt}
   const fade=o.age>1800?Math.max(0,1-(o.age-1800)/700):1;
   if(fade<=0||o.y>innerHeight+60||o.y<-200){drops.splice(i,1);continue}
-  const c=Math.cos(o.rot), s=Math.sin(o.rot), lim=o.L*draw;
-  const P=([x,y])=>[o.x+(x*c-y*s)*o.s,o.y+(x*s+y*c)*o.s];
-  for(const g of o.segs){
-   if(g.c0>=lim)break;
-   const f=g.c1>lim?(lim-g.c0)/(g.c1-g.c0):1, A=P(g.a), B0=P(g.b), B=[A[0]+(B0[0]-A[0])*f,A[1]+(B0[1]-A[1])*f];
-   /* split each segment in short steps so the weight can swell and taper along it */
-   const n=Math.max(1,Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/4)), nx=-(B[1]-A[1]), ny=B[0]-A[0], nl=Math.hypot(nx,ny)||1;
-   for(let k=0;k<n;k++){
-    const t0=k/n, t1=(k+1)/n, u=g.u0+(g.u1-g.u0)*f*(t0+t1)/2, w=brushW(u,g.w);
-    const x0=A[0]+(B[0]-A[0])*t0, y0=A[1]+(B[1]-A[1])*t0, x1=A[0]+(B[0]-A[0])*t1, y1=A[1]+(B[1]-A[1])*t1;
-    pc.globalAlpha=fade;pc.lineWidth=w;pc.beginPath();pc.moveTo(x0,y0);pc.lineTo(x1,y1);pc.stroke();
-    /* dry bristle streaks along the edges */
-    const ox=nx/nl*w*.55, oy=ny/nl*w*.55;
-    pc.globalAlpha=fade*.35;pc.lineWidth=Math.max(.6,w*.22);
-    pc.beginPath();pc.moveTo(x0+ox,y0+oy);pc.lineTo(x1+ox,y1+oy);pc.moveTo(x0-ox*.9,y0-oy*.9);pc.lineTo(x1-ox*.9,y1-oy*.9);pc.stroke();
+  const lim=o.L*draw;
+  if(lim>o.dl){
+   /* add the brush steps between what was drawn last frame and now; split each segment in ~4px steps so the weight swells and tapers */
+   const cx=o.cx, P=([x,y])=>[o.ox+x*o.s,o.oy+y*o.s];
+   for(const g of o.segs){
+    if(g.c0>=lim)break;
+    if(g.c1<=o.dl)continue;
+    const A=P(g.a), B=P(g.b), n=Math.max(1,Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/4)), nx=-(B[1]-A[1]), ny=B[0]-A[0], nl=Math.hypot(nx,ny)||1;
+    for(let k=0;k<n;k++){
+     const t0=k/n, t1=(k+1)/n, e=g.c0+(g.c1-g.c0)*t1;
+     if(e<=o.dl)continue;
+     if(e>lim&&draw<1)break;
+     const u=g.u0+(g.u1-g.u0)*(t0+t1)/2, w=brushW(u,g.w);
+     const x0=A[0]+(B[0]-A[0])*t0, y0=A[1]+(B[1]-A[1])*t0, x1=A[0]+(B[0]-A[0])*t1, y1=A[1]+(B[1]-A[1])*t1;
+     cx.globalAlpha=1;cx.lineWidth=w;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();
+     /* dry bristle streaks along the edges */
+     const ox=nx/nl*w*.55, oy=ny/nl*w*.55;
+     cx.globalAlpha=.35;cx.lineWidth=Math.max(.6,w*.22);
+     cx.beginPath();cx.moveTo(x0+ox,y0+oy);cx.lineTo(x1+ox,y1+oy);cx.moveTo(x0-ox*.9,y0-oy*.9);cx.lineTo(x1-ox*.9,y1-oy*.9);cx.stroke();
+    }
    }
+   o.dl=draw<1?lim:Infinity;
   }
+  const c=Math.cos(o.rot), sn=Math.sin(o.rot);
+  pc.setTransform(dpr*c,dpr*sn,-dpr*sn,dpr*c,dpr*o.x,dpr*o.y);
+  pc.globalAlpha=fade;pc.drawImage(o.cv,-o.ox,-o.oy,o.w,o.h);
  }
+ pc.setTransform(dpr,0,0,dpr,0,0);
  pc.globalAlpha=1;
 }
 if(fine){
