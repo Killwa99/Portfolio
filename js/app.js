@@ -618,6 +618,8 @@ addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.
 const setBg=(el,k)=>{const f="blur("+(16*k).toFixed(2)+"px)";el.style.backdropFilter=f;el.style.webkitBackdropFilter=f;el.style.opacity=k};
 const bgIn=(el,d)=>{const o={k:0};setBg(el,0);G.to(o,{k:1,duration:d,ease:'expo.out',onUpdate:()=>setBg(el,o.k)})};
 const bgOut=(el,d,v)=>{const o={k:1};G.to(o,{k:0,duration:d,ease:'power2.in',onUpdate:()=>setBg(el,o.k),...v})};
+/* text rising into a pop-up: always ends fully visible, even when it restarts halfway through (quick Next clicks) */
+const riseIn=(els,o)=>{G.killTweensOf(els);G.fromTo(els,{y:30,opacity:0},{y:0,opacity:1,duration:.7,ease:'expo.out',stagger:.05,clearProps:'transform,opacity',...o})};
 const pop=$('#pop'), popCard=$('.pop-card',pop), popM=$('#popM'), popK=$('#popK'), popT=$('#popT'), popD=$('#popD'), popB=$('#popB'), popF=$('#popF');
 let popKey=null, popBack=null, pvRaf=0;
 function fillPop(key){
@@ -644,7 +646,7 @@ function fillPop(key){
  }else{
   popM.innerHTML=`<div class="pd" style="background:${p.bg}"><div class="pd-in">${poster(p)}</div><div class="pd-sw">${[p.bg,p.p,p.ink].map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>`;
  }
- if(G&&!RM){G.from(popM.firstChild,{scale:1.08,opacity:0,duration:.8,ease:'expo.out'});G.from($$('.pop-info>*',pop),{y:30,opacity:0,duration:.7,ease:'expo.out',stagger:.05})}
+ if(G&&!RM){G.from(popM.firstChild,{scale:1.08,opacity:0,duration:.8,ease:'expo.out'});riseIn($$('.pop-info>*',pop))}
 }
 function openPop(key,from){
  popBack=from;popOpen=true;
@@ -687,7 +689,7 @@ function openAsk(from){
  if(G&&!RM){
   bgIn($('.pop-bg',ask),.8);
   G.fromTo($('.pop-card',ask),{scale:.6,opacity:0},{scale:1,opacity:1,duration:.8,ease:'expo.out',clearProps:'transform'});
-  G.from($$('.pop-card>*',ask),{y:24,opacity:0,duration:.7,ease:'expo.out',stagger:.04,delay:.1});
+  riseIn($$('.pop-card>*',ask),{stagger:.04,delay:.1});
  }
 }
 function closeAsk(){
@@ -733,7 +735,7 @@ function openTool(name,from){
   const r=from&&from.getBoundingClientRect(), card=$('.pop-card',tp), cr=card.getBoundingClientRect();
   bgIn($('.pop-bg',tp),.8);
   G.fromTo(card,{x:r?r.left+r.width/2-(cr.left+cr.width/2):0,y:r?r.top+r.height/2-(cr.top+cr.height/2):0,scale:.3,opacity:0},{x:0,y:0,scale:1,opacity:1,duration:.75,ease:'expo.out',clearProps:'transform'});
-  G.from($('.pop-card>*:not(.pop-x)',tp),{y:22,opacity:0,duration:.6,ease:'expo.out',stagger:.04,delay:.12});
+  riseIn($$('.pop-card>*:not(.pop-x)',tp),{duration:.6,stagger:.04,delay:.12});
  }
 }
 function closeTool(){
