@@ -392,6 +392,15 @@ function spawnDrop(x,y){
 }
 /* brush weight along a stroke: thin where the brush lands and lifts, full in the middle */
 const brushW=(u,w)=>w*1.9*(.3+.7*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.5));
+/* a soft copy of a finished shape, made once. the shadow of a white shape is a blurred white shape, and it works in every browser */
+const BLUR=4, BP=14;
+function blurDrop(o){
+ const b=document.createElement('canvas'), W=o.cv.width+BP*2*dpr, H=o.cv.height+BP*2*dpr, far=W+50;
+ b.width=W;b.height=H;
+ const x=b.getContext('2d');x.shadowColor='#fff';x.shadowBlur=BLUR*2*dpr;x.shadowOffsetX=far;
+ for(let i=0;i<2;i++)x.drawImage(o.cv,BP*dpr-far,BP*dpr); /* twice, so thin strokes stay bright enough */
+ o.bl=b;o.bw=W/dpr;o.bh=H/dpr;
+}
 function stepPaint(now){
  const dt=Math.min(3,(now-(lastPT||now))/16.7);lastPT=now;
  const sd=scrollY-penSY;penSY=scrollY;
@@ -440,7 +449,11 @@ function stepPaint(now){
   }
   const c=Math.cos(o.rot), sn=Math.sin(o.rot);
   pc.setTransform(dpr*c,dpr*sn,-dpr*sn,dpr*c,dpr*o.x,dpr*o.y);
-  pc.globalAlpha=fade;pc.drawImage(o.cv,-o.ox,-o.oy,o.w,o.h);
+  /* sharp while it is being drawn, then it melts into its blurred copy, so the trail behind the cursor goes soft */
+  if(draw>=1&&!o.bl)blurDrop(o);
+  const k=Math.min(1,Math.max(0,(o.age-350)/450));
+  if(k<1){pc.globalAlpha=fade*(1-k);pc.drawImage(o.cv,-o.ox,-o.oy,o.w,o.h)}
+  if(k>0){pc.globalAlpha=fade*k;pc.drawImage(o.bl,-o.ox-BP,-o.oy-BP,o.bw,o.bh)}
  }
  pc.setTransform(dpr,0,0,dpr,0,0);
  pc.globalAlpha=1;
@@ -627,7 +640,7 @@ function fillPop(key){
  const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
  popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
  popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-note',pop).hidden=!p.sm;
- popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>`<span>${ico(t)}${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.tt?`<dt>Watch</dt><dd><a href="${p.tt}" target="_blank" rel="noopener">On TikTok ↗</a></dd>`:'')+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
+ popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>TOOL[t]?`<span role="button" tabindex="0" data-tool="${t}" aria-haspopup="dialog">${ico(t)}${t}</span>`:`<span>${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.tt?`<dt>Watch</dt><dd><a href="${p.tt}" target="_blank" rel="noopener">On TikTok ↗</a></dd>`:'')+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
  if(vid&&p.src){
   popM.innerHTML=`<div class="pv"><video class="pv-v" src="${p.src}" controls autoplay playsinline></video></div>`;
  }else if(vid&&p.yt){
@@ -673,7 +686,7 @@ pop.addEventListener('click',e=>{
  if(st){const list=popKey[0]==='v'?VIDEO:DESIGN;fillPop(popKey[0]+((+popKey.slice(1)+ +st.dataset.step+list.length)%list.length))}
 });
 addEventListener('keydown',e=>{
- if(pop.hidden)return;
+ if(pop.hidden||!tp.hidden)return;
  if(e.key==='Escape')closePop();
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft')$(`.pop-nav [data-step="${e.key==='ArrowRight'?1:-1}"]`).click();
  else if(e.key==='Tab'){const f=$$('button',pop);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}
@@ -740,11 +753,15 @@ function openTool(name,from){
 }
 function closeTool(){
  if(tp.hidden)return;
- const card=$('.pop-card',tp), end=()=>{tp.hidden=true;popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(tpBack)tpBack.focus({preventScroll:true})};
+ const card=$('.pop-card',tp), end=()=>{tp.hidden=true;if(pop.hidden){popOpen=false;document.documentElement.classList.remove('popped');if(lenis)lenis.start()}if(tpBack)tpBack.focus({preventScroll:true})};
  if(G&&!RM){G.to(card,{scale:.85,opacity:0,duration:.3,ease:'power3.in'});bgOut($('.pop-bg',tp),.35,{onComplete:()=>{G.set(card,{clearProps:'opacity,transform'});end()}})}else end();
 }
 tp.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeTool()});
-addEventListener('keydown',e=>{if(!tp.hidden&&e.key==='Escape')closeTool()});
+addEventListener('keydown',e=>{
+ if(tp.hidden)return;
+ if(e.key==='Escape')closeTool();
+ else if(e.key==='Tab'){e.preventDefault();const x=$('.pop-x',tp);(document.activeElement===x?$('.tp-a',tp):x).focus()}
+});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t)openTool(t.dataset.tool,t)});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-tool]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTool(t.dataset.tool,t)}});
 addEventListener('hashchange',nav);

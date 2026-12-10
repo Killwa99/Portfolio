@@ -424,3 +424,7 @@ html.popped{overflow:hidden}
 .tp-u b{color:var(--ink);font-weight:600}
 .tp-a{margin-top:8px}
 @media(max-width:760px){.tp .pop-card{padding:24px 20px 28px}}
+.pop-f dd.tl [data-tool]{cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .25s}
+.pop-f dd.tl [data-tool]:hover,.pop-f dd.tl [data-tool]:focus-visible{text-decoration-color:currentColor}
+.pop-f dd.tl .ti{transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.pop-f dd.tl [data-tool]:hover .ti{transform:scale(1.2) rotate(-6deg)}
