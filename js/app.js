@@ -4,51 +4,27 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=window.gsap, ST=window.ScrollTrigger;
 if(G&&ST)G.registerPlugin(ST);
 
-/* ---------- data: real projects first, then samples (sm:1) ---------- */
+/* ---------- data: add new projects to the end of a list. the "More coming" panel always follows the last one ---------- */
 const VIDEO=[
  {t:'Neon Stage',d:'Anime music edit · Edit, effects',len:'0:15',k:2,c:['#ff2bd6','#1a0a3a','#2f5bff'],src:'media/neon-stage.mp4',tt:'https://www.tiktok.com/@l99l_killua_l99l/video/7521517859420376376',at:5,ar:720/900,x:"A short, high-energy edit: a neon concert stage, light flares, and a zoom-blur drop that hits on the beat.",tools:"Blurrr"},
- {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"Blurrr"},
- {t:'Night Shift',sm:1,d:'Short documentary · Edit, colour grade',len:'12:04',k:0,c:['#1b2a6b','#ef1d36','#0a0a0a'],x:"A night with the people who keep a city running. I cut 40 hours of footage into 12 quiet, tense minutes, then graded it cold and blue.",tools:"CapCut, Blurrr"},
- {t:'Northbound',sm:1,d:'Travel film · Edit, sound design',len:'2:40',k:1,c:['#9fd3e8','#2f5d3a','#f2f1ec'],x:"A road trip north, told in 160 seconds. A music-led edit with layered field sound and slow, wide shots.",tools:"CapCut"},
- {t:'Pulse',sm:1,d:'Music video · Edit, VFX cleanup',len:'3:58',k:2,c:['#ef1d36','#14142b','#2f5bff'],x:"Fast cuts locked to every beat, with light VFX cleanup on the performance shots and a punchy red look.",tools:"Blurrr, CapCut, Blender"},
- {t:'Made by Hand',sm:1,d:'Brand film for a ceramics studio · Edit, grade',len:'1:30',k:3,c:['#e9d8c4','#a8552b','#2a1d16'],x:"A slow, warm film about clay, hands and fire, made for a small ceramics studio to open their shop page.",tools:"CapCut, Photoshop"},
- {t:'Weekly Drop',sm:1,d:'Social series, 24 vertical episodes · Edit, captions',len:'0:45',k:4,c:['#c6ff3d','#0a0a0a','#f2f1ec'],x:"24 vertical episodes with one shared look, animated captions and a hook in the first second of each.",tools:"CapCut, Blurrr"},
- {t:'Open Studio',sm:1,d:'Event recap · Multicam edit',len:'2:10',k:5,c:['#2b2b2b','#f2f1ec','#2f5bff'],x:"Three cameras, one evening. A two-minute recap cut and delivered the same night.",tools:"CapCut"}
+ {t:'Tower Cranes',d:'YouTube explainer · Edit',len:'6:15',k:0,c:['#ffd23f','#2a2a2a','#0a0a0a'],yt:'1fGEgGhMdV4',x:"How Do Tower Cranes Appear Out of Nowhere?! A six-minute YouTube explainer for the SpotOn. channel about how tower cranes go up on a building site.",tools:"Blurrr"}
 ];
 const DESIGN=[
- {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',pdf:'media/luffy-figurine.pdf',ar:1632/1056,bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"},
- {t:'Forma',sm:1,d:'Brand identity · Packaging · Print',bg:'#d9d8d3',p:'#f6f5f1',ink:'#111',big:'forma',a:'Form & function',b:'Vol. 01',f:'A new perspective on everyday living.',r:'-3deg',low:1,x:"A calm identity for a homeware brand: a soft wordmark, an earthy palette and simple, honest packaging.",tools:"Illustrator, InDesign"},
- {t:'Still Studio',sm:1,d:'Typography · Poster series · Art direction',bg:'#1e1e1d',p:'#e4e3de',ink:'#111',big:'STILL<br>LOUD.',a:'Still Studio',b:'Poster no. 02',f:'Experiments in typography · 2026/001',r:'2deg',x:"A poster series that tests how loud type can get with only black, white and grey.",tools:"Illustrator, Photoshop"},
- {t:'Signal Festival',sm:1,d:'Event identity · Posters · Social',bg:'#2f5bff',p:'#0a0a0a',ink:'#2f5bff',big:'SIG<br>NAL',a:'Signal Fest',b:'08—10 Aug',f:'Three nights of sound and light.',r:'-2deg',x:"Identity for a three-night music festival, from street posters to animated social posts.",tools:"Illustrator, Photoshop, Blender"},
- {t:'Kiln & Co',sm:1,d:'Logo · Packaging · Signage',bg:'#cdb79e',p:'#2a1d16',ink:'#efe3d2',big:'kiln<br>&amp;co',a:'Ceramics',b:'Est. 2019',f:'Slow made, fired twice.',r:'3deg',low:1,x:"Logo, labels and shop signs for a ceramics studio, built around the round shape of a kiln.",tools:"Illustrator, Photoshop"},
- {t:'Fieldnotes',sm:1,d:'Editorial design · Magazine',bg:'#2f5d3a',p:'#f2f1ec',ink:'#2f5d3a',big:'Field<br>notes',a:'Issue 07',b:'Spring',f:'Walking, looking, writing it down.',r:'-1.5deg',x:"Layout and type system for a quarterly nature magazine, with room for big photos and long reads.",tools:"InDesign, Photoshop"},
- {t:'Halftone',sm:1,d:'Type specimen · Print',bg:'#ffd23f',p:'#111',ink:'#ffd23f',big:'Aa<br>Gg',a:'Halftone Sans',b:'Specimen',f:'Seven weights, one loud voice.',r:'2.5deg',x:"A specimen booklet for a display typeface in seven weights, printed in yellow and black.",tools:"InDesign, Illustrator"}
+ {t:'Luffy Figurine',d:'Digital illustration · Figurine concept',img:'media/luffy-figurine.jpg',pdf:'media/luffy-figurine.pdf',ar:1632/1056,bg:'#f4f4f1',p:'#fff',ink:'#111',x:"A Gear 5 Luffy figurine drawn in Illustrator: the pose from four angles, plus the stand and how the pieces fit together.",tools:"Illustrator"}
 ];
 
 /* ---------- artwork ---------- */
-let uid=0;
-function thumb(v){
- if(v.src)return `<video class="th" src="${v.src}#t=${v.at||0}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`;
- if(v.yt)return `<img class="th" src="https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg'" alt="" loading="lazy">`;
- const [a,b,c]=v.c,i=++uid;
- const g=`<defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
- const scenes=[
-  `<rect width="400" height="310" fill="url(#g${i})"/><circle cx="270" cy="175" r="60" fill="${b}"/>${[...Array(9)].map((_,k)=>`<rect x="${k*48-10}" y="${150-((k*37)%5)*22}" width="40" height="${200}" fill="${c}"/>`).join('')}${[...Array(20)].map((_,k)=>`<rect x="${(k*53)%390}" y="${160+((k*29)%7)*12}" width="5" height="7" fill="#ffd23f" opacity=".9"/>`).join('')}`,
-  `<rect width="400" height="310" fill="url(#g${i})"/><path d="M0 210 L90 120 L150 170 L230 80 L320 160 L400 110 V310 H0Z" fill="${b}"/><path d="M0 250 L120 190 L260 240 L400 200 V310 H0Z" fill="#1d3a25"/><path d="M190 310 L210 236 L222 236 L260 310Z" fill="${c}" opacity=".85"/>`,
-  `<rect width="400" height="310" fill="${b}"/>${[...Array(7)].map((_,k)=>`<circle cx="200" cy="160" r="${150-k*20}" fill="none" stroke="${k%2?c:a}" stroke-width="10"/>`).join('')}<path d="M170 310 C170 230 230 230 230 310Z M180 240 a20 24 0 1 0 40 0 a20 24 0 1 0 -40 0" fill="#0a0a0a"/>`,
-  `<rect width="400" height="310" fill="url(#g${i})"/><ellipse cx="200" cy="262" rx="120" ry="18" fill="${c}" opacity=".35"/><path d="M140 120 C130 200 150 250 200 258 C250 250 270 200 260 120 Z" fill="${b}"/><ellipse cx="200" cy="120" rx="60" ry="14" fill="${c}"/><path d="M140 150 C200 165 200 165 260 150" stroke="${a}" stroke-width="4" fill="none" opacity=".6"/>`,
-  `<rect width="400" height="310" fill="${b}"/>${[-110,0,110].map((x,k)=>`<rect x="${158+x}" y="${40+k*8}" width="94" height="${220-k*8}" rx="12" fill="${k==1?a:'#222'}"/><rect x="${168+x}" y="${190}" width="${60-k*10}" height="8" rx="4" fill="${k==1?'#0a0a0a':c}"/>`).join('')}<text x="205" y="150" text-anchor="middle" font-family="Inter Tight" font-weight="900" font-size="30" fill="#0a0a0a">EP.07</text>`,
-  `<rect width="400" height="310" fill="${a}"/>${[...Array(6)].map((_,k)=>`<rect x="${12+(k%3)*128}" y="${12+Math.floor(k/3)*146}" width="120" height="138" rx="6" fill="${k==4?c:'#3a3a3a'}"/><circle cx="${72+(k%3)*128}" cy="${70+Math.floor(k/3)*146}" r="22" fill="${b}" opacity="${k==4?1:.5}"/>`).join('')}`
- ];
- return `<svg class="th" viewBox="0 0 400 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}${scenes[v.k]}<rect width="400" height="22" fill="#0a0a0a"/><rect y="288" width="400" height="22" fill="#0a0a0a"/></svg>`;
-}
-function poster(p){
- return `<div class="pst" style="background:${p.p};color:${p.ink};--r:${p.r}"><div class="sm"><span>${p.a}</span><span>${p.b}</span></div><div class="big"${p.low?' style="text-transform:none"':''}>${p.big}</div><div><hr><div class="ft">${p.f}</div></div></div>`;
-}
-/* each card's shape follows its picture: wide thumbnails make wide cards, tall videos make narrow ones (used in Selected work) */
-const arOf=x=>x.ar||(x.yt?16/9:x.src||x.img?1.5:x.c?400/310:4/3.1);
+const thumb=v=>v.src
+ ?`<video class="th" src="${v.src}#t=${v.at||0}" muted loop playsinline preload="metadata" aria-hidden="true"></video>`
+ :`<img class="th" src="https://i.ytimg.com/vi/${v.yt}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg'" alt="" loading="lazy">`;
+/* each card's shape follows its picture: wide thumbnails make wide cards, tall videos make narrow ones */
+const arOf=x=>x.ar||(x.yt?16/9:1.5);
 const vCard=v=>`<a class="pc" href="#video" data-c="Play" data-pop="v${VIDEO.indexOf(v)}" style="--ar:${arOf(v).toFixed(4)}"><div class="frame"><div class="in" data-par>${thumb(v)}</div><span class="play"></span><span class="dur">${v.len}</span></div><div class="pmeta"><div><h3>${v.t}</h3><p>${v.d}</p></div><span class="tag vid">Video</span></div></a>`;
-const dCard=p=>`<a class="pc" href="#design" data-c="View" data-pop="d${DESIGN.indexOf(p)}" style="--ar:${arOf(p).toFixed(4)}"><div class="frame" style="background:${p.bg}"><div class="in" data-par>${p.img?`<img class="dimg" src="${p.img}" alt="${p.t}" loading="lazy">`:poster(p)}</div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
+const dCard=p=>`<a class="pc" href="#design" data-c="View" data-pop="d${DESIGN.indexOf(p)}" style="--ar:${arOf(p).toFixed(4)}"><div class="frame" style="background:${p.bg}"><div class="in" data-par><img class="dimg" src="${p.img}" alt="${p.t}" loading="lazy"></div></div><div class="pmeta"><div><h3>${p.t}</h3><p>${p.d}</p></div><span class="tag">Design</span></div></a>`;
+/* always the last panel in a strip */
+const moreCard=()=>`<div class="pc more"><div class="frame"><svg data-star="10" data-ink="var(--acc)" viewBox="-110 -110 220 220" aria-hidden="true"></svg><h3 class="d">More<br>coming</h3></div><div class="pmeta"><div><h3>Next up</h3><p>New work is on the way.</p></div><span class="tag">Soon</span></div></div>`;
+const strip=(cards,full)=>`<div class="hz${full?' full':''}"><div class="hz-t">${cards.join('')}${moreCard()}</div></div>`;
+const count=n=>`${n} project${n===1?'':'s'}`;
 const STAR='<svg viewBox="-100 -100 200 200"><polygon points="0,-100 18,-34 71,-71 34,-18 100,0 34,18 71,71 18,34 0,100 -18,34 -71,71 -34,18 -100,0 -34,-18 -71,-71 -18,-34"/></svg>';
 const mq=w=>`<div class="mq" aria-hidden="true"><div class="mq-t" data-mq>${[0,1].map(()=>w.map((x,k)=>`<span class="${k%2?'o':''}">${x}</span>${STAR}`).join('')).join('')}</div></div>`;
 
@@ -66,13 +42,13 @@ ${mq(['Video editing','Brand identity','Motion graphics','Posters','Colour gradi
 <section class="band wrap">
  <div class="sh"><h2 class="d" data-split>Pick a<br>side.</h2><p class="mute">Two crafts, one eye. Step into the edit suite or the print studio.</p></div>
  <div class="doors">
-  <a class="door v" href="#video" data-c="Watch"><div class="dtop"><span>${VIDEO.length} projects</span><span class="arrow">↗</span></div><svg class="shape" data-star="9" data-ink="#8a0a1d" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Video<br>editing</h3><p>Docs, brand films, music videos and social series.</p></div></a>
-  <a class="door g" href="#design" data-c="Look"><div class="dtop"><span>${DESIGN.length} projects</span><span class="arrow">↗</span></div><svg class="shape" data-blob data-ink="#1c35c9" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Graphic<br>design</h3><p>Identities, posters, packaging and editorial.</p></div></a>
+  <a class="door v" href="#video" data-c="Watch"><div class="dtop"><span>${count(VIDEO.length)}</span><span class="arrow">↗</span></div><svg class="shape" data-star="9" data-ink="#8a0a1d" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Video<br>editing</h3><p>Docs, brand films, music videos and social series.</p></div></a>
+  <a class="door g" href="#design" data-c="Look"><div class="dtop"><span>${count(DESIGN.length)}</span><span class="arrow">↗</span></div><svg class="shape" data-blob data-ink="#1c35c9" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><h3 class="d">Graphic<br>design</h3><p>Identities, posters, packaging and editorial.</p></div></a>
  </div>
 </section>
 <section class="band" style="padding-top:0">
  <div class="wrap sh"><h2 class="d" data-split>Selected<br>work</h2><p class="mute">Keep scrolling, the reel slides sideways.</p></div>
- <div class="hz" id="hz"><div class="hz-t">${[vCard(VIDEO[0]),dCard(DESIGN[0]),vCard(VIDEO[1]),dCard(DESIGN[1]),vCard(VIDEO[2]),dCard(DESIGN[2])].join('')}</div></div>
+ ${strip([vCard(VIDEO[0]),dCard(DESIGN[0]),vCard(VIDEO[1])])}
 </section>
 <section class="band wrap" style="padding-top:0">
  <div class="obox"><div class="sh"><h2 class="d" data-split>What I<br>can offer</h2><p class="mute">Hire me for one piece, or for the whole launch: the film, the look and everything in between.</p></div>
@@ -95,25 +71,24 @@ video:()=>`
  <svg class="blob" data-star="7" data-ink="#ef1d36" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Video editing</p>
  <h1 class="d" data-split>Cut to<br>the feel<b>.</b></h1>
- <div class="sub"><span class="cue"><i></i>Scroll the reel</span><p>Pacing, rhythm and the right frame at the right moment. I edit, grade and finish films from 15 seconds to 15 minutes.</p></div>
+ <div class="sub"><span class="cue"><i></i>Scroll to the films</span><p>Pacing, rhythm and the right frame at the right moment. I edit, grade and finish films from 15 seconds to 15 minutes.</p></div>
 </section>
-<section class="wrap" style="padding-bottom:clamp(56px,8vw,120px)">
- <div class="reel" id="reel"><div class="scr" id="scr">${thumb(VIDEO[0])}</div>
- <div class="ctrl"><span class="rec"></span><span id="tc">00:00:00</span><div class="track" id="trk">${VIDEO.map((v,i)=>`<b style="flex:${[1,3,3,2,4,2,1.5,2.5][i]||2};background:${v.c[v.t==='Weekly Drop'?0:1]}"></b>`).join('')}<span class="head" id="hd"></span></div><span>02:00:00</span></div></div>
- <p class="lab" style="margin-top:12px">Showreel 2026 · scroll moves the playhead through the clips</p>
+<section class="beat">
+ <div class="wrap sh"><h2 class="d" data-split>Every cut<br>lands on<br>the beat</h2><p class="mute">Run your cursor along the sound. Click or tap to drop the beat.</p></div>
+ <canvas data-beat data-c="Drop" aria-hidden="true"></canvas>
 </section>
 ${mq(['Edit','Grade','Sound','Motion','Deliver'])}
-<section class="band wrap"><div class="sh"><h2 class="d" data-split>Projects</h2><p class="mute">${VIDEO.length} films, edits and series.</p></div><div class="grid2">${VIDEO.map(vCard).join('')}</div></section>`,
+<section class="work"><div class="wrap sh"><h2 class="d" data-split>Projects</h2><p class="mute">They slide sideways. Click one to watch it.</p></div>${strip(VIDEO.map(vCard),1)}</section>`,
 
 design:()=>`
 <section class="ph wrap">
  <svg class="blob" data-blob data-ink="#2f5bff" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
  <p class="lab">Work / Graphic design</p>
  <h1 class="d" data-split>Graphic<br>by design<b>.</b></h1>
- <div class="sub"><span class="cue"><i></i>Scroll the wall</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
+ <div class="sub"><span class="cue"><i></i>Scroll to the work</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
 </section>
 ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
-<section class="band wrap"><div class="sh"><h2 class="d" data-split>Projects</h2><p class="mute">${DESIGN.length} illustrations, identities and print pieces.</p></div><div class="grid2">${DESIGN.map(dCard).join('')}</div></section>`,
+<section class="work"><div class="wrap sh"><h2 class="d" data-split>Projects</h2><p class="mute">They slide sideways. Click one to see it up close.</p></div>${strip(DESIGN.map(dCard),1)}</section>`,
 
 about:()=>`
 <section class="ph wrap">
@@ -309,11 +284,41 @@ function mkBlob(svg){
   dot.setAttribute('cx',(Math.sin(t*.9)*22).toFixed(1));dot.setAttribute('cy',(Math.cos(t*1.1)*16).toFixed(1));
  };
 }
+/* a sound wave that keeps a beat. bars rise around the cursor, scrolling makes it louder, and a click sends a hit out both ways */
+function mkBeat(cv){
+ const x=cv.getContext('2d'), hits=[];
+ const red=getComputedStyle(cv).getPropertyValue('--red').trim()||'#ef1d36';
+ let W=0,H=0,D=1,now=1,loud=0;
+ cv.addEventListener('pointerdown',e=>{hits.push({x:e.clientX-cv.getBoundingClientRect().left,t:now});if(hits.length>6)hits.shift()});
+ return t=>{
+  now=t;
+  const r=cv._r||cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  if(r.width!==W||r.height!==H||d!==D){W=r.width;H=r.height;D=d;cv.width=W*d;cv.height=H*d}
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  const step=W<700?11:16, bw=step*.56, n=Math.ceil(W/step), mx=mouse.x-r.left;
+  const over=mouse.y>r.top-40&&mouse.y<r.top+r.height+40;
+  const kick=Math.exp(-(t*2%1)*5); /* 120 beats a minute */
+  loud+=(Math.min(Math.abs(vel)*.012,.35)-loud)*.12;
+  while(hits.length&&t-hits[0].t>1.8)hits.shift();
+  for(let i=0;i<n;i++){
+   const bx=(i+.5)*step, shape=Math.abs(Math.sin(i*.37)*Math.sin(i*.113+1.2)*.7+Math.sin(i*1.9)*.3);
+   let h=.05+shape*(.26+.2*kick+loud)+.02*Math.sin(t*3+i*.6), hot=0;
+   if(over)hot=Math.exp(-Math.pow((bx-mx)/(W*.05+30),2));
+   for(const q of hits){const a=t-q.t, f=a*W*.75;hot=Math.max(hot,Math.exp(-Math.pow((Math.abs(bx-q.x)-f)/55,2))*(1-a/1.8))}
+   h=Math.min(.98,h+hot*(.34+shape*.3+.12*kick));
+   const ph=Math.max(bw,h*H);
+   const bar=c=>{x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(bx-bw/2,(H-ph)/2,bw,ph,bw/2);else x.rect(bx-bw/2,(H-ph)/2,bw,ph);x.fill()};
+   x.globalAlpha=1;bar(red);
+   if(hot>.02){x.globalAlpha=Math.min(1,hot*1.2);bar('#f2f1ec')}
+  }
+  x.globalAlpha=1;
+ };
+}
 const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 function buildShapes(){
  io.disconnect();
- shapes=$$('[data-star],[data-bolt],[data-blob]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-bolt')?mkBolt(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
+ shapes=$$('[data-star],[data-bolt],[data-blob],[data-beat]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-beat')?mkBeat(s):s.hasAttribute('data-bolt')?mkBolt(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
  mqs=$$('[data-mq]').map(el=>({el,w:1}));
  measure();
  shapes.forEach(o=>o.f(1));
@@ -349,7 +354,7 @@ const drops=[];
 function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
 /* anything that is text, a panel, a card or a button stops the pen */
-const NOPAINT='.tp .pop-card,.pc,.door,.obox,.ofc,.step,.glass,.mq,.reel,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
+const NOPAINT='.tp .pop-card,.pc,.door,.obox,.ofc,.step,.glass,.mq,.beat canvas,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
 /* shapes: simple cyberpunk HUD marks, as brush strokes around 0,0. each stroke is {p:points, w:brush weight} */
 const ring=(n,r=1,cx=0,cy=0)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
 const S=(p,w=1)=>({p,w});
@@ -392,14 +397,15 @@ function spawnDrop(x,y){
 }
 /* brush weight along a stroke: thin where the brush lands and lifts, full in the middle */
 const brushW=(u,w)=>w*1.9*(.3+.7*Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.5));
-/* a soft copy of a finished shape, made once. the shadow of a white shape is a blurred white shape, and it works in every browser */
+/* shapes are only ever shown through this soft copy, refreshed while the shape is being brushed on. the shadow of a white shape is a blurred white shape, and it works in every browser */
 const BLUR=4, BP=14;
 function blurDrop(o){
- const b=document.createElement('canvas'), W=o.cv.width+BP*2*dpr, H=o.cv.height+BP*2*dpr, far=W+50;
- b.width=W;b.height=H;
+ const W=Math.ceil(o.cv.width+BP*2*dpr), H=Math.ceil(o.cv.height+BP*2*dpr), far=W+50;
+ const b=o.bl||(o.bl=document.createElement('canvas'));
+ b.width=W;b.height=H; /* also clears it */
  const x=b.getContext('2d');x.shadowColor='#fff';x.shadowBlur=BLUR*2*dpr;x.shadowOffsetX=far;
  for(let i=0;i<2;i++)x.drawImage(o.cv,BP*dpr-far,BP*dpr); /* twice, so thin strokes stay bright enough */
- o.bl=b;o.bw=W/dpr;o.bh=H/dpr;
+ o.bw=W/dpr;o.bh=H/dpr;
 }
 function stepPaint(now){
  const dt=Math.min(3,(now-(lastPT||now))/16.7);lastPT=now;
@@ -446,14 +452,11 @@ function stepPaint(now){
     }
    }
    o.dl=draw<1?lim:Infinity;
+   blurDrop(o);
   }
   const c=Math.cos(o.rot), sn=Math.sin(o.rot);
   pc.setTransform(dpr*c,dpr*sn,-dpr*sn,dpr*c,dpr*o.x,dpr*o.y);
-  /* sharp while it is being drawn, then it melts into its blurred copy, so the trail behind the cursor goes soft */
-  if(draw>=1&&!o.bl)blurDrop(o);
-  const k=Math.min(1,Math.max(0,(o.age-350)/450));
-  if(k<1){pc.globalAlpha=fade*(1-k);pc.drawImage(o.cv,-o.ox,-o.oy,o.w,o.h)}
-  if(k>0){pc.globalAlpha=fade*k;pc.drawImage(o.bl,-o.ox-BP,-o.oy-BP,o.bw,o.bh)}
+  if(o.bl){pc.globalAlpha=fade;pc.drawImage(o.bl,-o.ox-BP,-o.oy-BP,o.bw,o.bh)}
  }
  pc.setTransform(dpr,0,0,dpr,0,0);
  pc.globalAlpha=1;
@@ -509,7 +512,6 @@ function animate(){
  ctx=G.context(()=>{
   $$('#app [data-split]').forEach(h=>{splitWords(h);G.from($$('.w',h),{yPercent:110,rotate:6,duration:1.1,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:h,start:'top 88%'}})});
   $$('[data-rv]').forEach(el=>G.from(el,{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
-  $$('.pc').forEach(el=>{if(!el.closest('#hz'))G.from(el,{y:90,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 94%'}})});
   $$('[data-par]').forEach(el=>G.fromTo(el,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:el.parentNode,scrub:true}}));
   $$('.mq').forEach(m=>G.from(m,{scaleY:.4,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 95%'}}));
   const ht=$('#ht');
@@ -525,11 +527,10 @@ function animate(){
   $$('.ph h1').forEach(h=>G.to(h,{yPercent:30,opacity:.2,ease:'none',scrollTrigger:{trigger:h.parentNode,start:'top top',end:'bottom top',scrub:true}}));
   $$('.ph .blob').forEach(b=>G.to(b,{scale:1.8,yPercent:60,ease:'none',scrollTrigger:{trigger:b.parentNode,start:'top top',end:'bottom top',scrub:true}}));
   $$('.door').forEach((d,i)=>G.from(d,{y:120,rotate:i?4:-4,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:d,start:'top 92%'}}));
-  const hz=$('#hz');
-  if(hz){
+  $$('.hz').forEach(hz=>{
    const mm=G.matchMedia();
    mm.add('(min-width:761px)',()=>{
-    const tr=$('.hz-t',hz), dist=()=>tr.scrollWidth-innerWidth;
+    const tr=$('.hz-t',hz), dist=()=>Math.max(1,tr.scrollWidth-hz.clientWidth);
     /* measure the real media once it loads, in case a file's shape differs from the data */
     const fit=(el,w,h)=>{if(w&&h){el.closest('.pc').style.setProperty('--ar',(w/h).toFixed(4));ST.refresh()}};
     $$('video.th',tr).forEach(v=>v.readyState>=1?fit(v,v.videoWidth,v.videoHeight):v.addEventListener('loadedmetadata',()=>fit(v,v.videoWidth,v.videoHeight),{once:true}));
@@ -537,23 +538,7 @@ function animate(){
     G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hz,start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}});
     $$('.pc',tr).forEach((c,i)=>G.from(c,{rotate:i%2?5:-5,y:i%2?40:-40,ease:'none',scrollTrigger:{trigger:hz,start:'top bottom',end:'center center',scrub:true}}));
    });
-  }
-  const reel=$('#reel');
-  if(reel){
-   const hd=$('#hd'), tc=$('#tc'), scr=$('#scr'), mm=G.matchMedia();
-   let last=-1;
-   const upd=p=>{
-    hd.style.left=(p*100).toFixed(2)+'%';
-    const s=Math.floor(p*120), f=Math.floor(p*120*24)%24;
-    tc.textContent=`00:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}:${String(f).padStart(2,'0')}`;
-    const w=[3,2,4,2,1.5,2.5], tot=w.reduce((a,b)=>a+b);let acc=0,ix=0;
-    for(let i=0;i<w.length;i++){acc+=w[i]/tot;if(p<=acc){ix=i;break}ix=i}
-    if(ix!==last){last=ix;scr.innerHTML=thumb(VIDEO[ix]);const rv=scr.querySelector('video');if(rv)rv.play().catch(()=>{});G.fromTo(scr.firstChild,{scale:1.12,opacity:.3},{scale:1,opacity:1,duration:.6,ease:'expo.out'})}
-   };
-   mm.add('(min-width:761px)',()=>{ST.create({trigger:reel,start:'center center',end:'+=1600',pin:true,scrub:true,onUpdate:s=>upd(s.progress)})});
-   mm.add('(max-width:760px)',()=>{ST.create({trigger:reel,start:'top 80%',end:'bottom 20%',scrub:true,onUpdate:s=>upd(s.progress)})});
-   G.from(reel,{clipPath:'inset(12% 18% 12% 18% round 40px)',duration:1.4,ease:'expo.out',scrollTrigger:{trigger:reel,start:'top 85%'}});
-  }
+  });
   const say=$('#say');
   if(say){
    say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
@@ -634,30 +619,19 @@ const bgOut=(el,d,v)=>{const o={k:1};G.to(o,{k:0,duration:d,ease:'power2.in',onU
 /* text rising into a pop-up: always ends fully visible, even when it restarts halfway through (quick Next clicks) */
 const riseIn=(els,o)=>{G.killTweensOf(els);G.fromTo(els,{y:30,opacity:0},{y:0,opacity:1,duration:.7,ease:'expo.out',stagger:.05,clearProps:'transform,opacity',...o})};
 const pop=$('#pop'), popCard=$('.pop-card',pop), popM=$('#popM'), popK=$('#popK'), popT=$('#popT'), popD=$('#popD'), popB=$('#popB'), popF=$('#popF');
-let popKey=null, popBack=null, pvRaf=0;
+let popKey=null, popBack=null;
 function fillPop(key){
- popKey=key;cancelAnimationFrame(pvRaf);
+ popKey=key;
  const vid=key[0]==='v', list=vid?VIDEO:DESIGN, i=+key.slice(1), p=list[i];
  popK.textContent=`${vid?'Video':'Design'} · ${i+1} / ${list.length}`;
- popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-note',pop).hidden=!p.sm;
+ popT.textContent=p.t;popD.textContent=p.d;popB.textContent=p.x;$('.pop-nav',pop).hidden=list.length<2;
  popF.innerHTML=`<dt>Role</dt><dd>${vid?'Edit, colour and sound':'Design and art direction'}</dd><dt>Tools</dt><dd class="tl">${p.tools.split(', ').map(t=>TOOL[t]?`<span role="button" tabindex="0" data-tool="${t}" aria-haspopup="dialog">${ico(t)}${t}</span>`:`<span>${t}</span>`).join('')}</dd><dt>${vid?'Length':'Year'}</dt><dd>${vid?p.len:'2026'}</dd>`+(p.tt?`<dt>Watch</dt><dd><a href="${p.tt}" target="_blank" rel="noopener">On TikTok ↗</a></dd>`:'')+(p.yt?`<dt>Watch</dt><dd><a href="https://youtu.be/${p.yt}" target="_blank" rel="noopener">On YouTube ↗</a></dd>`:'')+(p.img?`<dt>View</dt><dd><a href="${p.pdf||p.img}" target="_blank" rel="noopener">${p.pdf?'Full PDF':'Full size'} ↗</a></dd>`:'');
  if(vid&&p.src){
   popM.innerHTML=`<div class="pv"><video class="pv-v" src="${p.src}" controls autoplay playsinline></video></div>`;
- }else if(vid&&p.yt){
-  popM.innerHTML=`<div class="pv"><iframe class="pv-v" src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0" title="${p.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
  }else if(vid){
-  popM.innerHTML=`<div class="pv"><div class="pv-scr">${thumb(p)}</div><span class="pv-tag">Sample preview</span><div class="pv-bar glass"><button type="button" class="pv-pp" aria-label="Play"></button><div class="pv-tr"><i></i></div><span class="pv-tc">0:00 / ${p.len}</span></div></div>`;
-  const pp=$('.pv-pp',popM), bar=$('.pv-tr i',popM), tc=$('.pv-tc',popM), sv=$('.pv-scr svg',popM);
-  const [m,s]=p.len.split(':').map(Number), total=m*60+s;
-  let prog=0, playing=false, last=0;
-  const paintBar=()=>{const sec=Math.floor(prog*total);bar.style.transform=`scaleX(${prog})`;tc.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / ${p.len}`;sv.style.transform=`scale(${1+prog*.12})`};
-  const tick=now=>{if(!playing)return;prog=Math.min(1,prog+(now-last)/9000);last=now;paintBar();if(prog>=1){playing=false;pp.classList.remove('on');pp.setAttribute('aria-label','Play');return}pvRaf=requestAnimationFrame(tick)};
-  pp.addEventListener('click',()=>{playing=!playing;pp.classList.toggle('on',playing);pp.setAttribute('aria-label',playing?'Pause':'Play');if(playing){if(prog>=1)prog=0;last=performance.now();pvRaf=requestAnimationFrame(tick)}});
-  $('.pv-tr',popM).addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();prog=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));paintBar()});
- }else if(p.img){
-  popM.innerHTML=`<div class="pd" style="background:${p.bg}"><img class="pd-img" src="${p.img}" alt="${p.t}"></div>`;
+  popM.innerHTML=`<div class="pv"><iframe class="pv-v" src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0" title="${p.t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
  }else{
-  popM.innerHTML=`<div class="pd" style="background:${p.bg}"><div class="pd-in">${poster(p)}</div><div class="pd-sw">${[p.bg,p.p,p.ink].map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>`;
+  popM.innerHTML=`<div class="pd" style="background:${p.bg}"><img class="pd-img" src="${p.img}" alt="${p.t}"></div>`;
  }
  if(G&&!RM){G.from(popM.firstChild,{scale:1.08,opacity:0,duration:.8,ease:'expo.out'});riseIn($$('.pop-info>*',pop))}
 }
@@ -676,7 +650,6 @@ function openPop(key,from){
 }
 function closePop(){
  if(pop.hidden)return;
- cancelAnimationFrame(pvRaf);
  const end=()=>{pop.hidden=true;popOpen=false;popM.innerHTML='';document.documentElement.classList.remove('popped');if(lenis)lenis.start();if(popBack)popBack.focus({preventScroll:true})};
  if(G&&!RM){G.to(popCard,{scale:.85,opacity:0,duration:.35,ease:'power3.in'});bgOut(pop.querySelector(".pop-bg"),.4,{onComplete:()=>{G.set(popCard,{clearProps:'opacity,transform'});end()}})}else end();
 }
