@@ -87,12 +87,16 @@ design:()=>`
  <h1 class="d" data-split>Graphic<br>by design<b>.</b></h1>
  <div class="sub"><span class="cue"><i></i>Scroll to the work</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
 </section>
+<section class="beat">
+ <div class="wrap sh"><h2 class="d" data-split>Every dot<br>has its<br>place</h2><p class="mute">Move across the print to push the ink. Click or tap for the next word.</p></div>
+ <canvas data-dots data-c="Print" aria-hidden="true"></canvas>
+</section>
 ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
 <section class="work"><div class="wrap sh"><h2 class="d" data-split>Projects</h2><p class="mute">They slide sideways. Click one to see it up close.</p></div>${strip(DESIGN.map(dCard),1)}</section>`,
 
 about:()=>`
 <section class="ph wrap">
- <svg class="blob" data-bolt data-c="Zap" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+ <svg class="blob" data-bolt data-c="Zap" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div class="blob hit" data-c="Zap" aria-hidden="true"></div>
  <p class="lab">About</p>
  <h1 class="d" data-split>Hi, I’m<br>Vlad<b>.</b></h1>
 </section>
@@ -105,13 +109,14 @@ about:()=>`
  </div>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
- <div class="sh"><h2 class="d" data-split>How it<br>goes</h2></div>
- <div class="steps">${[
-  ['Listen','We talk goals, audience and deadline. I send a short plan.','<circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="28" r="8" fill="#ef1d36"/>'],
-  ['Shape','Moodboards, rough cuts and first sketches to pick a direction.','<path d="M6 46 L28 8 L50 46Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="#2f5bff"/>'],
-  ['Make','The full edit and design system, with two rounds of changes.','<rect x="6" y="6" width="44" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="16" height="16" fill="#ef1d36"/>'],
-  ['Deliver','Final files in every size you need, plus the source files.','<path d="M28 4 L33 22 L52 28 L33 34 L28 52 L23 34 L4 28 L23 22Z" fill="#2f5bff"/>']
- ].map(s=>`<div class="step glass"><svg viewBox="0 0 56 56" aria-hidden="true">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}</div>
+ <div class="sh"><h2 class="d" data-split>How we’ll<br>work together</h2><p class="mute">Four steps, from your first message to the finished files. Each one shows what you do and what you get.</p></div>
+ <ol class="steps"><span class="rail" aria-hidden="true"><i></i></span>${[
+  ['Tell me your idea','You write to me about your project. I read it, ask questions, and turn it into a short plan.','Share your goal, your audience and your deadline.','A short, clear plan.','<circle cx="28" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="28" r="8" fill="#ef1d36"/>'],
+  ['Pick a direction','Before the real work starts, I show you moodboards, first sketches or a rough cut, so there are no surprises later.','Choose the one that feels right.','A look we both agree on.','<path d="M6 46 L28 8 L50 46Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="28" cy="34" r="6" fill="#2f5bff"/>'],
+  ['I make it, you review it','I build the full edit or design and send it to you. Then I change what you want changed.','Tell me what to fix. Two rounds of changes are included.','The finished piece, approved by you.','<rect x="6" y="6" width="44" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="20" y="20" width="16" height="16" fill="#ef1d36"/>'],
+  ['Get your files','I export everything and send it over, ready to post or print.','Download and share it.','Final files in every size you need, plus the source files.','<path d="M28 4 L33 22 L52 28 L33 34 L28 52 L23 34 L4 28 L23 22Z" fill="#2f5bff"/>']
+ ].map((s,i)=>`<li class="stp"><span class="num">${i+1}</span><div class="step glass"><div class="st-h"><svg viewBox="0 0 56 56" aria-hidden="true">${s[4]}</svg><div><p class="lab">Step ${i+1} of 4</p><h3>${s[0]}</h3></div></div><p class="st-d">${s[1]}</p><dl><div><dt>You do</dt><dd>${s[2]}</dd></div><div><dt>You get</dt><dd>${s[3]}</dd></div></dl></div></li>`).join('')}</ol>
+ <p class="st-go"><a class="btn o" href="#talk" data-ask>Start with step 1 ↗</a></p>
 </section>
 <section class="wrap" style="padding-bottom:clamp(56px,9vw,140px)">
  <div class="sh"><h2 class="d" data-split>Tools</h2></div>
@@ -171,28 +176,35 @@ const TOOL={
 };
 const ico=t=>LOGO[t]?`<img class="ti${t==='Blurrr'?' sq':''}" src="media/logos/${LOGO[t]}" alt="" width="24" height="24" loading="lazy">`:'';
 function mkBolt(svg){
- const home=svg.classList.contains('atom'), id='blt'+(++boltId), D=home?10:16, HD=15;
+ const home=svg.classList.contains('atom'), id='blt'+(++boltId), HD=15, K=home?.6:1; /* K keeps the big home bolt's sparks as small as the ones on About */
  svg._gb=1;
  svg.innerHTML=`<defs><path id="${id}p" d="${BOLT}"/><filter id="${id}" filterUnits="userSpaceOnUse" x="-220" y="-220" width="440" height="440"><feGaussianBlur stdDeviation="16"/></filter><radialGradient id="${id}g"><stop offset="0" style="stop-color:var(--boltc,var(--acc));stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--boltc,var(--acc));stop-opacity:.3"/><stop offset=".65" style="stop-color:var(--boltc,var(--acc));stop-opacity:.1"/><stop offset="1" style="stop-color:var(--boltc,var(--acc));stop-opacity:0"/></radialGradient></defs>
 <circle class="halo" r="170" fill="url(#${id}g)" opacity=".55"/>
 <g class="arcs" fill="none" style="stroke:var(--arcc,#fff)" stroke-linecap="round" stroke-linejoin="round"></g>
-<g class="bz"><use class="bglow" href="#${id}p" fill="var(--boltc,var(--acc))" filter="url(#${id})" opacity=".45"/><g class="ol">${[...Array(D)].map(()=>`<use href="#${id}p" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>`).join('')}</g>${[...Array(D)].map(()=>`<use href="#${id}p" stroke-linejoin="round"/>`).join('')}</g>`;
+<g class="bz"><use class="bglow" href="#${id}p" fill="var(--boltc,var(--acc))" filter="url(#${id})" opacity=".45"/><path class="ol" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>${BOLT_PTS.map(()=>'<path class="wall" stroke-width="1" stroke-linejoin="round"/>').join('')}<path class="face" fill="var(--ink)" stroke="#000" stroke-width="3" stroke-linejoin="round"/></g>`;
  const bz=svg.querySelector('.bz'), glow=svg.querySelector('.bglow'), halo=svg.querySelector('.halo'), arcs=svg.querySelector('.arcs');
  if(home)glow.remove();
- const layers=[...svg.querySelectorAll('.bz>use:not(.bglow)')], outl=[...svg.querySelectorAll('.ol>use')];
+ const walls=$$('.wall',svg), face=svg.querySelector('.face'), outl=svg.querySelector('.ol');
+ /* side walls, one per edge: q = which way it faces, sh = how light it is (edges facing up are lighter) */
+ const EDGE=BOLT_PTS.map((a,i)=>{const b=BOLT_PTS[(i+1)%BOLT_PTS.length], dx=b[0]-a[0], dy=b[1]-a[1];return{a,b,q:dy,sh:dx/Math.hypot(dx,dy)*26}});
+ const poly=p=>'M'+p.map(v=>v[0].toFixed(2)+','+v[1].toFixed(2)).join('L')+'Z';
  let hov=0, e=0, hit=0, n=0, lastT=0, gl=.3, spin0=-9, yaw=0;
  const p0=()=>Math.max(e,hit);
- svg.addEventListener('pointerenter',()=>hov=1);
- svg.addEventListener('pointerleave',()=>hov=0);
- svg.addEventListener('click',()=>{hit=1;spin0=performance.now()/1000;strike(svg)});
+ /* on About a clear layer lies over the bolt, so the page text never blocks a click */
+ const cover=svg.parentNode.querySelector('.hit');
+ for(const el of cover?[svg,cover]:[svg]){
+  el.addEventListener('pointerenter',()=>hov=1);
+  el.addEventListener('pointerleave',()=>hov=0);
+  el.addEventListener('click',()=>{hit=1;spin0=performance.now()/1000;strike(svg)});
+ }
  /* a few sparks jumping off the edges of the bolt */
  const spark=(count,len)=>{
   let h='';
   for(let i=0;i<count;i++){
    const k=Math.floor(Math.random()*BOLT_PTS.length), a=BOLT_PTS[k], b=BOLT_PTS[(k+1)%BOLT_PTS.length], u=Math.random();
-   const x=a[0]+(b[0]-a[0])*u, y=a[1]+(b[1]-a[1])*u, ang=Math.atan2(y,x)+(Math.random()-.5)*1.4, L=len*(.6+Math.random()*.7);
+   const x=a[0]+(b[0]-a[0])*u, y=a[1]+(b[1]-a[1])*u, ang=Math.atan2(y,x)+(Math.random()-.5)*1.4, L=len*K*(.6+Math.random()*.7);
    const pts=jag(x,y,x+Math.cos(ang)*L,y+Math.sin(ang)*L,L*.5,4);
-   h+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" stroke-width="${(1+Math.random()*1.4).toFixed(1)}"/>`;
+   h+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" stroke-width="${((1+Math.random()*1.4)*K).toFixed(1)}"/>`;
   }
   arcs.innerHTML=h;
  };
@@ -205,17 +217,18 @@ function mkBolt(svg){
   const s=Math.min(1,(t-spin0)/.32), spin=s<1?Math.PI*2*(1-(1-s)*(1-s)):0;
   yaw+=((mx*.55+Math.sin(t*.8)*.3)-yaw)*Math.min(1,dt*3);
   const th=yaw+spin, c=Math.cos(th), sn=Math.sin(th), dir=c>=0?1:-1;
-  /* the extruded layers: later in the list is always nearer, so the front face is drawn last */
-  const lit=Math.round(120+90*Math.abs(sn));
-  layers.forEach((u,i)=>{
-   const z=(i/(D-1)*2-1)*HD*dir, face=i===D-1, back=i===0;
-   u.setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
-   const side=`rgb(${lit},${lit},${lit-4})`;
-   u.setAttribute('fill',face?'var(--ink)':back?'#cfcec9':side);
-   u.setAttribute('stroke',face?'#000':side);
-   u.setAttribute('stroke-width',face?3:2);
-   outl[i].setAttribute('transform',`translate(${(z*sn).toFixed(2)},0) scale(${c.toFixed(3)},1)`);
+  /* one solid shape: side walls join the back edge to the front edge, then the front face goes on top */
+  const f=HD*dir*sn, bk=-f, lit=150+50*Math.abs(sn);
+  const at=(p,o)=>[p[0]*c+o,p[1]], quad=w=>poly([at(w.a,f),at(w.b,f),at(w.b,bk),at(w.a,bk)]);
+  const front=poly(BOLT_PTS.map(p=>at(p,f)));
+  let all=front+poly(BOLT_PTS.map(p=>at(p,bk)));
+  EDGE.forEach((w,i)=>{
+   const d=quad(w), on=w.q*dir*(bk-f)>0;
+   all+=w.q*dir>0?d:quad({a:w.b,b:w.a}); /* same winding everywhere, so no holes */
+   walls[i].setAttribute('d',on?d:'');
+   if(on){const v=Math.round(lit+w.sh), g=`rgb(${v},${v},${v-4})`;walls[i].setAttribute('fill',g);walls[i].setAttribute('stroke',g)}
   });
+  face.setAttribute('d',front);outl.setAttribute('d',all);
   if(!home)glow.setAttribute('transform',`scale(${(.35+.65*Math.abs(c)).toFixed(3)},1)`);
   const jx=Math.sin(t*23)*1.2*p, jy=Math.cos(t*19)*1.2*p;
   bz.setAttribute('transform',`translate(${jx.toFixed(1)},${(Math.sin(t*1.6)*6+jy).toFixed(1)}) rotate(${(Math.sin(t*1.1)*3).toFixed(1)}) scale(${(1+p*.04).toFixed(3)})`);
@@ -226,7 +239,8 @@ function mkBolt(svg){
   else if(n%8===0&&arcs.firstChild)arcs.innerHTML='';
  };
 }
-/* the big strike: forked lightning from the top of the screen down to the icon, a white flash and a shake */
+/* the strike: short forked lightning just above the icon, a soft flash and a shake. never taller than REACH, so it is the same size on every page */
+const REACH=250;
 let zap=null, zc=null;
 function strike(svg){
  if(RM)return;
@@ -235,13 +249,14 @@ function strike(svg){
  zap.width=W*d;zap.height=H*d;zc.setTransform(d,0,0,d,0,0);
  const r=svg.getBoundingClientRect(), tx=r.left+r.width/2, ty=r.top+r.height*.3;
  const acc=getComputedStyle(svg).getPropertyValue('--boltc').trim()||getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#2f5bff', core='#fff';
+ const top=Math.max(-20,ty-REACH), far=top>-20, wide=far?REACH*1.5:W*.7;
  const make=()=>{
   const out=[];
   for(let m=0;m<2;m++){
-   const sx=tx+(Math.random()-.5)*W*.7, main=jag(sx,-20,tx+(Math.random()-.5)*20,ty,Math.max(160,Math.abs(ty)*.35),7);
+   const sx=tx+(Math.random()-.5)*wide, main=jag(sx,top,tx+(Math.random()-.5)*20,ty,far?90:160,7);
    out.push({p:main,w:m?2.4:4});
    for(let b=0;b<3;b++){
-    const i=Math.floor(main.length*(.15+Math.random()*.6)), s=main[i], a=Math.atan2(ty-s[1],tx-s[0])+(Math.random()<.5?-1:1)*(.5+Math.random()*.7), L=80+Math.random()*220;
+    const i=Math.floor(main.length*(.15+Math.random()*.6)), s=main[i], a=Math.atan2(ty-s[1],tx-s[0])+(Math.random()<.5?-1:1)*(.5+Math.random()*.7), L=far?40+Math.random()*90:80+Math.random()*220;
     out.push({p:jag(s[0],s[1],s[0]+Math.cos(a)*L,s[1]+Math.sin(a)*L,L*.45,5),w:1.2});
    }
   }
@@ -264,6 +279,8 @@ function strike(svg){
     zc.shadowBlur=0;zc.globalAlpha=a;zc.strokeStyle=core;zc.lineWidth=b.w;line(b.p);
    }
    zc.globalAlpha=1;
+   /* when it starts in mid-air, its top fades in from nothing */
+   if(far){const g=zc.createLinearGradient(0,top-60,0,top+REACH*.55);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');zc.globalCompositeOperation='destination-out';zc.fillStyle=g;zc.fillRect(0,0,W,top+REACH*.55);zc.globalCompositeOperation='source-over'}
   }
   requestAnimationFrame(draw);
  };
@@ -314,21 +331,63 @@ function mkBeat(cv){
   x.globalAlpha=1;
  };
 }
+/* a halftone print: rows of ink dots that spell a word. they swell around the cursor, and a click rolls the next word out from that spot */
+const WORDS=['Shape','Colour','Type','Print'];
+function mkDots(cv){
+ const x=cv.getContext('2d'), st=getComputedStyle(cv), blue=st.getPropertyValue('--blue').trim()||'#2f5bff';
+ let W=0,H=0,D=1,g=8,cols=0,rows=0,cur=null,next=null,w=0,t0=-9,ox=0,oy=0,now=1,hover=0;
+ /* how much ink each dot holds for a word, read from the word drawn very small */
+ const ink=i=>{
+  const c=document.createElement('canvas');c.width=cols;c.height=rows;
+  const q=c.getContext('2d',{willReadFrequently:true}), tx=WORDS[i%WORDS.length].toUpperCase();
+  q.font='900 100px "Inter Tight",sans-serif';
+  const k=Math.min(cols*.9/q.measureText(tx).width,rows*.82/73); /* capitals are about 73 tall at size 100 */
+  q.font='900 '+100*k+'px "Inter Tight",sans-serif';q.textAlign='center';q.fillText(tx,cols/2,rows/2+36.5*k);
+  const d=q.getImageData(0,0,cols,rows).data, o=new Float32Array(cols*rows);
+  for(let n=0;n<o.length;n++)o[n]=d[n*4+3]/255;
+  return o;
+ };
+ document.fonts&&document.fonts.load('900 40px "Inter Tight"').then(()=>{W=0});
+ cv.addEventListener('click',e=>{if(next)cur=next;const r=cv.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;next=ink(++w);t0=now});
+ return t=>{
+  now=t;
+  const r=cv._r||cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  if(r.width!==W||r.height!==H||d!==D){W=r.width;H=r.height;D=d;cv.width=W*d;cv.height=H*d;g=W<700?6.5:Math.max(11,W/130);cols=Math.ceil(W/g);rows=Math.ceil(H/g);cur=ink(w);next=null}
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  const mx=mouse.x-r.left, my=mouse.y-r.top, over=my>-60&&my<H+60;
+  hover+=((over?1:0)-hover)*.1;
+  const front=(t-t0)*W*.9, R=W*.05+50, hot=new Path2D(), cool=new Path2D();
+  if(next&&front>Math.hypot(W,H)+200){cur=next;next=null}
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const px=(i+.5)*g, py=(j+.5)*g, n=j*cols+i;
+   let v=cur[n], lift=0;
+   if(next){const f=front-Math.hypot(px-ox,py-oy);if(f>0)v=next[n];lift=Math.exp(-f*f/3200)}
+   const dx=px-mx, dy=py-my, m=dx*dx+dy*dy;
+   if(hover>.02&&m<R*R*5)lift=Math.max(lift,Math.exp(-m/(R*R))*hover);
+   const rad=g*(.07+.39*v+.05*Math.sin(t*1.6+i*.22+j*.3)*(v>.3?1:.4)+lift*(.1+.16*(1-v)));
+   if(rad<.35)continue;
+   const p=lift>.3?hot:cool;p.moveTo(px+rad,py);p.arc(px,py,rad,0,6.2832);
+  }
+  x.fillStyle=blue;x.fill(cool);x.fillStyle='#f2f1ec';x.fill(hot);
+ };
+}
 const seen=new WeakSet();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
 function buildShapes(){
  io.disconnect();
- shapes=$$('[data-star],[data-bolt],[data-blob],[data-beat]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-beat')?mkBeat(s):s.hasAttribute('data-bolt')?mkBolt(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
+ shapes=$$('[data-star],[data-bolt],[data-blob],[data-beat],[data-dots]').map(s=>{io.observe(s);return{s,f:s.hasAttribute('data-beat')?mkBeat(s):s.hasAttribute('data-dots')?mkDots(s):s.hasAttribute('data-bolt')?mkBolt(s):s.hasAttribute('data-blob')?mkBlob(s):mkStar(s)}});
  mqs=$$('[data-mq]').map(el=>({el,w:1}));
  measure();
  shapes.forEach(o=>o.f(1));
 }
 /* read layout in one batch, a few times a second, never between writes */
 let mqs=[], docH=1;
+const topEl=$('.top'), ctaEl=$('.cta');
 function measure(){
  shapes.forEach(o=>{if(seen.has(o.s)||!o.s._r)o.s._r=o.s.getBoundingClientRect()});
  mqs.forEach(m=>m.w=m.el.scrollWidth/2||1);
  docH=document.documentElement.scrollHeight-innerHeight;
+ topEl.classList.toggle('onlight',ctaEl.getBoundingClientRect().top<40);
 }
 addEventListener('resize',()=>measure());
 
@@ -354,7 +413,7 @@ const drops=[];
 function sizePaint(){dpr=Math.min(devicePixelRatio||1,2);paint.width=innerWidth*dpr;paint.height=innerHeight*dpr;pc.setTransform(dpr,0,0,dpr,0,0);pc.lineCap='round';pc.lineJoin='round'}
 if(fine){sizePaint();addEventListener('resize',sizePaint)}else paint.remove();
 /* anything that is text, a panel, a card or a button stops the pen */
-const NOPAINT='.tp .pop-card,.pc,.door,.obox,.ofc,.step,.glass,.mq,.beat canvas,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
+const NOPAINT='.tp .pop-card,.hit,.pc,.door,.obox,.ofc,.step,.glass,.mq,.beat canvas,.cta,.top,.tools,.chips,.btn,.pop,.hfoot,a,button,p,li,h3,.ln>span,.w,svg';
 /* shapes: simple cyberpunk HUD marks, as brush strokes around 0,0. each stroke is {p:points, w:brush weight} */
 const ring=(n,r=1,cx=0,cy=0)=>[...Array(n+1)].map((_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
 const S=(p,w=1)=>({p,w});
@@ -545,7 +604,15 @@ function animate(){
    G.fromTo($$('.w',say),{opacity:.14},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:say,start:'top 80%',end:'bottom 45%',scrub:true}});
   }
   $$('.tools span').forEach((s,i)=>G.from(s,{y:80,rotate:i%2?12:-12,opacity:0,duration:1,ease:'back.out(1.6)',delay:i*.05,scrollTrigger:{trigger:'.tools',start:'top 90%'}}));
-  $$('.step').forEach((s,i)=>G.from(s,{y:60,opacity:0,duration:1,delay:i*.1,ease:'expo.out',scrollTrigger:{trigger:'.steps',start:'top 88%'}}));
+  const rail=$('.rail i');
+  if(rail){
+   const at={trigger:'.steps',start:'top 65%',end:'bottom 65%',scrub:true};
+   G.fromTo(rail,{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:at});
+   $$('.stp').forEach(s=>{
+    ST.create({trigger:s,start:'top 62%',onEnter:()=>s.classList.add('on'),onLeaveBack:()=>s.classList.remove('on')});
+    G.from($('.step',s),{x:70,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 88%'}});
+   });
+  }
  },'#app');
 }
 /* footer, outside the page swap */

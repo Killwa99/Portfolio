@@ -164,11 +164,21 @@ img,svg{max-width:100%}
 .ofc.r li{border-color:#ffffff40}
 .ofc.b li{border-color:#ffffff40}
 .ofc li span:last-child{opacity:.7;text-align:right}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);position:relative}
-.step{border-top:2px solid var(--ink);padding-top:18px}
-.step svg{width:56px;height:56px;margin-bottom:18px}
-.step h3{font:800 clamp(22px,2vw,30px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 10px}
-.step p{margin:0;color:var(--mute);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:clamp(16px,2vw,28px);--n:clamp(52px,6vw,84px)}
+.rail{position:absolute;left:calc(var(--n)/2 - 1.5px);top:calc(var(--n)/2);bottom:calc(var(--n)/2);width:3px;border-radius:3px;background:var(--line)}
+.rail i{display:block;height:100%;border-radius:inherit;background:var(--acc);transform-origin:50% 0}
+.stp{display:grid;grid-template-columns:var(--n) minmax(0,1fr);gap:clamp(14px,3vw,48px);align-items:start;position:relative}
+.num{width:var(--n);height:var(--n);border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px solid var(--line);font:800 calc(var(--n)*.46)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;transition:background .4s,border-color .4s,color .4s}
+.stp.on .num{background:var(--acc);border-color:var(--acc);color:#fff}
+.st-h{display:flex;align-items:center;gap:20px}
+.st-h svg{width:52px;height:52px;flex:none}
+.step h3{font:800 clamp(24px,2.6vw,40px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:4px 0 0}
+.step .lab{margin:0}
+.st-d{margin:18px 0 22px;font-size:clamp(16px,1.3vw,19px);max-width:40em}
+.step dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--gl-b);padding-top:18px}
+.step dt{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.step dd{margin:0;font-weight:500}
+.st-go{margin:clamp(24px,3vw,40px) 0 0;padding-left:calc(clamp(52px,6vw,84px) + clamp(14px,3vw,48px))}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tools span{font:700 clamp(18px,2vw,28px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;padding:14px 22px;border:1.5px solid var(--line);border-radius:60px;transition:.35s}
 .tools span:hover{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(-3deg)}
@@ -182,7 +192,6 @@ img,svg{max-width:100%}
 @media(hover:none),(pointer:coarse){.cur{display:none}}
 .note{font-size:13px;color:#0a0a0a99;margin:14px 0 0}
 
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .doors,.offer,.ab,.hfoot,.ph .sub{grid-template-columns:minmax(0,1fr)}
 
@@ -194,10 +203,10 @@ img,svg{max-width:100%}
 
  .cta .ring{display:none}
 }
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.nav{gap:2px 14px;font-size:14px}.logo>span:not(.hic){display:none}}
+@media(max-width:520px){.step dl{grid-template-columns:minmax(0,1fr)}.st-h{gap:14px}.st-h svg{width:40px;height:40px}.nav{gap:2px 14px;font-size:14px}.logo>span:not(.hic){display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.wo{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.wo{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .06em 0;margin-right:-.08em}
 .wo>.w{display:inline-block}
 
 /* ---------- glass ---------- */
@@ -219,7 +228,7 @@ img,svg{max-width:100%}
 @keyframes live{70%{box-shadow:0 0 0 10px #35e07a00}100%{box-shadow:0 0 0 0 #35e07a00}}
 /* glass pieces */
 .mq{background:#ffffff08;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.step{border-radius:24px;padding:22px 22px 26px;border-top:1px solid var(--gl-b)}
+.step{border-radius:28px;padding:clamp(20px,2.4vw,36px)}
 .tools span{border-color:var(--gl-b)}
 .chips span{border-color:var(--gl-b)}
 .dur{background:#0a0a0a55}
@@ -296,8 +305,11 @@ img,svg{max-width:100%}
 .zap{position:fixed;inset:0;width:100%;height:100%;z-index:85;pointer-events:none}
 
 /* ---------- script words in the footer heading ---------- */
-.cta .scr{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.22em;line-height:1;display:inline-block;padding:0 0 .08em .04em;margin-right:-.06em}
-.cta .wo:has(.scr){padding:.08em .1em .16em 0;margin:-.08em -.1em -.16em 0}
+/* "clip" keeps the real text baseline, so the script word sits on the same line as SOME */
+.cta .wo{overflow:clip;vertical-align:baseline}
+.cta .scr{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.22em;line-height:1;display:inline-block;padding:0 0 .08em .04em}
+.cta .scr+b{margin-left:.12em}
+.cta .wo:has(.scr){padding:.2em .1em .2em 0;margin:-.2em -.1em -.2em 0}
 
 /* ---------- project pop-up ---------- */
 html.popped{overflow:hidden}
@@ -415,3 +427,9 @@ html.popped{overflow:hidden}
 .beat{padding-block:clamp(20px,3vw,50px) clamp(56px,8vw,120px)}
 .beat canvas{display:block;width:100%;height:clamp(220px,44vh,480px);touch-action:pan-y}
 .pop-nav[hidden]{display:none}
+.beat canvas[data-dots]{height:clamp(220px,52vh,560px)}
+.ph .hit{z-index:5;cursor:pointer}
+/* the header turns dark while the light footer is behind it */
+.top.onlight{color:#0a0a0a}
+.top.onlight .logo,.top.onlight .nav{border-color:#0a0a0a24;box-shadow:0 12px 32px -18px #0006}
+@media(max-width:760px){.beat canvas[data-dots]{height:210px}}
