@@ -74,8 +74,8 @@ video:()=>`
  <div class="sub"><span class="cue"><i></i>Scroll to the films</span><p>Pacing, rhythm and the right frame at the right moment. I edit, grade and finish films from 15 seconds to 15 minutes.</p></div>
 </section>
 <section class="beat">
- <div class="wrap sh"><h2 class="d" data-split>Every cut<br>lands on<br>the beat</h2><p class="mute">Run your cursor along the sound. Click or tap to drop the beat.</p></div>
- <canvas data-beat data-c="Drop" aria-hidden="true"></canvas>
+ <div class="wrap sh"><h2 class="d" data-split>Every cut<br>lands on<br>the beat</h2><p class="mute">Click the sound wave to drop the beat. Move along it to turn it up.</p></div>
+ <canvas data-beat data-c="Click" aria-hidden="true"></canvas>
 </section>
 ${mq(['Edit','Grade','Sound','Motion','Deliver'])}
 <section class="work"><div class="wrap sh"><h2 class="d" data-split>Projects</h2><p class="mute">They slide sideways. Click one to watch it.</p></div>${strip(VIDEO.map(vCard),1)}</section>`,
@@ -88,8 +88,8 @@ design:()=>`
  <div class="sub"><span class="cue"><i></i>Scroll to the work</span><p>Bold identities, expressive type and tactile print. Graphic design with a point of view, and a little room to play.</p></div>
 </section>
 <section class="beat">
- <div class="wrap sh"><h2 class="d" data-split>Every dot<br>has its<br>place</h2><p class="mute">Move across the print to push the ink. Click or tap for the next word.</p></div>
- <canvas data-dots data-c="Print" aria-hidden="true"></canvas>
+ <div class="wrap sh"><h2 class="d" data-split>Every dot<br>has its<br>place</h2><p class="mute">Click the word to print the next one. Move across it to push the ink.</p></div>
+ <canvas data-dots data-c="Click" aria-hidden="true"></canvas>
 </section>
 ${mq(['Identity','Typography','Posters','Packaging','Editorial'])}
 <section class="work"><div class="wrap sh"><h2 class="d" data-split>Projects</h2><p class="mute">They slide sideways. Click one to see it up close.</p></div>${strip(DESIGN.map(dCard),1)}</section>`,
@@ -335,7 +335,7 @@ function mkBeat(cv){
 const WORDS=['Shape','Colour','Type','Print'];
 function mkDots(cv){
  const x=cv.getContext('2d'), st=getComputedStyle(cv), blue=st.getPropertyValue('--blue').trim()||'#2f5bff';
- let W=0,H=0,D=1,g=8,cols=0,rows=0,cur=null,next=null,w=0,t0=-9,ox=0,oy=0,now=1,hover=0;
+ let W=0,H=0,D=1,g=8,cols=0,rows=0,cur=null,next=null,w=0,t0=-9,ox=0,oy=0,now=1,hover=0,shown=RM,was,dots;
  /* how much ink each dot holds for a word, read from the word drawn very small */
  const ink=i=>{
   const c=document.createElement('canvas');c.width=cols;c.height=rows;
@@ -349,26 +349,37 @@ function mkDots(cv){
  };
  document.fonts&&document.fonts.load('900 40px "Inter Tight"').then(()=>{W=0});
  cv.addEventListener('click',e=>{if(next)cur=next;const r=cv.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;next=ink(++w);t0=now});
+ /* one ready-made dot per colour, placed at any size: far cheaper than drawing circles */
+ const dot=c=>{const b=document.createElement('canvas');b.width=b.height=32;const q=b.getContext('2d');q.fillStyle=c;q.arc(16,16,16,0,6.2832);q.fill();return b};
  return t=>{
+  if(t===1&&!RM)return; /* the first, off-screen call */
   now=t;
-  const r=cv._r||cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
-  if(r.width!==W||r.height!==H||d!==D){W=r.width;H=r.height;D=d;cv.width=W*d;cv.height=H*d;g=W<700?6.5:Math.max(11,W/130);cols=Math.ceil(W/g);rows=Math.ceil(H/g);cur=ink(w);next=null}
-  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
-  const mx=mouse.x-r.left, my=mouse.y-r.top, over=my>-60&&my<H+60;
-  hover+=((over?1:0)-hover)*.1;
-  const front=(t-t0)*W*.9, R=W*.05+50, hot=new Path2D(), cool=new Path2D();
-  if(next&&front>Math.hypot(W,H)+200){cur=next;next=null}
+  const r=cv._r||cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,1.5);
+  if(r.width!==W||r.height!==H||d!==D){
+   W=r.width;H=r.height;D=d;cv.width=W*d;cv.height=H*d;
+   g=Math.round((W<700?6.5:Math.max(12,W/120))*D); /* whole pixels, so each dot owns its own little square */
+   cols=Math.ceil(cv.width/g);rows=Math.ceil(cv.height/g);
+   dots=dots||[dot(blue),dot('#f2f1ec')];was=new Float32Array(cols*rows).fill(-1);
+   cur=ink(w);next=null;
+   if(!shown){next=cur;cur=new Float32Array(cols*rows);t0=t;ox=W/2;oy=H/2} /* the first word rolls in from the middle */
+  }
+  const mx=(mouse.x-r.left)*D, my=(mouse.y-r.top)*D, over=my>-60*D&&my<cv.height+60*D;
+  const h0=hover;hover+=((over?1:0)-hover)*.14;if(hover<.01)hover=0;
+  if(!next&&!hover&&!h0&&was[0]>=0)return; /* nothing to do: cost is zero */
+  const front=(t-t0)*cv.width*.9, R=cv.width*.045+40*D, R2=R*R;
+  if(next&&front>Math.hypot(cv.width,cv.height)+260*D){cur=next;next=null;shown=true}
+  const cx=ox*D, cy=oy*D, band=60*D;
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
    const px=(i+.5)*g, py=(j+.5)*g, n=j*cols+i;
    let v=cur[n], lift=0;
-   if(next){const f=front-Math.hypot(px-ox,py-oy);if(f>0)v=next[n];lift=Math.exp(-f*f/3200)}
-   const dx=px-mx, dy=py-my, m=dx*dx+dy*dy;
-   if(hover>.02&&m<R*R*5)lift=Math.max(lift,Math.exp(-m/(R*R))*hover);
-   const rad=g*(.07+.39*v+.05*Math.sin(t*1.6+i*.22+j*.3)*(v>.3?1:.4)+lift*(.1+.16*(1-v)));
-   if(rad<.35)continue;
-   const p=lift>.3?hot:cool;p.moveTo(px+rad,py);p.arc(px,py,rad,0,6.2832);
+   if(next){const f=front-Math.hypot(px-cx,py-cy);if(f>0)v=next[n];if(f<band*3&&f>-band*3)lift=Math.exp(-f*f/(band*band))}
+   if(hover){const dx=px-mx, dy=py-my, m=dx*dx+dy*dy;if(m<R2*5)lift=Math.max(lift,Math.exp(-m/R2)*hover)}
+   const white=lift>.3?1:0, rad=Math.min(g*.5,g*(.08+.38*v+lift*(.1+.16*(1-v)))), key=Math.round(rad*4)+white*1000;
+   if(key===was[n])continue;
+   was[n]=key;
+   x.clearRect(i*g,j*g,g,g);
+   x.drawImage(dots[white],px-rad,py-rad,rad*2,rad*2);
   }
-  x.fillStyle=blue;x.fill(cool);x.fillStyle='#f2f1ec';x.fill(hot);
  };
 }
 const seen=new WeakSet();
@@ -542,7 +553,7 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-document.addEventListener('pointerover',e=>{const a=e.target.closest('[data-c]');cur.classList.toggle('big',!!a);cur.firstChild.textContent=a?a.dataset.c:''});
+document.addEventListener('pointerover',e=>{const a=e.target.closest('[data-c]');cur.classList.toggle('big',!!a);cur.classList.toggle('act',!!a&&a.tagName==='CANVAS');cur.firstChild.textContent=a?a.dataset.c:''});
 
 /* ---------- scroll animations ---------- */
 let ctx=null;
@@ -635,7 +646,53 @@ function drawWipe(){
   wl[i].setAttribute('d',`M0,${f(l.a)} C30,${f(l.a-l.ba*(1+s))} 70,${f(l.a-l.ba*(1-s))} 100,${f(l.a)} L100,${f(l.b)} C70,${f(l.b-l.bb*(1+s))} 30,${f(l.b-l.bb*(1-s))} 0,${f(l.b)} Z`);
  });
 }
-const resetWipe=()=>{WL.forEach(l=>Object.assign(l,{a:100,b:100,ba:0,bb:0}));drawWipe();G.set(wname,{yPercent:115})};
+/* drawn inside the black liquid: sound bars for Video, printing dots for Design, lightning for About, bursting stars for Home */
+const fx=$('#fx'), fc=fx.getContext('2d');
+let forks=[], forkT=-1;
+function drawFx(name,t){
+ const W=fx.width,H=fx.height,l=WL[1],c=fc;
+ c.clearRect(0,0,W,H);
+ const a=l.a/100*H,b=l.b/100*H,ba=l.ba/100*H,bb=l.bb/100*H;
+ if(b-a<2)return;
+ c.save();
+ c.beginPath();c.moveTo(0,a);c.bezierCurveTo(W*.3,a-ba,W*.7,a-ba,W,a);c.lineTo(W,b);c.bezierCurveTo(W*.7,b-bb,W*.3,b-bb,0,b);c.closePath();c.clip();
+ const red='#ef1d36', blue='#2f5bff', k=Math.min(1,Math.max(0,(t-.3)/.55)), out=Math.min(1,Math.max(0,(t-1.35)/.6)), e=1-Math.pow(1-k,3);
+ if(name==='video'){
+  const n=Math.max(16,Math.round(W/34)), s=W/n;c.fillStyle=red;c.beginPath();
+  for(let i=0;i<n;i++){
+   const d=Math.abs(i/(n-1)-.5)*2, up=Math.min(1,Math.max(0,k*1.8-d*.8));
+   const h=H*.34*up*(.3+.7*Math.abs(Math.sin(i*.9+t*9)*Math.sin(i*.37-t*5)))*(1+out*.5);
+   c.rect(i*s+s*.2,0,s*.6,h);c.rect(i*s+s*.2,H-h,s*.6,h);
+  }
+  c.fill();
+ }else if(name==='design'){
+  const g=Math.max(26,W/46), R=Math.hypot(W,H)/2, f=(t-.35)*R*1.5;c.fillStyle=blue;c.beginPath();
+  for(let y=g/2;y<H+g;y+=g)for(let x=g/2;x<W+g;x+=g){
+   const q=Math.hypot(x-W/2,y-H/2), z=f-q;if(z<0)continue;
+   const r=g*(.58*Math.exp(-z*z/(R*R*.03))+.3*Math.pow(q/R,1.6)*(1-out*.4));
+   if(r>.6){c.moveTo(x+r,y);c.arc(x,y,r,0,6.2832)}
+  }
+  c.fill();
+ }else if(name==='about'){
+  /* new forks a few times a second, so it flickers */
+  const beat=Math.floor(t/.11);
+  if(beat!==forkT){forkT=beat;forks=[];for(let i=0;i<4;i++){const x=W*(i<2?.04+Math.random()*.3:.66+Math.random()*.3), m=jag(x,-10,x+(Math.random()-.5)*W*.2,H+10,H*.3,6), o=m[Math.floor(m.length*(.2+Math.random()*.5))];forks.push(m,jag(o[0],o[1],o[0]+(Math.random()-.5)*W*.3,o[1]+H*.25,H*.1,5))}}
+  c.lineJoin='round';
+  const on=beat%4===3?.25:1;
+  for(const [w,col,al] of [[14,blue,.22],[6,blue,.5],[2,'#fff',1]]){c.strokeStyle=col;c.globalAlpha=al*on*k*(1-out*.5);c.lineWidth=w;c.beginPath();forks.forEach(p=>p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])));c.stroke()}
+  const fl=Math.max(0,1-Math.abs(t-.8)/.12);if(fl){c.globalAlpha=fl*.35;c.fillStyle='#fff';c.fillRect(0,0,W,H)}
+ }else{
+  c.translate(W/2,H/2);c.strokeStyle=red;c.lineJoin='round';
+  for(let i=0;i<6;i++){
+   const p=(t*.75+i/6)%1, R=Math.hypot(W,H)*.75*p*e;if(R<4)continue;
+   c.globalAlpha=Math.min(1,p*5)*(1-p*.6);c.lineWidth=2+16*p;c.beginPath();
+   for(let j=0;j<24;j++){const an=j*Math.PI/12+t*1.1*(i%2?-1:1), r=j%2?R*.62:R;c.lineTo(Math.cos(an)*r,Math.sin(an)*r)}
+   c.closePath();c.stroke();
+  }
+ }
+ c.restore();
+}
+const resetWipe=()=>{fc.clearRect(0,0,fx.width,fx.height);fx.hidden=true;WL.forEach(l=>Object.assign(l,{a:100,b:100,ba:0,bb:0}));drawWipe();wname.textContent=''};
 if(G)resetWipe();
 let route=null, busy=false;
 function show(name){
@@ -659,18 +716,21 @@ function nav(){
  if(n===route){goTo(0);return}
  if(!route||!G||RM){show(n);return}
  if(busy)return;busy=true;
- setAcc(n);wname.textContent=NAMES[n];
- const done=()=>{G.killTweensOf([...WL,wname]);resetWipe();G.set(app,{clearProps:'transform,opacity'});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
+ setAcc(n);
+ wname.innerHTML=[...NAMES[n]].map(c=>`<span>${c}</span>`).join('');
+ fx.width=innerWidth;fx.height=innerHeight;fx.hidden=false;forkT=-1;
+ const done=()=>{tl.kill();G.killTweensOf([...WL,wname]);resetWipe();G.set(app,{clearProps:'transform,opacity'});busy=false;clearTimeout(safe);const want=location.hash.slice(1);if(P[want]&&want!==route)nav()};
  const safe=setTimeout(()=>{if(route!==n)show(n);done()},4500);
- const E='power3.inOut', tl=G.timeline({onUpdate:drawWipe,onComplete:done});
+ const E='power3.inOut', tl=G.timeline({onUpdate:()=>{drawWipe();drawFx(n,tl.time())},onComplete:done});
  /* move one edge of a layer, while its middle swells and settles like liquid */
  const flow=(l,edge,k,v,at,d)=>{tl.to(l,{[edge]:0,duration:d,ease:E},at);tl.to(l,{keyframes:{[k]:[0,v,0],easeEach:'sine.inOut'},duration:d,ease:'none'},at)};
  tl.to(app,{y:-40,opacity:.3,duration:.6,ease:'power3.in'},0);
  flow(WL[0],'a','ba',24,0,.8);
  flow(WL[1],'a','ba',30,.14,.8);
- tl.to(wname,{yPercent:0,duration:.65,ease:'expo.out'},.62)
+ G.set(wname,{yPercent:0});
+ tl.from(wname.children,{yPercent:120,rotate:14,duration:.7,ease:'expo.out',stagger:.04},.56)
   .add(()=>{G.set(app,{clearProps:'transform,opacity'});try{show(n)}catch(err){console.error(err)}},.98)
-  .to(wname,{yPercent:-115,duration:.45,ease:'power3.in'},1.3);
+  .to(wname.children,{yPercent:-120,rotate:-10,duration:.42,ease:'power3.in',stagger:.025},1.28);
  flow(WL[1],'b','bb',-28,1.42,.85);
  flow(WL[0],'b','bb',-22,1.56,.85);
  tl.add(()=>{const f=app.firstElementChild;if(f)G.from(f,{y:70,opacity:0,duration:1,ease:'expo.out',clearProps:'transform,opacity'})},1.8);
